@@ -370,3 +370,13 @@ def test_style_check_recorded_when_given(project):
     assert rec["style_counts"] == {"semicolons_per_1k": 0.0}
     none = cm.record_tick(tick=2, scene_id="S002")
     assert none["style_profile"] is None and none["style_outside"] is None
+
+
+def test_places_gauge_recorded_when_given(project):
+    cm = _metrics(project)
+    rec = cm.record_tick(tick=1, scene_id="S001", places_gauge={
+        "unrecorded_places": ["Valmouth"], "unrecorded_place_mentions": 3})
+    assert rec["unrecorded_places"] == ["Valmouth"]
+    assert rec["unrecorded_place_mentions"] == 3
+    none = cm.record_tick(tick=2, scene_id="S002")
+    assert none["unrecorded_places"] is None and none["unrecorded_place_mentions"] is None

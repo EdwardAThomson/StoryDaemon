@@ -484,6 +484,14 @@ class StoryAgent:
                     print(f"        ⚠️  Unminted names from the foundation in this scene: "
                           f"{', '.join(names_gauge['foundation_names_in_prose'])} "
                           f"({names_gauge['foundation_name_mentions']} mentions)")
+            # Places gauge (instrument only, 2026-11-28): places the prose names
+            # that the story never recorded. Recorded in metrics, read by nothing.
+            places_gauge = self._places_gauge(scene_data.get("text", ""))
+            if places_gauge:
+                scene_data["places_gauge"] = places_gauge
+                if places_gauge.get("unrecorded_places"):
+                    print(f"        Places named in the prose with no record: "
+                          f"{', '.join(places_gauge['unrecorded_places'])}")
             # Style check (gauge only, 2026-11-19): with a style profile set,
             # which of the scene's counts fall outside the profile's chapter
             # ranges. Recorded in metrics, read by nothing.
@@ -809,6 +817,9 @@ class StoryAgent:
             names_gauge = self._names_gauge(scene_data.get("text", ""))
             if names_gauge:
                 scene_data["names_gauge"] = names_gauge
+            places_gauge = self._places_gauge(scene_data.get("text", ""))
+            if places_gauge:
+                scene_data["places_gauge"] = places_gauge
             style_check = self._style_check(scene_data.get("text", ""))
             if style_check:
                 scene_data["style_check"] = style_check
@@ -1894,6 +1905,7 @@ class StoryAgent:
                 construction_result=construction_result,
                 loop_ids_shown=loop_ids_shown,
                 names_gauge=scene_data.get("names_gauge"),
+                places_gauge=scene_data.get("places_gauge"),
                 style_check=scene_data.get("style_check"),
             )
         except Exception as e:
@@ -2071,6 +2083,38 @@ class StoryAgent:
             return prose_gauge(scene_text or "", roster, self.state.get("story_foundation") or {})
         except Exception as e:
             logging.getLogger(__name__).debug("Names gauge skipped: %s", e)
+            return None
+
+    def _places_gauge(self, scene_text):
+        """Per-scene places gauge (step 8.6), or None. Thin wrapped hook over
+        the pure ``place_names.place_gauge``: places the prose names that are
+        not a location, a faction, an imported world's lore or a word of the
+        foundation. A failure costs the gauge, not the tick."""
+        try:
+            from .place_names import place_gauge
+            from ..world_import import WORLDGEN_TAG
+            places, people = [], []
+            for lid in self.memory.list_locations():
+                loc = self.memory.load_location(lid)
+                if loc:
+                    places.append(loc.name)
+            for fid in self.memory.list_factions():
+                fac = self.memory.load_faction(fid)
+                if fac:
+                    places.append(fac.name)
+            # Only the imported world's lore counts: lore extracted from the
+            # prose would make a place the writer invented "known" one scene later.
+            for item in self.memory.load_all_lore():
+                if WORLDGEN_TAG in (item.tags or []):
+                    places.append(item.content)
+            for cid in self.memory.list_characters():
+                c = self.memory.load_character(cid)
+                if c:
+                    people.append(c.full_name)
+            return place_gauge(scene_text or "", places, people,
+                               self.state.get("story_foundation") or {})
+        except Exception as e:
+            logging.getLogger(__name__).debug("Places gauge skipped: %s", e)
             return None
 
     def _style_check(self, scene_text):
