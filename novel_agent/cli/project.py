@@ -138,6 +138,7 @@ def create_novel_project(
             'place_bank': config.get('names.place_bank', 'auto'),
             'title_bank': config.get('names.title_bank', 'auto'),
             'register': config.get('names.register', 'auto'),
+            'real': config.get('names.real') or {},
         }
         for key, value in (name_banks or {}).items():
             if value:
@@ -272,6 +273,7 @@ def _create_protagonist(project_dir, foundation, initial_state,
         place_bank=settings.get("place_bank"),
         title_bank=settings.get("title_bank"),
         register=settings.get("register"),
+        real=settings.get("real") or None,
     ) if data_dir.exists() else None
     char_id = create_protagonist(memory, foundation, generator, gender=protagonist_gender,
                                  age_group=protagonist_age)

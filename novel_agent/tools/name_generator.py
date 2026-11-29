@@ -8,6 +8,7 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from .base import Tool
+from . import real_names
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +27,8 @@ def bank_settings_from_config(config) -> Dict[str, Any]:
         "place_bank": config.get("names.place_bank"),
         "title_bank": config.get("names.title_bank"),
         "register": config.get("names.register"),
+        # Only read when person_bank is a real culture (real:english).
+        "real": real_names.real_settings_from_config(config),
     }
 
 class NameGenerator:
@@ -78,15 +81,30 @@ class NameGenerator:
 
     @classmethod
     def available_banks(cls) -> List[str]:
-        """Every valid name-bank key, for config validation and the wizard."""
-        return sorted(cls.BANK_FILES)
+        """Every valid name-bank key, for config validation and the wizard.
+
+        The real cultures (``real:english`` ...) are person banks only: their
+        lists hold people's names, so a place or title slot refuses them.
+        """
+        return sorted(cls.BANK_FILES) + cls.real_banks()
+
+    @classmethod
+    def real_banks(cls) -> List[str]:
+        """The real-name cultures shipped in data/names/realnames.json."""
+        data_dir = Path(__file__).resolve().parent.parent / "data" / "names"
+        try:
+            data = real_names.load_real_names(data_dir)
+        except (OSError, ValueError):
+            return []
+        return [f"{real_names.REAL_PREFIX}{c['id']}" for c in data["cultures"]]
 
     def __init__(self, data_dir: Path, use_drawn_banks: bool = True,
                  person_bank: Optional[str] = None,
                  place_bank: Optional[str] = None,
                  title_bank: Optional[str] = None,
                  register: Optional[str] = None,
-                 languages_file: Optional[Path] = None):
+                 languages_file: Optional[Path] = None,
+                 real: Optional[Dict[str, Any]] = None):
         """Initialize name generator with data files.
 
         The three bank arguments are the author's settings (config, the
@@ -100,6 +118,11 @@ class NameGenerator:
         person and place names per people of the imported world. A name
         asked for with an ``affiliation`` that resolves to one of those
         peoples is drawn from its own tongue; everything else is unchanged.
+
+        ``real`` is the ``names.real`` block, read only when ``person_bank``
+        is a real culture: its layer, spelling, and which names the novel may
+        use (``select``/``select_surnames`` criteria or an explicit ``allow``
+        list). See ``tools/real_names.py``.
         """
         self.data_dir = Path(data_dir)
         self.language_banks: Dict[str, Dict[str, Any]] = {}
@@ -112,6 +135,7 @@ class NameGenerator:
         self.place_data = self._load_json("place_syllables.json")
         self.place_banks = self._load_json("places_by_genre.json", required=False) or {}
 
+        self.real_settings = dict(real or {})
         self.use_drawn_banks = use_drawn_banks
         self.banks = {"scifi": self.scifi_data}
         self.coined_companions = {}
@@ -155,6 +179,14 @@ class NameGenerator:
         key = self._normalize_pin(value)
         if key is None:
             return None
+        if real_names.is_real_bank(key):
+            if slot != "person_bank":
+                raise ValueError(
+                    f"names.{slot} is {key!r}, but the real-name lists hold people's "
+                    f"names only. Use it for names.person_bank.")
+            self.banks[key] = real_names.build_real_bank(
+                key, real_names.load_real_names(self.data_dir), self.real_settings)
+            return key
         if key not in self.BANK_FILES:
             raise ValueError(
                 f"names.{slot} is {key!r}, which is not a name bank. "
@@ -464,7 +496,32 @@ class NameGenerator:
             )
         return first, self._generate_syllable_name(companion["last_name"], "neutral")
 
+    def _draw_real(self, bank: dict, gender: str):
+        """A first name and second name from a real culture, built its way.
+
+        A surname comes from the list (in a woman's or a man's form where the
+        culture has one), a patronymic from a father's name with the
+        culture's affix, and a culture of single names gives no second name.
+        """
+        firsts = self._firsts(bank, gender)
+        if not firsts:
+            raise ValueError(f"bank {bank.get('_key')!r} has no {gender} given names")
+        unused = [n for n in firsts if n not in self.used_first_names]
+        first = random.choice(unused or firsts)
+        real = bank["real"]
+        custom = real["custom"]
+        if custom == "patronymic" and real.get("patronymic") and real.get("fathers"):
+            affix = real["patronymic"]["female" if gender == "female" else "male"]
+            stem = random.choice(real["fathers"])
+            return first, f"{affix.get('prefix', '')}{stem}{affix.get('suffix', '')}"
+        if custom == "list" and real.get("surnames"):
+            s = random.choice(real["surnames"])
+            return first, s.get(gender) or s["name"]
+        return first, ""
+
     def _mint(self, bank: dict, gender: str, register: Optional[str]):
+        if bank.get("real"):
+            return self._draw_real(bank, gender)
         if bank.get("mode") == "drawn":
             return self._draw(bank, gender, register)
         if gender not in bank["first_name"]:
@@ -477,7 +534,7 @@ class NameGenerator:
 
     def _scan_for_unused(self, bank: dict, gender: str, register: Optional[str]):
         """Search the remaining combinations for an unused pair."""
-        if bank.get("mode") != "drawn":
+        if bank.get("mode") != "drawn" or bank.get("real"):
             return None
         firsts, lasts = list(self._firsts(bank, gender)), list(self._lasts(bank, register))
         if not firsts or not lasts:
@@ -623,7 +680,7 @@ class NameGenerator:
         first_name = last_name = None
         for _ in range(max_attempts):
             first_name, last_name = self._mint(bank, gender, register)
-            if f"{first_name} {last_name}" not in self.used_names:
+            if f"{first_name} {last_name}".strip() not in self.used_names:
                 break
         else:
             pair = self._scan_for_unused(bank, gender, register)
@@ -634,7 +691,8 @@ class NameGenerator:
                 )
             first_name, last_name = pair
 
-        full_name = f"{first_name} {last_name}"
+        # A culture of single names has no second name, so nothing trails.
+        full_name = f"{first_name} {last_name}".strip()
         self.used_names.add(full_name)
         self.used_first_names.add(first_name)
 
@@ -655,6 +713,13 @@ class NameGenerator:
         a person (a house, a firm, a company). Surnames carry no gender, so
         nothing about gender is asked for, chosen or recorded."""
         bank = self._bank_for_genre(genre)
+        if bank.get("real"):
+            # A real culture with no surname list (single names, patronymics)
+            # names a house after a founder, from the same allowed given names.
+            lasts = self._lasts(bank, None)
+            if lasts:
+                return random.choice(lasts)
+            return random.choice(bank["first_name"]["male"] or bank["first_name"]["female"])
         if bank.get("mode") == "drawn":
             lasts = self._lasts(bank, None)
             if lasts:
@@ -932,12 +997,13 @@ class NameGeneratorTool(Tool):
                  place_bank: Optional[str] = None,
                  title_bank: Optional[str] = None,
                  register: Optional[str] = None,
-                 languages_file: Optional[Path] = None):
+                 languages_file: Optional[Path] = None,
+                 real: Optional[Dict[str, Any]] = None):
         """Initialize name generator tool."""
         generator = NameGenerator(
             data_dir, use_drawn_banks=use_drawn_banks, person_bank=person_bank,
             place_bank=place_bank, title_bank=title_bank, register=register,
-            languages_file=languages_file,
+            languages_file=languages_file, real=real,
         )
         self.genre = genre or "scifi"
         bank = generator.resolve_person_bank(self.genre)
