@@ -224,6 +224,16 @@ DEFAULT_CONFIG = {
         'title_bank': 'auto',      # the rank/honorific roster offered for selection
         'register': 'auto',        # default surname register where a bank splits them
                                    # (victorian: gentry|common)
+        # Read only when person_bank is a real culture (real:english, real:norse, ...;
+        # lists from the world-building repo, data/names/realnames.json). Keys:
+        #   layer: old | middle ...      one period of the culture's names
+        #   spelling: original | plain   plain writes Aethelflaed for Æthelflæd
+        #   select: "origin=germanic;source=saint"      pick given names in
+        #   select_surnames: "kind=occupational"        pick surnames in
+        #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
+        #   min_pool: 6                  fewer names of a gender than this is refused
+        # scripts/real_names_list.py writes an allow block to cut down by hand.
+        'real': {},
     },
     'lore': {
         'contradiction_threshold': 0.5,  # Similarity threshold for the candidate pre-filter (0.0-2.0)

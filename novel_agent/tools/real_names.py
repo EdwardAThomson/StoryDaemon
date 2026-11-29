@@ -1,0 +1,293 @@
+"""Real-name banks: hand-written lists of real names with their etymologies.
+
+The lists live in the world-building repo (``src/realnames/``) and come here
+as one exported file, ``data/names/realnames.json`` (``worldgen/realnames@0.1``,
+from ``npm run realnames:export``), the way the word-origin table comes from
+its builder. Nothing here invents a name; more names are added there.
+
+A novel picks one culture (``names.person_bank: real:english``), optionally a
+layer (English before or after 1066), a spelling (``plain`` writes Aethelflaed
+for Æthelflæd), and which of the culture's names it may use. Every way of
+choosing picks names IN:
+
+- ``select`` / ``select_surnames``: criteria such as ``origin=germanic;source=saint``
+  (the same text the world-building tool takes);
+- ``allow``: the exact names, by name, as a list the author cuts down by hand.
+
+Nothing is ever kept out by being named, cultures are never mixed, and a choice
+that leaves fewer than ``min_pool`` names of a gender is refused at startup,
+naming what is left, rather than turning into a cast of repeats.
+
+Pure: stdlib only, no randomness here. The bank this builds is drawn from by
+``NameGenerator``.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional
+
+REAL_PREFIX = "real:"
+REAL_NAMES_FILE = "realnames.json"
+REAL_NAMES_SCHEMA = "worldgen/realnames@0.1"
+DEFAULT_MIN_POOL = 6
+
+GIVEN_FIELDS = ("origin", "via", "root", "meaning", "source")
+SURNAME_FIELDS = ("origin", "via", "root", "meaning", "kind")
+
+# The plain-spelling table of world-building's src/realnames/spelling.ts, used
+# here only to fold what an author types for a root ("æþel", "aethel") the way
+# the export folded the parts. Names themselves come with their plain form.
+_LETTERS = {
+    "æ": "ae", "Æ": "Ae", "œ": "oe", "Œ": "Oe", "þ": "th", "Þ": "Th", "ð": "th", "Ð": "Th",
+    "ǫ": "o", "Ǫ": "O", "ø": "o", "Ø": "O", "ß": "ss", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D",
+    "ś": "sh", "Ś": "Sh", "ṣ": "sh", "Ṣ": "Sh", "ṛ": "ri", "Ṛ": "Ri", "ṝ": "ri", "ʿ": "", "ʾ": "",
+}
+
+
+def fold_form(text: str) -> str:
+    """A root folded for matching: no marks, plain letters, lower case, nothing else."""
+    bare = unicodedata.normalize("NFC", "".join(
+        ch for ch in unicodedata.normalize("NFD", text) if not unicodedata.combining(ch)))
+    out = "".join(_LETTERS.get(ch, ch) for ch in bare)
+    out = "".join(ch for ch in unicodedata.normalize("NFD", out) if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9　-鿿]", "", out.lower())
+
+
+def gloss_words(text: str) -> List[str]:
+    return [w for w in re.split(r"[^a-z]+", (text or "").lower()) if w]
+
+
+def is_real_bank(key: Optional[str]) -> bool:
+    return bool(key) and str(key).strip().lower().startswith(REAL_PREFIX)
+
+
+def load_real_names(data_dir: Path) -> Dict[str, Any]:
+    path = Path(data_dir) / REAL_NAMES_FILE
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if data.get("schema") != REAL_NAMES_SCHEMA:
+        raise ValueError(f"{path} is not a {REAL_NAMES_SCHEMA} file")
+    return data
+
+
+def parse_criteria(text: Optional[str], scope: str, data: Dict[str, Any]) -> Dict[str, List[str]]:
+    """Read ``field=value,value;field=value`` and check every value.
+
+    A misspelt language or tag is an error, never an empty list.
+    """
+    fields = GIVEN_FIELDS if scope == "given" else SURNAME_FIELDS
+    out: Dict[str, List[str]] = {}
+    for clause in (c.strip() for c in (text or "").split(";")):
+        if not clause:
+            continue
+        field, _, raw = clause.partition("=")
+        field = field.strip()
+        if field not in fields:
+            raise ValueError(f"names.real.select{'_surnames' if scope != 'given' else ''}: unknown field "
+                             f"{field!r} (expected {', '.join(fields)})")
+        values = [v.strip() for v in raw.split(",") if v.strip()]
+        if not values:
+            raise ValueError(f"names.real: {field!r} needs at least one value")
+        out.setdefault(field, []).extend(values)
+    languages = {l["id"] for l in data["languages"]} | {f["id"] for f in data["families"]}
+    for f in ("origin", "via"):
+        for v in out.get(f, []):
+            if v not in languages:
+                raise ValueError(f"names.real: {f} {v!r} is not one of: {', '.join(sorted(languages))}")
+    for v in out.get("source", []):
+        if v not in data["sourceTags"]:
+            raise ValueError(f"names.real: source {v!r} is not one of: {', '.join(data['sourceTags'])}")
+    kinds = {"patronymic", "occupational", "locative", "descriptive", "clan", "religious", "other"}
+    for v in out.get("kind", []):
+        if v not in kinds:
+            raise ValueError(f"names.real: kind {v!r} is not one of: {', '.join(sorted(kinds))}")
+    return out
+
+
+def _matches_language(wanted: Iterable[str], langs: List[str], families: List[str], family_ids: set) -> bool:
+    # A value that names a family means the whole family ("germanic" takes in Old English).
+    return any((w in families) if w in family_ids else (w in langs) for w in wanted)
+
+
+def meets(entry: Dict[str, Any], crit: Dict[str, List[str]], family_ids: set) -> bool:
+    """Whether one exported entry meets the criteria (all fields; any value within one)."""
+    if crit.get("origin") and not _matches_language(crit["origin"], entry["origins"], entry["originFamilies"], family_ids):
+        return False
+    if crit.get("via") and not _matches_language(crit["via"], entry["via"], entry["viaFamilies"], family_ids):
+        return False
+    if crit.get("root"):
+        folds = {p["fold"] for p in entry["parts"]}
+        if not any(fold_form(r) in folds for r in crit["root"]):
+            return False
+    if crit.get("meaning"):
+        words = set(gloss_words(entry["meaning"]))
+        for p in entry["parts"]:
+            words |= set(gloss_words(p["gloss"]))
+        if not any(all(w in words for w in gloss_words(m)) for m in crit["meaning"]):
+            return False
+    if crit.get("source") and not any(s in entry.get("sources", []) for s in crit["source"]):
+        return False
+    if crit.get("kind") and entry.get("kind") not in crit["kind"]:
+        return False
+    return True
+
+
+def _in_layer(entry: Dict[str, Any], layer: Optional[str]) -> bool:
+    return layer is None or not entry.get("layers") or layer in entry["layers"]
+
+
+def select_names(culture: Dict[str, Any], layer: Optional[str], given: Optional[Dict[str, List[str]]],
+                 surnames: Optional[Dict[str, List[str]]], family_ids: set):
+    """The entries a selection picks, in list order."""
+    g = [n for n in culture["given"] if _in_layer(n, layer) and (not given or meets(n, given, family_ids))]
+    s = [n for n in culture["surnameList"] if _in_layer(n, layer) and (not surnames or meets(n, surnames, family_ids))]
+    return g, s
+
+
+def real_settings_from_config(config) -> Dict[str, Any]:
+    """The ``names.real`` block: layer, spelling, select, select_surnames, allow, min_pool."""
+    block = config.get("names.real") or {}
+    return dict(block) if isinstance(block, dict) else {}
+
+
+def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """A drawn name bank for ``real:<culture>`` under the author's settings.
+
+    Raises ValueError, naming the setting, on anything unusable: an unknown
+    culture or layer, a misspelt criterion, a name not in the culture, both a
+    selection and an allow list, or too few names left.
+    """
+    settings = settings or {}
+    culture_id = bank_key.strip().lower()[len(REAL_PREFIX):]
+    cultures = {c["id"]: c for c in data["cultures"]}
+    if culture_id not in cultures:
+        raise ValueError(f"names.person_bank is {bank_key!r}, but there is no real culture {culture_id!r}. "
+                         f"Available: {', '.join('real:' + c for c in cultures)}.")
+    c = cultures[culture_id]
+    layer = settings.get("layer") or None
+    layers = {l["id"]: l for l in c.get("layers") or []}
+    if layer is not None and layer not in layers:
+        raise ValueError(f"names.real.layer is {layer!r}; {culture_id} has "
+                         f"{'layers ' + ', '.join(layers) if layers else 'no layers'}.")
+    spelling = settings.get("spelling") or "original"
+    if spelling not in ("original", "plain"):
+        raise ValueError(f"names.real.spelling is {spelling!r}; expected original or plain.")
+    min_pool = settings.get("min_pool", DEFAULT_MIN_POOL)
+    if not isinstance(min_pool, int) or isinstance(min_pool, bool) or min_pool < 1:
+        raise ValueError(f"names.real.min_pool is {min_pool!r}; expected a whole number from 1.")
+    family_ids = {f["id"] for f in data["families"]}
+    allow = settings.get("allow")
+    has_select = bool(settings.get("select") or settings.get("select_surnames"))
+    where = f"{culture_id}{'.' + layer if layer else ''}"
+    if allow and has_select:
+        raise ValueError("names.real: give select or allow, not both (a selection is a way to make the list).")
+
+    if allow:
+        if not isinstance(allow, dict) or not isinstance(allow.get("given"), list):
+            raise ValueError("names.real.allow needs a 'given' list (and optionally a 'surnames' list).")
+        given_all = [n for n in c["given"] if _in_layer(n, layer)]
+        surnames_all = [n for n in c["surnameList"] if _in_layer(n, layer)]
+        known_g = {n["name"] for n in given_all}
+        known_s = {n["name"] for n in surnames_all}
+        unknown = [n for n in allow["given"] if n not in known_g]
+        if unknown:
+            raise ValueError(f"names.real.allow: not given names of {where}: {', '.join(unknown)}")
+        unknown = [n for n in (allow.get("surnames") or []) if n not in known_s]
+        if unknown:
+            raise ValueError(f"names.real.allow: not surnames of {where}: {', '.join(unknown)}")
+        keep_g = set(allow["given"])
+        keep_s = set(allow["surnames"]) if allow.get("surnames") is not None else None
+        given = [n for n in given_all if n["name"] in keep_g]
+        surnames = [n for n in surnames_all if keep_s is None or n["name"] in keep_s]
+        narrowed_surnames = keep_s is not None
+        how = "names.real.allow"
+    else:
+        gc = parse_criteria(settings.get("select"), "given", data) if settings.get("select") else None
+        sc = parse_criteria(settings.get("select_surnames"), "surnames", data) if settings.get("select_surnames") else None
+        given, surnames = select_names(c, layer, gc, sc, family_ids)
+        narrowed_surnames = sc is not None
+        how = "names.real.select"
+
+    custom = (layers.get(layer) or {}).get("surnames") or c["surnames"] if layer else c["surnames"]
+    plain = spelling == "plain"
+    spell = (lambda e: e["plain"]) if plain else (lambda e: e["name"])
+
+    firsts: Dict[str, List[str]] = {"male": [], "female": []}
+    for n in given:
+        for g in (("male", "female") if n["gender"] == "unisex" else (n["gender"],)):
+            firsts[g].append(spell(n))
+    # A novel has people of both genders, so both lists must hold enough names.
+    if has_select or allow:
+        for g in ("female", "male"):
+            if len(firsts[g]) < min_pool:
+                who = "women's" if g == "female" else "men's"
+                raise ValueError(
+                    f"{how} leaves {len(firsts[g])} {who} name{'s' if len(firsts[g]) != 1 else ''} in {where}"
+                    f"{' (' + ', '.join(firsts[g]) + ')' if firsts[g] else ''}; at least {min_pool} are needed "
+                    f"(names.real.min_pool)."
+                )
+        if narrowed_surnames and custom == "list" and len(surnames) < min_pool:
+            raise ValueError(f"{how} leaves {len(surnames)} surnames in {where}; at least {min_pool} are needed "
+                             f"(names.real.min_pool).")
+
+    fathers = [n for n in given if n["gender"] != "female"]
+    surname_forms = []
+    for s in surnames:
+        forms = (s.get("plainForms") if plain else s.get("forms")) or {}
+        surname_forms.append({"name": spell(s), "female": forms.get("female"), "male": forms.get("male")})
+    return {
+        "mode": "drawn",
+        "_key": f"{REAL_PREFIX}{culture_id}",
+        "first_name": firsts,
+        # Read by the generic drawn path only when the custom is "list".
+        "last_name": [s["name"] for s in surname_forms] if custom == "list" else [],
+        "real": {
+            "culture": culture_id,
+            "name": c["name"],
+            "layer": layer,
+            "spelling": spelling,
+            "order": c["order"],
+            "custom": custom,
+            "patronymic": (c.get("plainPatronymic") if plain else None) or c.get("patronymic"),
+            "fathers": [
+                ((n.get("plainPatronymStem") if plain else n.get("patronymStem")) or spell(n)) for n in fathers
+            ],
+            "surnames": surname_forms,
+            "given_count": len(given),
+        },
+    }
+
+
+def allow_list_yaml(data: Dict[str, Any], culture_id: str, layer: Optional[str], given, surnames) -> str:
+    """A ``names.real.allow`` block for config.yaml, each name with its etymology as a comment.
+
+    Delete a line to take a name off the list; a name not on it is never drawn.
+    """
+    c = next(c for c in data["cultures"] if c["id"] == culture_id)
+    width = max([12] + [len(n["name"]) + 6 for n in list(given) + list(surnames)])
+
+    def line(name: str, about: str) -> str:
+        return f"      - {json.dumps(name, ensure_ascii=False):<{width}}# {about}"
+
+    out = [
+        f"# {c['name']}{', layer ' + layer if layer else ''}. Delete a line to take a name off the list.",
+        "names:",
+        f"  person_bank: real:{culture_id}",
+        "  real:",
+    ]
+    if layer:
+        out.append(f"    layer: {layer}")
+    out += ["    allow:", "      given:"]
+    for n in given:
+        src = n.get("sources") or []
+        out.append(line(n["name"], f"{n['gender']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
+                        + (f" · {', '.join(src)}" if src else "")))
+    if c["surnameList"]:
+        out.append("      surnames:")
+        for n in surnames:
+            out.append(line(n["name"], f"{n['kind']} · {n['from']} {n['roots']}, \"{n['meaning']}\""))
+    return "\n".join(out) + "\n"
