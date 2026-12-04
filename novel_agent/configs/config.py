@@ -161,6 +161,14 @@ DEFAULT_CONFIG = {
         # said once. Aimed at the subtext and pace gap of the 2026-11-01
         # retest. Section-only; the single-shot prompt is untouched.
         'subblock_event_rules': True,
+        # Lay each section request out for prompt caching: the brief, the
+        # rules and the whole paragraph plan first, then the prose so far,
+        # then the section's own slice, job and task, with llm-backends'
+        # CACHE_BREAK between them (Anthropic caches there; other providers
+        # cache the repeated prefix themselves). Per-paragraph writing on Opus
+        # 5.5 cost about 8x one call without caching, about 2x with it
+        # (2026-11-08 A/B). False restores the old layout byte for byte.
+        'subblock_cache_layout': True,
 
         # Scene skeletons (Slice 4 of the block DSL, experimental). When on, a
         # typed paragraph plan sampled from the masters' block grammar
