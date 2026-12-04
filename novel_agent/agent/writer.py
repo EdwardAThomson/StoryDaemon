@@ -3,6 +3,7 @@
 import logging
 import re
 from typing import Dict, Any, List, Optional, Tuple
+from .llm_budget import reasoning_headroom
 
 from .segments import (
     continuation_token_budget,
@@ -181,7 +182,11 @@ class SceneWriter:
                     event_rules=bool(planned and self.config.get(
                         'generation.subblock_event_rules', True)),
                 )
-                budget = token_budget_for(words, self.config)
+                # Sized from the section's words plus room for a reasoning
+                # model's thinking: a one-block section sized from its words
+                # alone (the 256-token floor) was cut off 34 times in 73 on
+                # Opus 5.5 (2026-11-08), and the cut-off was then trimmed away.
+                budget = token_budget_for(words, self.config) + reasoning_headroom(self.config)
                 part, finish = self._generate_segment(prompt, budget)
                 part = self._strip_llm_header((part or "").strip())
                 if not part:

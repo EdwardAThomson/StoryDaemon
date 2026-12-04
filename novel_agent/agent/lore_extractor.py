@@ -4,6 +4,8 @@ import json
 import logging
 from typing import Dict, Any, List, Optional
 
+from .llm_budget import generate_json, reasoning_headroom
+
 logger = logging.getLogger(__name__)
 
 
@@ -121,12 +123,15 @@ class LoreExtractor:
             # Build extraction prompt
             prompt = self._build_extraction_prompt(scene_text, scene_context, tick)
             
-            # Get max tokens from config
-            max_tokens = self.config.get('llm.lore_extractor_max_tokens', 1500)
-            
+            # The answer's budget plus room for a reasoning model's thinking;
+            # a reply cut off anyway is retried once at double (llm_budget.py).
+            max_tokens = self.config.get('llm.lore_extractor_max_tokens', 1500) + reasoning_headroom(self.config)
+
             # Call LLM
             logger.info("Extracting lore from scene prose...")
-            response = self.llm.generate(prompt, max_tokens=max_tokens)
+            response = generate_json(self.llm, prompt, max_tokens, "lore extraction")
+            if response is None:
+                return []
             
             # Parse response
             lore_items = self._parse_extraction_response(response)

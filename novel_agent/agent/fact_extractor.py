@@ -6,6 +6,7 @@ from typing import Dict, Any, List, Optional
 
 from .prompts import format_fact_extraction_prompt, loop_creation_rules
 from .consequences import status_change_rules
+from .llm_budget import generate_json, reasoning_headroom
 
 logger = logging.getLogger(__name__)
 
@@ -46,12 +47,13 @@ class FactExtractor:
             # Build extraction prompt
             prompt = self._build_extraction_prompt(scene_text, scene_context)
             
-            # Get max tokens from config
-            max_tokens = self.config.get('llm.extractor_max_tokens', 2000)
-            
+            # The answer's budget plus room for a reasoning model's thinking;
+            # a reply cut off anyway is retried once at double (llm_budget.py).
+            max_tokens = self.config.get('llm.extractor_max_tokens', 2000) + reasoning_headroom(self.config)
+
             # Call LLM
             logger.info("Extracting facts from scene prose...")
-            response = self.llm.generate(prompt, max_tokens=max_tokens)
+            response = generate_json(self.llm, prompt, max_tokens, "fact extraction")
 
             # A provider can return None (e.g. an empty/filtered completion);
             # degrade cleanly instead of letting a TypeError drive control flow.
