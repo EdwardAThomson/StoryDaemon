@@ -535,6 +535,51 @@ SECTION_EVENT_RULES = """How to deliver it:
 - Say each thing once. Narration never restates what the dialogue just said, no caveat or worry is voiced twice, and no paragraph summarises the one before it."""
 
 
+# The same section request laid out for prompt caching (2026-12-04): what is
+# the same on every call of a scene comes first (the brief, the rules, the
+# whole plan), then the prose so far, which only ever grows, and only then
+# what is this call's own (its slice of the plan, its job, its task). The
+# order the library used before put the section's own plan lines ahead of
+# the prose, so no provider could reuse anything past the rules. On Opus 5.5
+# through OpenRouter the cache-friendly order took per-paragraph writing from
+# about eight times the cost of one call to about twice (2026-11-08 A/B).
+# CACHE_BREAK marks where the reusable parts end; llm-backends turns it into
+# Anthropic cache points and removes it for every other provider.
+SCENE_SECTION_CACHED_TEMPLATE = """You are a creative fiction writer writing ONE SECTION of a scene, against a paragraph plan. Other calls write the other sections.
+
+{story_context}
+
+{craft_rules}
+
+{plan_rules}
+{whole_plan_section}{cache_break}{scene_so_far_section}
+## Your Section: paragraphs {first} to {last}
+
+{item_count} items, about {section_words} words in total.
+
+{plan_lines}
+{section_rules}{job_section}
+## Your Task
+
+{position_instruction}
+
+{continuity_rules}
+
+**OUTPUT FORMAT:** Output ONLY the prose for paragraphs {first} to {last}, each opening with its [n] marker. No title, no notes, no commentary, no text outside your section.
+
+Write paragraphs {first} to {last} now:"""
+
+
+def _cache_break() -> str:
+    """llm-backends' cache marker, or nothing on a package older than 0.3.0
+    (which would send the marker to the model as text)."""
+    try:
+        from llm_backends import CACHE_BREAK
+        return CACHE_BREAK
+    except ImportError:
+        return ""
+
+
 SCENE_SO_FAR_SECTION_TEMPLATE = """
 ## The Scene So Far (complete text, paragraphs 1 to {prior_last})
 
@@ -551,7 +596,10 @@ def format_scene_section_prompt(writer_context: dict, plan_lines: str,
                                 section_job: str = "",
                                 jobs_done: Optional[List[str]] = None,
                                 hide_ending: bool = False,
-                                event_rules: bool = False) -> str:
+                                event_rules: bool = False,
+                                section_rules: str = "",
+                                cache_layout: bool = False,
+                                whole_plan: str = "") -> str:
     """Format one section request for sectioned scene writing (DSL Slice 5).
 
     A masters-length chapter is roughly 3,165 words and a single request does
@@ -571,6 +619,14 @@ def format_scene_section_prompt(writer_context: dict, plan_lines: str,
     chapter re-performed it (2026-11-01 re-run); an early section now knows
     only its own job and what is already done. The final section sees
     everything, so the ending is still landed against the brief.
+
+    ``section_rules`` are rules that differ from section to section (the
+    style targets, scaled to the section's words). ``cache_layout`` puts
+    everything that repeats across a scene's calls first and marks it for
+    caching (``SCENE_SECTION_CACHED_TEMPLATE``), and shows ``whole_plan``
+    (the scene's whole paragraph plan) except to a section whose ending is
+    hidden, since the plan names the reveal. Off, the prompt is the old
+    layout byte for byte, with ``section_rules`` appended to ``plan_rules``.
     """
     ctx = dict(writer_context or {})
     hidden = bool(hide_ending and section_job and not is_last)
@@ -640,6 +696,37 @@ def format_scene_section_prompt(writer_context: dict, plan_lines: str,
             lines.append(SECTION_EVENT_RULES)
         job_section = "\n## Your Section's Job\n\n" + "\n".join(lines) + "\n"
 
+    if cache_layout:
+        brk = _cache_break()
+        so_far_cached = ""
+        if scene_so_far:
+            # One piece per paragraph, so a prompt that has grown since the
+            # last call still meets that call's cache entry at a boundary.
+            # The heading carries no paragraph count: it must not change.
+            paras = [p for p in scene_so_far.split("\n\n") if p.strip()]
+            so_far_cached = ("\n## The Scene So Far (complete text)\n\n"
+                             + "".join(p + "\n\n" + brk for p in paras))
+        whole = ""
+        if whole_plan and not hidden:
+            whole = "\n## The Whole Paragraph Plan\n\n" + whole_plan + "\n"
+        return SCENE_SECTION_CACHED_TEMPLATE.format(
+            story_context=story_context_section(ctx, task="write"),
+            craft_rules=craft_rules(ctx),
+            plan_rules=plan_rules,
+            whole_plan_section=whole,
+            cache_break=brk,
+            scene_so_far_section=so_far_cached,
+            first=first,
+            last=last,
+            item_count=item_count or (last - first + 1),
+            section_words=section_words,
+            plan_lines=plan_lines,
+            section_rules=("\n" + section_rules.strip() + "\n") if section_rules.strip() else "",
+            job_section=job_section,
+            position_instruction=position,
+            continuity_rules=chr(10).join(continuity),
+        )
+
     return SCENE_SECTION_PROMPT_TEMPLATE.format(
         story_context=story_context_section(ctx, task="write"),
         craft_rules=craft_rules(ctx),
@@ -648,7 +735,7 @@ def format_scene_section_prompt(writer_context: dict, plan_lines: str,
         first=first,
         last=last,
         plan_lines=plan_lines,
-        plan_rules=plan_rules,
+        plan_rules=plan_rules + section_rules,
         item_count=item_count or (last - first + 1),
         section_words=section_words,
         position_instruction=position,
