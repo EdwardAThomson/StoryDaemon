@@ -467,30 +467,9 @@ class MultiStagePlanner:
         counting. An unterminated string or an unclosed object at the end of
         the text is a response the model was still writing.
         """
-        if not text or not isinstance(text, str):
-            return False
-        start = text.find('{')
-        if start == -1:
-            return False
-        depth = 0
-        in_string = False
-        escaped = False
-        for ch in text[start:]:
-            if in_string:
-                if escaped:
-                    escaped = False
-                elif ch == '\\':
-                    escaped = True
-                elif ch == '"':
-                    in_string = False
-                continue
-            if ch == '"':
-                in_string = True
-            elif ch == '{':
-                depth += 1
-            elif ch == '}':
-                depth -= 1
-        return in_string or depth > 0
+        # The scan itself lives in llm_budget, shared with the extractors.
+        from .llm_budget import looks_truncated
+        return looks_truncated(text)
 
     @staticmethod
     def _is_degraded(plan) -> bool:

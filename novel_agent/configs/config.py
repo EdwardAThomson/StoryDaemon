@@ -28,7 +28,12 @@ DEFAULT_CONFIG = {
                                     # request from generation.scene_word_targets (word target
                                     # x tokens_per_word x scene_budget_multiplier). Kept so
                                     # old project configs load cleanly; nothing reads it.
-        'extractor_max_tokens': 2000,
+        'extractor_max_tokens': 2000,  # Fact extractor's answer budget (lore: lore_extractor_max_tokens, 1500).
+        'reasoning_headroom': 1000,  # Added to the extractors' and each sectioned-writing call's budget
+                                     # for a reasoning model's hidden thinking, which spends the same
+                                     # max_tokens: Opus 5.5 thought for 600-775 tokens on the extractors
+                                     # (2026-11-08) and cut their replies off. A JSON reply cut off anyway
+                                     # is retried once at double (agent/llm_budget.py). 0 turns it off.
         'timeout': 300,  # Per-call timeout (seconds), applied on every backend: the CLI
                          # backends' subprocess timeout (claude -p is a full agent, slower
                          # than a completion API) and, since 2026-07-12, the api backend's
