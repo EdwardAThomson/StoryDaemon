@@ -254,6 +254,7 @@
        "fold": "flaed"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -287,6 +288,7 @@
        "fold": "giefu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -320,7 +322,9 @@
        "fold": "guth"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "edith"
     },
     {
      "name": "Hild",
@@ -348,9 +352,11 @@
        "fold": "hild"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "hild"
     },
     {
      "name": "Æthelthryth",
@@ -383,6 +389,7 @@
        "fold": "thryth"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -418,6 +425,7 @@
        "fold": "giefu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -451,6 +459,7 @@
        "fold": "run"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -484,6 +493,7 @@
        "fold": "thryth"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -518,6 +528,7 @@
        "fold": "burh"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -555,7 +566,9 @@
        "fold": "hild"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "matilda"
     },
     {
      "name": "Alice",
@@ -592,7 +605,9 @@
        "fold": "heid"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "alice"
     },
     {
      "name": "Emma",
@@ -624,6 +639,7 @@
        "fold": "ermen"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -662,9 +678,11 @@
        "fold": "hanan"
       }
      ],
+     "partCount": 2,
      "sources": [
       "bible"
-     ]
+     ],
+     "same": "joan"
     },
     {
      "name": "Agnes",
@@ -696,6 +714,7 @@
        "fold": "hagnos"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -736,9 +755,11 @@
        "fold": "sheba"
       }
      ],
+     "partCount": 2,
      "sources": [
       "bible"
-     ]
+     ],
+     "same": "elizabeth"
     },
     {
      "name": "Margaret",
@@ -771,9 +792,11 @@
        "fold": "margarites"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "margaret"
     },
     {
      "name": "Ælfflæd",
@@ -806,6 +829,7 @@
        "fold": "flaed"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -839,6 +863,7 @@
        "fold": "burh"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -874,6 +899,7 @@
        "fold": "burh"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -909,6 +935,7 @@
        "fold": "giefu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -942,6 +969,7 @@
        "fold": "guth"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -975,6 +1003,7 @@
        "fold": "thryth"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1008,6 +1037,7 @@
        "fold": "flaed"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1040,6 +1070,7 @@
        "fold": "giefu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1073,6 +1104,7 @@
        "fold": "thryth"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -1104,6 +1136,7 @@
        "fold": "flaed"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1137,6 +1170,7 @@
        "fold": "swith"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1170,6 +1204,7 @@
        "fold": "thryth"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -1205,6 +1240,7 @@
        "fold": "waru"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1238,6 +1274,7 @@
        "fold": "wynn"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1271,6 +1308,7 @@
        "fold": "giefu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1304,6 +1342,7 @@
        "fold": "thryth"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1337,7 +1376,9 @@
        "fold": "guth"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "edith"
     },
     {
      "name": "Cecily",
@@ -1364,9 +1405,11 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "cecily"
     },
     {
      "name": "Beatrice",
@@ -1399,6 +1442,7 @@
        "fold": "beatus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -1421,6 +1465,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -1450,6 +1495,7 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -1477,6 +1523,7 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -1505,6 +1552,7 @@
        "fold": "christianus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -1533,9 +1581,11 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "katherine"
     },
     {
      "name": "Mabel",
@@ -1567,7 +1617,9 @@
        "fold": "amabilis"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "mabel"
     },
     {
      "name": "Sibyl",
@@ -1598,6 +1650,7 @@
        "fold": "sibylla"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -1620,6 +1673,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -1654,6 +1708,7 @@
        "fold": "lux"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -1682,6 +1737,7 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "gods"
      ]
@@ -1717,6 +1773,7 @@
        "fold": "id"
       }
      ],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -1749,6 +1806,7 @@
        "fold": "constantia"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -1780,6 +1838,7 @@
        "fold": "basileia"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -1817,6 +1876,7 @@
        "fold": "hippos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1850,6 +1910,7 @@
        "fold": "wine"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1883,6 +1944,7 @@
        "fold": "stan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1916,6 +1978,7 @@
        "fold": "raed"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -1949,7 +2012,9 @@
        "fold": "weard"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "edward"
     },
     {
      "name": "Æthelstan",
@@ -1982,6 +2047,7 @@
        "fold": "stan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2015,6 +2081,7 @@
        "fold": "ric"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2048,6 +2115,7 @@
        "fold": "weald"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint",
       "gods"
@@ -2085,6 +2153,7 @@
        "fold": "beorht"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -2120,6 +2189,7 @@
        "fold": "noth"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2157,7 +2227,9 @@
        "fold": "helm"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "william"
     },
     {
      "name": "Robert",
@@ -2193,7 +2265,9 @@
        "fold": "beraht"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "robert"
     },
     {
      "name": "Richard",
@@ -2229,6 +2303,7 @@
        "fold": "hard"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2266,6 +2341,7 @@
        "fold": "heri"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2299,6 +2375,7 @@
        "fold": "fridu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2336,10 +2413,12 @@
        "fold": "hanan"
       }
      ],
+     "partCount": 2,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "john"
     },
     {
      "name": "Hugh",
@@ -2371,6 +2450,7 @@
        "fold": "hug"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -2406,6 +2486,7 @@
        "fold": "raed"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2439,9 +2520,11 @@
        "fold": "mund"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "edmund"
     },
     {
      "name": "Eadgar",
@@ -2474,6 +2557,7 @@
        "fold": "gar"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2507,6 +2591,7 @@
        "fold": "wulf"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2540,6 +2625,7 @@
        "fold": "here"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2573,6 +2659,7 @@
        "fold": "wulf"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2606,6 +2693,7 @@
        "fold": "beorht"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2639,6 +2727,7 @@
        "fold": "wulf"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2672,6 +2761,7 @@
        "fold": "ric"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2705,6 +2795,7 @@
        "fold": "ric"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2738,6 +2829,7 @@
        "fold": "ric"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2771,6 +2863,7 @@
        "fold": "beorht"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2804,6 +2897,7 @@
        "fold": "gar"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2837,6 +2931,7 @@
        "fold": "wulf"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2876,6 +2971,7 @@
        "fold": "stan"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -2911,6 +3007,7 @@
        "fold": "wine"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -2944,9 +3041,11 @@
        "fold": "weard"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "edward"
     },
     {
      "name": "Edmund",
@@ -2979,9 +3078,11 @@
        "fold": "mund"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "edmund"
     },
     {
      "name": "Thomas",
@@ -3015,6 +3116,7 @@
        "fold": "toma"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
@@ -3055,7 +3157,9 @@
        "fold": "ric"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "henry"
     },
     {
      "name": "Ralph",
@@ -3092,6 +3196,7 @@
        "fold": "wulf"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -3128,6 +3233,7 @@
        "fold": "ger"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -3165,6 +3271,7 @@
        "fold": "beraht"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -3205,6 +3312,7 @@
        "fold": "laos"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -3239,9 +3347,11 @@
        "fold": "shama"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible"
-     ]
+     ],
+     "same": "simon"
     },
     {
      "name": "Peter",
@@ -3273,10 +3383,12 @@
        "fold": "petros"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "peter"
     },
     {
      "name": "Adam",
@@ -3308,6 +3420,7 @@
        "fold": "adama"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible"
      ]
@@ -3342,6 +3455,7 @@
        "fold": "stephanos"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
@@ -3382,6 +3496,7 @@
        "fold": "wald"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -3418,6 +3533,7 @@
        "fold": "wini"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -3454,9 +3570,11 @@
        "fold": "hippos"
       }
      ],
+     "partCount": 2,
      "sources": [
       "bible"
-     ]
+     ],
+     "same": "philip"
     },
     {
      "name": "Alan",
@@ -3483,6 +3601,7 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -3515,6 +3634,7 @@
        "fold": "laurentius"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -3543,6 +3663,7 @@
       "romance"
      ],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "saint",
       "gods"
@@ -3574,7 +3695,8 @@
        "gloss": "smith, metalworker",
        "fold": "smith"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Baker",
@@ -3600,7 +3722,8 @@
        "gloss": "baker",
        "fold": "baecere"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Fletcher",
@@ -3631,7 +3754,8 @@
        "gloss": "arrow",
        "fold": "fleche"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Taylor",
@@ -3662,7 +3786,8 @@
        "gloss": "to cut",
        "fold": "taillier"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Wright",
@@ -3689,7 +3814,8 @@
        "gloss": "maker, craftsman",
        "fold": "wyrhta"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Thatcher",
@@ -3715,7 +3841,8 @@
        "gloss": "thatch",
        "fold": "thaec"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Chapman",
@@ -3746,7 +3873,8 @@
        "gloss": "man",
        "fold": "mann"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Cooper",
@@ -3772,7 +3900,8 @@
        "gloss": "cask-maker",
        "fold": "couper"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Ward",
@@ -3798,7 +3927,8 @@
        "gloss": "guard, watchman",
        "fold": "weard"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Shepherd",
@@ -3829,7 +3959,8 @@
        "gloss": "herdsman",
        "fold": "hierde"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Atwood",
@@ -3860,7 +3991,8 @@
        "gloss": "wood",
        "fold": "wode"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Atwater",
@@ -3891,7 +4023,8 @@
        "gloss": "water",
        "fold": "water"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Hill",
@@ -3917,7 +4050,8 @@
        "gloss": "hill",
        "fold": "hyll"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Underwood",
@@ -3948,7 +4082,8 @@
        "gloss": "wood",
        "fold": "wudu"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Bradford",
@@ -3980,7 +4115,8 @@
        "gloss": "ford",
        "fold": "ford"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Brown",
@@ -4002,7 +4138,8 @@
       "romance"
      ],
      "viaFamilies": [],
-     "parts": []
+     "parts": [],
+     "partCount": 1
     },
     {
      "name": "White",
@@ -4028,7 +4165,8 @@
        "gloss": "white",
        "fold": "hwit"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Little",
@@ -4055,7 +4193,8 @@
        "gloss": "small",
        "fold": "lytel"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Armstrong",
@@ -4087,7 +4226,8 @@
        "gloss": "strong",
        "fold": "strong"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Johnson",
@@ -4114,7 +4254,8 @@
        "gloss": "son",
        "fold": "sone"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Wilkinson",
@@ -4140,7 +4281,8 @@
        "gloss": "son",
        "fold": "sone"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Dickson",
@@ -4166,7 +4308,8 @@
        "gloss": "son",
        "fold": "sone"
       }
-     ]
+     ],
+     "partCount": 2
     }
    ],
    "regions": []
@@ -4227,6 +4370,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4259,6 +4403,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4287,6 +4432,7 @@
        "fold": "bjorg"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4321,6 +4467,7 @@
        "fold": "run"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4355,6 +4502,7 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4386,6 +4534,7 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4414,6 +4563,7 @@
        "fold": "dis"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4437,6 +4587,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "gods"
      ]
@@ -4465,7 +4616,9 @@
        "fold": "heilagr"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "helga"
     },
     {
      "name": "Ása",
@@ -4492,6 +4645,7 @@
        "fold": "ass"
       }
      ],
+     "partCount": 1,
      "sources": [
       "gods"
      ]
@@ -4521,6 +4675,7 @@
        "fold": "dis"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4554,6 +4709,7 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4585,6 +4741,7 @@
        "fold": "dis"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4623,6 +4780,7 @@
        "fold": "unna"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4650,6 +4808,7 @@
        "fold": "authr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -4681,6 +4840,7 @@
        "fold": "garthr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4715,6 +4875,7 @@
        "fold": "ljotr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4747,6 +4908,7 @@
        "fold": "garthr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4774,6 +4936,7 @@
        "fold": "bjorg"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4803,6 +4966,7 @@
        "fold": "unnr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -4829,6 +4993,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4857,6 +5022,7 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4891,6 +5057,7 @@
        "fold": "dis"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -4931,6 +5098,7 @@
        "fold": "unna"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -4963,6 +5131,7 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -4992,6 +5161,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5016,6 +5186,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -5048,6 +5219,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5077,9 +5249,11 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
-     ]
+     ],
+     "same": "hild"
     },
     {
      "name": "Oddný",
@@ -5110,6 +5284,7 @@
        "fold": "ny"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5141,6 +5316,7 @@
        "fold": "bjorg"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5172,6 +5348,7 @@
        "fold": "garthr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5198,6 +5375,7 @@
        "fold": "hallr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5232,6 +5410,7 @@
        "fold": "run"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -5266,9 +5445,11 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
-     ]
+     ],
+     "same": "brunhild"
     },
     {
      "name": "Ingunn",
@@ -5300,6 +5481,7 @@
        "fold": "unna"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5329,6 +5511,7 @@
        "fold": "bjorg"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5363,6 +5546,7 @@
        "fold": "leif"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5394,6 +5578,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5426,6 +5611,7 @@
        "fold": "ny"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -5460,6 +5646,7 @@
        "fold": "vor"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -5489,6 +5676,7 @@
        "fold": "groa"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -5529,6 +5717,7 @@
        "fold": "or"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5560,6 +5749,7 @@
        "fold": "unnr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5592,6 +5782,7 @@
        "fold": "unna"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5625,6 +5816,7 @@
        "fold": "dis"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5656,6 +5848,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5682,6 +5875,7 @@
        "fold": "hildr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5717,6 +5911,7 @@
        "fold": "laug"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods",
       "legend"
@@ -5751,9 +5946,11 @@
        "fold": "heithr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
-     ]
+     ],
+     "same": "ragnheid"
     },
     {
      "name": "Ásbjǫrn",
@@ -5784,6 +5981,7 @@
        "fold": "bjorn"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5813,6 +6011,7 @@
        "fold": "steinn"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5842,6 +6041,7 @@
        "fold": "ketill"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -5876,6 +6076,7 @@
        "fold": "valdr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -5908,6 +6109,7 @@
        "fold": "leifr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -5942,6 +6144,7 @@
        "fold": "vorthr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -5970,6 +6173,7 @@
        "fold": "bjorn"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6002,6 +6206,7 @@
        "fold": "herr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods",
       "legend"
@@ -6037,6 +6242,7 @@
        "fold": "herr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6063,6 +6269,7 @@
        "fold": "hrafn"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6089,6 +6296,7 @@
        "fold": "ulfr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6127,6 +6335,7 @@
        "fold": "rikr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6153,6 +6362,7 @@
        "fold": "ketill"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6185,6 +6395,7 @@
        "fold": "danr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6212,6 +6423,7 @@
        "fold": "sveinn"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6239,6 +6451,7 @@
        "fold": "leifr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6271,6 +6484,7 @@
        "fold": "konr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6299,6 +6513,7 @@
        "fold": "agi"
       }
      ],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -6325,7 +6540,9 @@
       "germanic"
      ],
      "parts": [],
-     "sources": []
+     "partCount": 0,
+     "sources": [],
+     "same": "niall"
     },
     {
      "name": "Kári",
@@ -6358,6 +6575,7 @@
        "fold": "karr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6384,6 +6602,7 @@
        "fold": "ormr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6416,6 +6635,7 @@
        "fold": "ulfr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6447,6 +6667,7 @@
        "fold": "bjorn"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6479,6 +6700,7 @@
        "fold": "herr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -6514,6 +6736,7 @@
        "fold": "bein"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6541,6 +6764,7 @@
        "fold": "ulfr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -6570,6 +6794,7 @@
        "fold": "hallr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6602,6 +6827,7 @@
        "fold": "ketill"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6630,6 +6856,7 @@
        "fold": "gretta"
       }
      ],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -6663,6 +6890,7 @@
        "fold": "snerrinn"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6690,6 +6918,7 @@
        "fold": "ari"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6717,6 +6946,7 @@
        "fold": "floki"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6744,6 +6974,7 @@
        "fold": "ulfr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -6773,6 +7004,7 @@
        "fold": "knutr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6805,6 +7037,7 @@
        "fold": "mundr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -6838,6 +7071,7 @@
        "fold": "bjorn"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6870,6 +7104,7 @@
        "fold": "steinn"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6902,6 +7137,7 @@
        "fold": "mundr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6935,6 +7171,7 @@
        "fold": "gisli"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -6968,6 +7205,7 @@
        "fold": "frithr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -6999,6 +7237,7 @@
        "fold": "mundr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -7028,6 +7267,7 @@
        "fold": "grima"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7059,6 +7299,7 @@
        "fold": "herr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7086,6 +7327,7 @@
        "fold": "geirr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -7121,6 +7363,7 @@
        "fold": "hjaltland"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7147,6 +7390,7 @@
        "fold": "skegg"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7190,6 +7434,7 @@
        "fold": "vindr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7216,6 +7461,7 @@
        "fold": "finnr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7247,6 +7493,7 @@
        "fold": "attila"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -7271,6 +7518,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": []
     }
    ],
@@ -7303,7 +7551,8 @@
        "gloss": "red",
        "fold": "rauthr"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "inn hárfagri",
@@ -7338,7 +7587,8 @@
        "gloss": "fair, beautiful",
        "fold": "fagr"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "inn digri",
@@ -7368,7 +7618,8 @@
        "gloss": "stout, thick",
        "fold": "digr"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "inn spaki",
@@ -7398,7 +7649,8 @@
        "gloss": "wise",
        "fold": "spakr"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "inn gamli",
@@ -7428,7 +7680,8 @@
        "gloss": "old",
        "fold": "gamall"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "blóðøx",
@@ -7457,7 +7710,8 @@
        "gloss": "axe",
        "fold": "ox"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "in djúpúðga",
@@ -7492,7 +7746,8 @@
        "gloss": "mind, thought",
        "fold": "uth"
       }
-     ]
+     ],
+     "partCount": 2
     }
    ],
    "regions": []
@@ -7529,6 +7784,7 @@
        "fold": "briganti"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint",
       "gods"
@@ -7562,6 +7818,7 @@
        "fold": "flaith"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7592,6 +7849,7 @@
        "fold": "flaith"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7618,6 +7876,7 @@
        "fold": "der"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7643,6 +7902,7 @@
        "fold": "sadb"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7668,6 +7928,7 @@
        "fold": "mor"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7694,6 +7955,7 @@
        "fold": "eithne"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -7726,6 +7988,7 @@
        "fold": "gel"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7756,6 +8019,7 @@
        "fold": "guala"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -7784,6 +8048,7 @@
        "fold": "gran"
       }
      ],
+     "partCount": 0,
      "sources": [
       "legend"
      ]
@@ -7816,6 +8081,7 @@
        "fold": "tigern"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -7848,6 +8114,7 @@
        "fold": "finn"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7878,6 +8145,7 @@
        "fold": "fion"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7903,6 +8171,7 @@
        "fold": "mid"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -7930,6 +8199,7 @@
        "fold": "sorchae"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -7955,6 +8225,7 @@
        "fold": "blath"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -7981,6 +8252,7 @@
        "fold": "brig"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -8011,6 +8283,7 @@
        "fold": "walos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -8042,9 +8315,11 @@
        "fold": "for"
       }
      ],
+     "partCount": 0,
      "sources": [
       "legend"
-     ]
+     ],
+     "same": "niall"
     },
     {
      "name": "Aodh",
@@ -8069,6 +8344,7 @@
        "fold": "aed"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -8095,6 +8371,7 @@
        "fold": "cobar"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -8128,6 +8405,7 @@
        "fold": "mac"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -8161,6 +8439,7 @@
        "fold": "format"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -8193,6 +8472,7 @@
        "fold": "gus"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -8226,6 +8506,7 @@
        "fold": "cath"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -8257,6 +8538,7 @@
        "fold": "gan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -8288,6 +8570,7 @@
        "fold": "ri"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -8313,6 +8596,7 @@
        "fold": "tadg"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -8338,6 +8622,7 @@
        "fold": "colum"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -8370,6 +8655,7 @@
        "fold": "fal"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -8395,6 +8681,7 @@
        "fold": "lorcc"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -8422,6 +8709,7 @@
        "fold": "gal"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -8456,7 +8744,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Briain",
@@ -8486,7 +8775,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Conchobhair",
@@ -8516,7 +8806,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Domhnaill",
@@ -8546,7 +8837,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Mac Carthaigh",
@@ -8576,7 +8868,8 @@
        "gloss": "son",
        "fold": "mac"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Ceallaigh",
@@ -8607,7 +8900,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Súilleabháin",
@@ -8643,7 +8937,8 @@
        "gloss": "eye",
        "fold": "suil"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Ruairc",
@@ -8683,7 +8978,8 @@
        "gloss": "ruler",
        "fold": "rikr"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Mac Murchadha",
@@ -8723,7 +9019,8 @@
        "gloss": "battle",
        "fold": "cath"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Conaill",
@@ -8753,7 +9050,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Dubhghaill",
@@ -8793,7 +9091,8 @@
        "gloss": "foreigner",
        "fold": "gall"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Mac Mathghamhna",
@@ -8823,7 +9122,8 @@
        "gloss": "son",
        "fold": "mac"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Mórdha",
@@ -8858,7 +9158,8 @@
        "gloss": "majestic, great",
        "fold": "morda"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Dochartaigh",
@@ -8888,7 +9189,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Mac Diarmada",
@@ -8918,7 +9220,8 @@
        "gloss": "son",
        "fold": "mac"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Cearbhaill",
@@ -8949,7 +9252,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Donnchadha",
@@ -8979,7 +9283,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Floinn",
@@ -9009,7 +9314,8 @@
        "gloss": "descendant",
        "fold": "o"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Mac Aodha",
@@ -9039,7 +9345,8 @@
        "gloss": "son",
        "fold": "mac"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ó Dubhthaigh",
@@ -9074,7 +9381,8 @@
        "gloss": "dark, black",
        "fold": "dub"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Mac Con Mara",
@@ -9114,7 +9422,8 @@
        "gloss": "sea",
        "fold": "muir"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Mac Giolla Phádraig",
@@ -9154,7 +9463,8 @@
        "gloss": "Patrick",
        "fold": "padraig"
       }
-     ]
+     ],
+     "partCount": 3
     }
    ],
    "regions": []
@@ -9213,6 +9523,7 @@
        "fold": "lliant"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9237,6 +9548,7 @@
        "fold": "car"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9266,6 +9578,7 @@
        "fold": "hagnos"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -9292,6 +9605,7 @@
        "fold": "gwlad"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -9321,6 +9635,7 @@
        "fold": "gwystl"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9349,6 +9664,7 @@
        "fold": "hayah"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible"
      ]
@@ -9381,6 +9697,7 @@
        "fold": "cu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9409,9 +9726,11 @@
        "fold": "margarites"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "margaret"
     },
     {
      "name": "Elen",
@@ -9431,6 +9750,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "legend"
      ]
@@ -9463,6 +9783,7 @@
        "fold": "cu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9492,10 +9813,12 @@
        "fold": "yohanan"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "joan"
     },
     {
      "name": "Catrin",
@@ -9519,9 +9842,11 @@
       "celtic"
      ],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "katherine"
     },
     {
      "name": "Mallt",
@@ -9554,7 +9879,9 @@
        "fold": "hild"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "matilda"
     },
     {
      "name": "Gwenhwyfar",
@@ -9585,6 +9912,7 @@
        "fold": "sebara"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -9617,6 +9945,7 @@
        "fold": "dydd"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -9647,7 +9976,9 @@
        "fold": "amabilis"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "mabel"
     },
     {
      "name": "Llywelyn",
@@ -9678,6 +10009,7 @@
        "fold": "eilun"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9709,6 +10041,7 @@
        "fold": "udd"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9734,6 +10067,7 @@
        "fold": "rhys"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -9760,6 +10094,7 @@
        "fold": "eugenes"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -9792,6 +10127,7 @@
        "fold": "gwel"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9817,6 +10153,7 @@
        "fold": "mad"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9846,10 +10183,12 @@
        "fold": "dod"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "david"
     },
     {
      "name": "Cadwaladr",
@@ -9878,6 +10217,7 @@
        "fold": "gwaladr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9908,6 +10248,7 @@
        "fold": "berth"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9939,6 +10280,7 @@
        "fold": "udd"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9964,6 +10306,7 @@
        "fold": "blaidd"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -9994,6 +10337,7 @@
        "fold": "rix"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -10035,6 +10379,7 @@
        "fold": "or"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -10068,7 +10413,9 @@
        "fold": "helm"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "william"
     },
     {
      "name": "Ieuan",
@@ -10097,10 +10444,12 @@
        "fold": "yohanan"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "john"
     },
     {
      "name": "Caradog",
@@ -10125,6 +10474,7 @@
        "fold": "car"
       }
      ],
+     "partCount": 2,
      "sources": []
     }
    ],
@@ -10164,6 +10514,7 @@
        "fold": "iovilios"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10190,6 +10541,7 @@
        "fold": "cornu"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10216,6 +10568,7 @@
        "fold": "claudus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10242,6 +10595,7 @@
        "fold": "aemulus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10266,6 +10620,7 @@
        "fold": "faba"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10290,6 +10645,7 @@
        "fold": "valere"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10316,6 +10672,7 @@
        "fold": "lividus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10341,6 +10698,7 @@
        "fold": "octavus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10365,6 +10723,7 @@
        "fold": "flavus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10390,6 +10749,7 @@
        "fold": "iuno"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10415,6 +10775,7 @@
        "fold": "porcus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10439,6 +10800,7 @@
        "fold": "domitus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10463,7 +10825,9 @@
        "fold": "caecus"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "cecily"
     },
     {
      "name": "Marcia",
@@ -10481,6 +10845,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10506,6 +10871,7 @@
        "fold": "pompe"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10532,6 +10898,7 @@
        "fold": "licinus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10558,6 +10925,7 @@
        "fold": "gaudere"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10578,6 +10946,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "gods"
      ]
@@ -10605,6 +10974,7 @@
        "fold": "lux"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10631,6 +11001,7 @@
        "fold": "populus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10655,6 +11026,7 @@
        "fold": "quintus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10679,6 +11051,7 @@
        "fold": "sextus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10703,6 +11076,7 @@
        "fold": "septimus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10727,6 +11101,7 @@
        "fold": "decimus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10747,6 +11122,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -10773,6 +11149,7 @@
        "fold": "naevus"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10799,6 +11176,7 @@
        "fold": "mane"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10830,6 +11208,7 @@
        "fold": "servus"
       }
      ],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -10856,6 +11235,7 @@
        "fold": "spurius"
       }
      ],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -10880,6 +11260,7 @@
        "fold": "tiberis"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -10906,6 +11287,7 @@
        "fold": "numerus"
       }
      ],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -10931,6 +11313,7 @@
        "fold": "postumus"
       }
      ],
+     "partCount": 1,
      "sources": []
     }
    ],
@@ -10957,7 +11340,8 @@
        "gloss": "chickpea",
        "fold": "cicer"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Caesar",
@@ -10992,7 +11376,8 @@
        "gloss": "to cut",
        "fold": "caedere"
       }
-     ]
+     ],
+     "partCount": 0
     },
     {
      "name": "Agricola",
@@ -11020,7 +11405,8 @@
        "gloss": "to till",
        "fold": "colere"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Pictor",
@@ -11044,7 +11430,8 @@
        "gloss": "to paint",
        "fold": "pingere"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Figulus",
@@ -11067,7 +11454,8 @@
        "gloss": "to shape (clay)",
        "fold": "fingere"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Bubulcus",
@@ -11090,7 +11478,8 @@
        "gloss": "ox",
        "fold": "bos"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Rufus",
@@ -11113,7 +11502,8 @@
        "gloss": "red",
        "fold": "rufus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Brutus",
@@ -11136,7 +11526,8 @@
        "gloss": "heavy, dull",
        "fold": "brutus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Cato",
@@ -11159,7 +11550,8 @@
        "gloss": "shrewd, sharp",
        "fold": "catus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Naso",
@@ -11183,7 +11575,8 @@
        "gloss": "nose",
        "fold": "nasus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Crassus",
@@ -11206,7 +11599,8 @@
        "gloss": "thick, fat",
        "fold": "crassus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Varus",
@@ -11229,7 +11623,8 @@
        "gloss": "bow-legged",
        "fold": "varus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Balbus",
@@ -11252,7 +11647,8 @@
        "gloss": "stammering",
        "fold": "balbus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Calvus",
@@ -11275,7 +11671,8 @@
        "gloss": "bald",
        "fold": "calvus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Longus",
@@ -11298,7 +11695,8 @@
        "gloss": "long",
        "fold": "longus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Scaevola",
@@ -11322,7 +11720,8 @@
        "gloss": "left",
        "fold": "scaevus"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Strabo",
@@ -11345,7 +11744,8 @@
        "gloss": "squinter",
        "fold": "strabo"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Lepidus",
@@ -11368,7 +11768,8 @@
        "gloss": "charming, elegant",
        "fold": "lepidus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Felix",
@@ -11392,7 +11793,8 @@
        "gloss": "lucky, fortunate",
        "fold": "felix"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Severus",
@@ -11415,7 +11817,8 @@
        "gloss": "stern, strict",
        "fold": "severus"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Pulcher",
@@ -11439,7 +11842,8 @@
        "gloss": "beautiful",
        "fold": "pulcher"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Flaccus",
@@ -11463,7 +11867,8 @@
        "gloss": "flabby, flap-eared",
        "fold": "flaccus"
       }
-     ]
+     ],
+     "partCount": 1
     }
    ],
    "regions": []
@@ -11505,6 +11910,7 @@
        "fold": "aristos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11529,6 +11935,7 @@
        "fold": "arete"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -11554,6 +11961,7 @@
        "fold": "aspasios"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -11584,6 +11992,7 @@
        "fold": "nike"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11614,6 +12023,7 @@
        "fold": "nike"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11643,6 +12053,7 @@
        "fold": "dike"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -11674,6 +12085,7 @@
        "fold": "pater"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11704,6 +12116,7 @@
        "fold": "hippos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11734,6 +12147,7 @@
        "fold": "arete"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11759,6 +12173,7 @@
        "fold": "gorgos"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -11789,6 +12204,7 @@
        "fold": "mache"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11818,6 +12234,7 @@
        "fold": "nike"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11847,6 +12264,7 @@
        "fold": "dotos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11871,6 +12289,7 @@
        "fold": "myrtos"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -11895,6 +12314,7 @@
        "fold": "melissa"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -11919,6 +12339,7 @@
        "fold": "time"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11949,6 +12370,7 @@
        "fold": "kleos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -11978,6 +12400,7 @@
        "fold": "kleos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12007,6 +12430,7 @@
        "fold": "kleos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12036,6 +12460,7 @@
        "fold": "telos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12065,7 +12490,9 @@
        "fold": "hippos"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "philip"
     },
     {
      "name": "Alexandros",
@@ -12089,6 +12516,7 @@
        "fold": "alexein"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12118,6 +12546,7 @@
        "fold": "sthenos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12142,6 +12571,7 @@
        "fold": "nike"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12171,7 +12601,9 @@
        "fold": "doron"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "theodore"
     },
     {
      "name": "Hippokrates",
@@ -12200,6 +12632,7 @@
        "fold": "kratos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12224,6 +12657,7 @@
        "fold": "lysis"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12248,6 +12682,7 @@
        "fold": "kallos"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12277,6 +12712,7 @@
        "fold": "sthenos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12306,6 +12742,7 @@
        "fold": "laos"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12336,6 +12773,7 @@
        "fold": "idas"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12360,6 +12798,7 @@
        "fold": "genes"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -12423,7 +12862,9 @@
        "fold": "mry"
       }
      ],
-     "sources": []
+     "partCount": 0,
+     "sources": [],
+     "same": "mary"
     },
     {
      "name": "Sarah",
@@ -12448,6 +12889,7 @@
        "fold": "sarah"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12474,6 +12916,7 @@
        "fold": "root"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12498,6 +12941,7 @@
        "fold": "rachel"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12529,6 +12973,7 @@
        "fold": "littu"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12554,7 +12999,9 @@
        "fold": "channah"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "hannah"
     },
     {
      "name": "Deborah",
@@ -12579,6 +13026,7 @@
        "fold": "devorah"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12603,6 +13051,7 @@
        "fold": "tamar"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12633,6 +13082,7 @@
        "fold": "gil"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12657,6 +13107,7 @@
        "fold": "yehudit"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12682,6 +13133,7 @@
        "fold": "hadas"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12712,7 +13164,9 @@
        "fold": "shava"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "elizabeth"
     },
     {
      "name": "Naomi",
@@ -12736,6 +13190,7 @@
        "fold": "omi"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12761,6 +13216,7 @@
        "fold": "tsippor"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12785,6 +13241,7 @@
        "fold": "shoshannah"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12810,6 +13267,7 @@
        "fold": "shalom"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12835,7 +13293,9 @@
        "fold": "dawid"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "david"
     },
     {
      "name": "Solomon",
@@ -12859,6 +13319,7 @@
        "fold": "shalom"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12888,6 +13349,7 @@
        "fold": "natan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12913,6 +13375,7 @@
        "fold": "natan"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -12954,6 +13417,7 @@
        "fold": "el"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -12978,7 +13442,9 @@
        "fold": "yosef"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "joseph"
     },
     {
      "name": "Benjamin",
@@ -13007,6 +13473,7 @@
        "fold": "yamin"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13036,7 +13503,9 @@
        "fold": "el"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "daniel"
     },
     {
      "name": "Isaac",
@@ -13060,6 +13529,7 @@
        "fold": "yitschaq"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -13086,6 +13556,7 @@
        "fold": "with"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -13115,6 +13586,7 @@
        "fold": "azar"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13140,6 +13612,7 @@
        "fold": "yadah"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -13165,7 +13638,9 @@
        "fold": "shama"
       }
      ],
-     "sources": []
+     "partCount": 1,
+     "sources": [],
+     "same": "simon"
     },
     {
      "name": "Mattathias",
@@ -13195,6 +13670,7 @@
        "fold": "yah"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13225,6 +13701,7 @@
        "fold": "yasha"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13254,6 +13731,7 @@
        "fold": "yahu"
       }
      ],
+     "partCount": 2,
      "sources": []
     }
    ],
@@ -13371,6 +13849,7 @@
        "fold": "gard"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13401,6 +13880,7 @@
        "fold": "trut"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -13433,9 +13913,11 @@
        "fold": "hiltja"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "matilda"
     },
     {
      "name": "Adalheid",
@@ -13465,9 +13947,11 @@
        "fold": "heit"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "alice"
     },
     {
      "name": "Gisela",
@@ -13493,6 +13977,7 @@
        "fold": "gisal"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -13518,6 +14003,7 @@
        "fold": "beraht"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -13548,7 +14034,9 @@
        "fold": "hild"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "brunhild"
     },
     {
      "name": "Kunigund",
@@ -13578,6 +14066,7 @@
        "fold": "gund"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -13610,6 +14099,7 @@
        "fold": "wig"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -13642,6 +14132,7 @@
        "fold": "gard"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13672,6 +14163,7 @@
        "fold": "trut"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13702,6 +14194,7 @@
        "fold": "rad"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13732,6 +14225,7 @@
        "fold": "gard"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13762,6 +14256,7 @@
        "fold": "hild"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13792,6 +14287,7 @@
        "fold": "gund"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -13823,6 +14319,7 @@
        "fold": "bergan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13853,7 +14350,9 @@
        "fold": "beraht"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "robert"
     },
     {
      "name": "Karl",
@@ -13878,6 +14377,7 @@
        "fold": "karal"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -13908,6 +14408,7 @@
        "fold": "wig"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13938,6 +14439,7 @@
        "fold": "heri"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13968,6 +14470,7 @@
        "fold": "reiks"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -13998,6 +14501,7 @@
        "fold": "reiks"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14023,6 +14527,7 @@
        "fold": "wulfs"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14053,7 +14558,9 @@
        "fold": "helm"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "william"
     },
     {
      "name": "Heimirich",
@@ -14083,7 +14590,9 @@
        "fold": "rihhi"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "henry"
     },
     {
      "name": "Otto",
@@ -14108,6 +14617,7 @@
        "fold": "ot"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -14138,6 +14648,7 @@
        "fold": "rat"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14168,6 +14679,7 @@
        "fold": "hart"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -14200,6 +14712,7 @@
        "fold": "hart"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14230,6 +14743,7 @@
        "fold": "brant"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -14262,6 +14776,7 @@
        "fold": "wolf"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14292,6 +14807,7 @@
        "fold": "hart"
       }
      ],
+     "partCount": 2,
      "sources": []
     }
    ],
@@ -14363,9 +14879,11 @@
        "fold": "heilagr"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "helga"
     },
     {
      "name": "Lyudmila",
@@ -14398,6 +14916,7 @@
        "fold": "milu"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -14433,6 +14952,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14466,6 +14986,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14499,6 +15020,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14532,6 +15054,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14565,6 +15088,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14598,6 +15122,7 @@
        "fold": "nega"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14637,6 +15162,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14670,6 +15196,7 @@
        "fold": "deyati"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -14703,7 +15230,9 @@
        "fold": "heithr"
       }
      ],
-     "sources": []
+     "partCount": 2,
+     "sources": [],
+     "same": "ragnheid"
     },
     {
      "name": "Anna",
@@ -14731,10 +15260,12 @@
        "fold": "hannah"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "hannah"
     },
     {
      "name": "Yelena",
@@ -14768,6 +15299,7 @@
        "fold": "selene"
       }
      ],
+     "partCount": 0,
      "sources": [
       "saint"
      ]
@@ -14793,10 +15325,12 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "mary"
     },
     {
      "name": "Marfa",
@@ -14824,6 +15358,7 @@
        "fold": "marta"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
@@ -14860,6 +15395,7 @@
        "fold": "praxis"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -14905,6 +15441,7 @@
        "fold": "phren"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -14940,6 +15477,7 @@
        "fold": "dokeo"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -14969,6 +15507,7 @@
        "fold": "eirene"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -14998,6 +15537,7 @@
        "fold": "agathos"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -15033,6 +15573,7 @@
        "fold": "dosis"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -15070,6 +15611,7 @@
        "fold": "miru"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15103,6 +15645,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15136,6 +15679,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15168,6 +15712,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15203,6 +15748,7 @@
        "fold": "vladeti"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15238,6 +15784,7 @@
        "fold": "polk"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15271,6 +15818,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15304,6 +15852,7 @@
        "fold": "slava"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15334,6 +15883,7 @@
        "fold": "heilagr"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -15365,6 +15915,7 @@
        "fold": "perhaps"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -15400,6 +15951,7 @@
        "fold": "leifr"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint",
       "gods"
@@ -15428,6 +15980,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "saint"
      ]
@@ -15460,10 +16013,12 @@
        "fold": "hanan"
       }
      ],
+     "partCount": 2,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "john"
     },
     {
      "name": "Vasiliy",
@@ -15497,6 +16052,7 @@
        "fold": "basileus"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -15523,6 +16079,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": [
       "saint",
       "gods"
@@ -15561,6 +16118,7 @@
        "fold": "andros"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
@@ -15598,9 +16156,11 @@
        "fold": "doron"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
-     ]
+     ],
+     "same": "theodore"
     },
     {
      "name": "Yuriy",
@@ -15640,6 +16200,7 @@
        "fold": "ergon"
       }
      ],
+     "partCount": 2,
      "sources": [
       "saint"
      ]
@@ -15677,10 +16238,12 @@
        "fold": "el"
       }
      ],
+     "partCount": 2,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "daniel"
     },
     {
      "name": "Mikhail",
@@ -15720,6 +16283,7 @@
        "fold": "el"
       }
      ],
+     "partCount": 3,
      "sources": [
       "bible",
       "saint"
@@ -15753,10 +16317,12 @@
        "fold": "petros"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "saint"
-     ]
+     ],
+     "same": "peter"
     },
     {
      "name": "Konstantin",
@@ -15786,6 +16352,7 @@
        "fold": "constans"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -15817,6 +16384,7 @@
        "fold": "gregorein"
       }
      ],
+     "partCount": 1,
      "sources": [
       "saint"
      ]
@@ -16445,6 +17013,7 @@
        "fold": "khdj"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16472,6 +17041,7 @@
        "fold": "ftm"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16499,6 +17069,7 @@
        "fold": "ysh"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16521,6 +17092,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "islam"
      ]
@@ -16543,10 +17115,12 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "bible",
       "islam"
-     ]
+     ],
+     "same": "mary"
     },
     {
      "name": "Ruqayya",
@@ -16572,6 +17146,7 @@
        "fold": "rqy"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16600,6 +17175,7 @@
        "fold": "smw"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16628,6 +17204,7 @@
        "fold": "hafs"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16655,6 +17232,7 @@
        "fold": "swd"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16681,6 +17259,7 @@
        "fold": "sfw"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16708,6 +17287,7 @@
        "fold": "mn"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16735,6 +17315,7 @@
        "fold": "hlm"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16762,6 +17343,7 @@
        "fold": "rb"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -16787,6 +17369,7 @@
        "fold": "lyl"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -16814,6 +17397,7 @@
        "fold": "ymn"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16840,6 +17424,7 @@
        "fold": "slm"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -16864,6 +17449,7 @@
        "fold": "hmd"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16890,6 +17476,7 @@
        "fold": "hmd"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16917,6 +17504,7 @@
        "fold": "lw"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16944,6 +17532,7 @@
        "fold": "mr"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16971,6 +17560,7 @@
        "fold": "hsn"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -16998,6 +17588,7 @@
        "fold": "hsn"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -17025,6 +17616,7 @@
        "fold": "khld"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -17056,6 +17648,7 @@
        "fold": "allah"
       }
      ],
+     "partCount": 2,
      "sources": [
       "islam"
      ]
@@ -17083,6 +17676,7 @@
        "fold": "zyd"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -17110,6 +17704,7 @@
        "fold": "jfr"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -17137,6 +17732,7 @@
        "fold": "bs"
       }
      ],
+     "partCount": 1,
      "sources": [
       "islam"
      ]
@@ -17164,6 +17760,7 @@
        "fold": "trq"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -17188,6 +17785,7 @@
        "fold": "slm"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -17213,10 +17811,12 @@
        "fold": "yasaf"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "islam"
-     ]
+     ],
+     "same": "joseph"
     },
     {
      "name": "Ibrahim",
@@ -17242,6 +17842,7 @@
        "fold": "as"
       }
      ],
+     "partCount": 1,
      "sources": [
       "bible",
       "islam"
@@ -17265,6 +17866,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": [
       "bible",
       "islam"
@@ -17809,6 +18411,7 @@
        "fold": "shirin"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -17841,6 +18444,7 @@
        "fold": "dukht"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -17866,6 +18470,7 @@
        "fold": "rauxshna"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -17896,6 +18501,7 @@
        "fold": "naz"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -17928,6 +18534,7 @@
        "fold": "afarid"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -17960,6 +18567,7 @@
        "fold": "afarid"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -17992,6 +18600,7 @@
        "fold": "afarid"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18020,6 +18629,7 @@
        "fold": "hu"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18052,6 +18662,7 @@
        "fold": "azad"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18082,6 +18693,7 @@
        "fold": "ahita"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -18114,6 +18726,7 @@
        "fold": "nar"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18157,6 +18770,7 @@
        "fold": "ab"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18189,6 +18803,7 @@
        "fold": "banu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18214,6 +18829,7 @@
        "fold": "den"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18239,6 +18855,7 @@
        "fold": "azad"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -18271,6 +18888,7 @@
        "fold": "naz"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18303,6 +18921,7 @@
        "fold": "vahu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18323,6 +18942,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 0,
      "sources": []
     },
     {
@@ -18353,6 +18973,7 @@
        "fold": "xshaca"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18383,6 +19004,7 @@
        "fold": "puhr"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18408,6 +19030,7 @@
        "fold": "verethraghna"
       }
      ],
+     "partCount": 1,
      "sources": [
       "gods"
      ]
@@ -18440,6 +19063,7 @@
        "fold": "sravah"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18470,6 +19094,7 @@
        "fold": "mazda"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -18502,6 +19127,7 @@
        "fold": "kird"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -18529,6 +19155,7 @@
        "fold": "peroz"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -18559,6 +19186,7 @@
        "fold": "sangha"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -18592,6 +19220,7 @@
        "fold": "tahm"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18624,6 +19253,7 @@
        "fold": "arshan"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18656,6 +19286,7 @@
        "fold": "data"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18683,6 +19314,7 @@
        "fold": "xshaeta"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18710,6 +19342,7 @@
        "fold": "chithra"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -18737,6 +19370,7 @@
        "fold": "data"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -18791,6 +19425,7 @@
        "fold": "ade"
       }
      ],
+     "partCount": 4,
      "sources": []
     },
     {
@@ -18831,6 +19466,7 @@
        "fold": "ayo"
       }
      ],
+     "partCount": 4,
      "sources": []
     },
     {
@@ -18866,6 +19502,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -18896,6 +19533,7 @@
        "fold": "bo"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -18925,6 +19563,7 @@
        "fold": "ayo"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -18964,6 +19603,7 @@
        "fold": "ke"
       }
      ],
+     "partCount": 4,
      "sources": []
     },
     {
@@ -19003,6 +19643,7 @@
        "fold": "ile"
       }
      ],
+     "partCount": 4,
      "sources": []
     },
     {
@@ -19038,6 +19679,7 @@
        "fold": "ara"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19073,6 +19715,7 @@
        "fold": "ni"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19113,6 +19756,7 @@
        "fold": "ekun"
       }
      ],
+     "partCount": 4,
      "sources": []
     },
     {
@@ -19143,6 +19787,7 @@
        "fold": "ola"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -19178,6 +19823,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19213,6 +19859,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19247,6 +19894,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19282,6 +19930,7 @@
        "fold": "ile"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19316,6 +19965,7 @@
        "fold": "ile"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19350,6 +20000,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19384,6 +20035,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19413,6 +20065,7 @@
        "fold": "segun"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -19448,6 +20101,7 @@
        "fold": "aye"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19482,6 +20136,7 @@
        "fold": "ni"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19517,6 +20172,7 @@
        "fold": "ayo"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19552,6 +20208,7 @@
        "fold": "wo"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19582,6 +20239,7 @@
        "fold": "de"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -19602,6 +20260,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -19636,6 +20295,7 @@
        "fold": "odun"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19670,6 +20330,7 @@
        "fold": "ile"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19704,6 +20365,7 @@
        "fold": "mi"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19738,6 +20400,7 @@
        "fold": "ope"
       }
      ],
+     "partCount": 3,
      "sources": []
     },
     {
@@ -19767,6 +20430,7 @@
        "fold": "dupe"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -19797,6 +20461,7 @@
        "fold": "seun"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -19822,6 +20487,7 @@
        "fold": "dada"
       }
      ],
+     "partCount": 1,
      "sources": []
     }
    ],
@@ -19857,7 +20523,8 @@
        "gloss": "me",
        "fold": "mi"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Adeleke",
@@ -19885,7 +20552,8 @@
        "gloss": "be on top, prevail",
        "fold": "leke"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Adewumi",
@@ -19918,7 +20586,8 @@
        "gloss": "me",
        "fold": "mi"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Adeniyi",
@@ -19951,7 +20620,8 @@
        "gloss": "honour",
        "fold": "iyi"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Ademola",
@@ -19984,7 +20654,8 @@
        "gloss": "wealth, honour",
        "fold": "ola"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Oyewole",
@@ -20017,7 +20688,8 @@
        "gloss": "home",
        "fold": "ile"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Olatunji",
@@ -20050,7 +20722,8 @@
        "gloss": "wake",
        "fold": "ji"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Oladipo",
@@ -20083,7 +20756,8 @@
        "gloss": "many",
        "fold": "pupo"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Olawale",
@@ -20116,7 +20790,8 @@
        "gloss": "home",
        "fold": "ile"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Babalola",
@@ -20149,7 +20824,8 @@
        "gloss": "wealth, honour",
        "fold": "ola"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Akinwale",
@@ -20182,7 +20858,8 @@
        "gloss": "home",
        "fold": "ile"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Ogunleye",
@@ -20210,7 +20887,8 @@
        "gloss": "honour, dignity",
        "fold": "eye"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Ogundele",
@@ -20238,7 +20916,8 @@
        "gloss": "home",
        "fold": "ile"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Ogunlana",
@@ -20266,7 +20945,8 @@
        "gloss": "way",
        "fold": "ona"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Sangodele",
@@ -20294,7 +20974,8 @@
        "gloss": "home",
        "fold": "ile"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Fasanya",
@@ -20322,7 +21003,8 @@
        "gloss": "suffering",
        "fold": "iya"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Fagbemi",
@@ -20350,7 +21032,8 @@
        "gloss": "me",
        "fold": "mi"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Fakunle",
@@ -20378,7 +21061,8 @@
        "gloss": "house",
        "fold": "ile"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Osuntokun",
@@ -20406,7 +21090,8 @@
        "gloss": "ocean",
        "fold": "okun"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Awolowo",
@@ -20440,7 +21125,8 @@
        "gloss": "respect, dignity",
        "fold": "owo"
       }
-     ]
+     ],
+     "partCount": 3
     },
     {
      "name": "Ojo",
@@ -20463,7 +21149,8 @@
        "gloss": "brought from heaven",
        "fold": "name"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Ajayi",
@@ -20482,7 +21169,8 @@
       "yoruba"
      ],
      "viaFamilies": [],
-     "parts": []
+     "parts": [],
+     "partCount": 1
     }
    ],
    "regions": []
@@ -20519,6 +21207,7 @@
        "fold": "murasaki"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20544,6 +21233,7 @@
        "fold": "shizuka"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20569,6 +21259,7 @@
        "fold": "tomoe"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20599,6 +21290,7 @@
        "fold": "ko"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -20629,6 +21321,7 @@
        "fold": "shi"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -20659,6 +21352,7 @@
        "fold": "shi"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -20689,6 +21383,7 @@
        "fold": "ko"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -20719,6 +21414,7 @@
        "fold": "yo"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -20744,6 +21440,7 @@
        "fold": "hana"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20768,6 +21465,7 @@
        "fold": "kiku"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20792,6 +21490,7 @@
        "fold": "ume"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20817,6 +21516,7 @@
        "fold": "matsu"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20842,6 +21542,7 @@
        "fold": "ichi"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20867,6 +21568,7 @@
        "fold": "tama"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20892,6 +21594,7 @@
        "fold": "tsuru"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20917,6 +21620,7 @@
        "fold": "sen"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -20947,6 +21651,7 @@
        "fold": "tsune"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -20977,6 +21682,7 @@
        "fold": "tomo"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21007,6 +21713,7 @@
        "fold": "naga"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21037,6 +21744,7 @@
        "fold": "zane"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21067,6 +21775,7 @@
        "fold": "hira"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21097,6 +21806,7 @@
        "fold": "mori"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21127,6 +21837,7 @@
        "fold": "shige"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21157,6 +21868,7 @@
        "fold": "uji"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21187,6 +21899,7 @@
        "fold": "mitsu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21217,6 +21930,7 @@
        "fold": "naga"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21247,6 +21961,7 @@
        "fold": "yoshi"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21277,6 +21992,7 @@
        "fold": "yasu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21307,6 +22023,7 @@
        "fold": "mune"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21337,6 +22054,7 @@
        "fold": "nori"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21367,6 +22085,7 @@
        "fold": "gen"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -21397,6 +22116,7 @@
        "fold": "kai"
       }
      ],
+     "partCount": 2,
      "sources": []
     }
    ],
@@ -21428,7 +22148,8 @@
        "gloss": "field, plain",
        "fold": "hara"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Minamoto",
@@ -21452,7 +22173,8 @@
        "gloss": "source, origin",
        "fold": "minamoto"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Taira",
@@ -21476,7 +22198,8 @@
        "gloss": "flat, level; peace",
        "fold": "taira"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Tachibana",
@@ -21500,7 +22223,8 @@
        "gloss": "Tachibana orange (a wild mandarin)",
        "fold": "tachibana"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Sugawara",
@@ -21529,7 +22253,8 @@
        "gloss": "field",
        "fold": "wara"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ōtomo",
@@ -21558,7 +22283,8 @@
        "gloss": "companion, attendant",
        "fold": "tomo"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Takeda",
@@ -21587,7 +22313,8 @@
        "gloss": "rice field",
        "fold": "da"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Ashikaga",
@@ -21616,7 +22343,8 @@
        "gloss": "profit, advantage",
        "fold": "kaga"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Hōjō",
@@ -21645,7 +22373,8 @@
        "gloss": "line, strip",
        "fold": "jo"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Oda",
@@ -21674,7 +22403,8 @@
        "gloss": "rice field",
        "fold": "da"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Tokugawa",
@@ -21703,7 +22433,8 @@
        "gloss": "river",
        "fold": "gawa"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Uesugi",
@@ -21732,7 +22463,8 @@
        "gloss": "Japanese cedar",
        "fold": "sugi"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Sanada",
@@ -21761,7 +22493,8 @@
        "gloss": "rice field",
        "fold": "da"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Kusunoki",
@@ -21784,7 +22517,8 @@
        "gloss": "camphor tree",
        "fold": "kusunoki"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Hosokawa",
@@ -21813,7 +22547,8 @@
        "gloss": "river",
        "fold": "kawa"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Watanabe",
@@ -21842,7 +22577,8 @@
        "gloss": "vicinity",
        "fold": "nabe"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Matsumoto",
@@ -21870,7 +22606,8 @@
        "gloss": "base, origin",
        "fold": "moto"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Yamamoto",
@@ -21898,7 +22635,8 @@
        "gloss": "base, origin",
        "fold": "moto"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Tanaka",
@@ -21926,7 +22664,8 @@
        "gloss": "middle",
        "fold": "naka"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Nakamura",
@@ -21954,7 +22693,8 @@
        "gloss": "village",
        "fold": "mura"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Inoue",
@@ -21982,7 +22722,8 @@
        "gloss": "above, upper",
        "fold": "ue"
       }
-     ]
+     ],
+     "partCount": 2
     },
     {
      "name": "Kobayashi",
@@ -22010,7 +22751,8 @@
        "gloss": "wood, grove",
        "fold": "bayashi"
       }
-     ]
+     ],
+     "partCount": 2
     }
    ],
    "regions": []
@@ -22052,6 +22794,7 @@
        "fold": "jun"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22082,6 +22825,7 @@
        "fold": "zhao"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22107,6 +22851,7 @@
        "fold": "zhao"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22137,6 +22882,7 @@
        "fold": "ji"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22167,6 +22913,7 @@
        "fold": "yan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22197,6 +22944,7 @@
        "fold": "huan"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22227,6 +22975,7 @@
        "fold": "lan"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -22254,6 +23003,7 @@
        "fold": "tao"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22284,6 +23034,7 @@
        "fold": "ji"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22314,6 +23065,7 @@
        "fold": "hua"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22344,6 +23096,7 @@
        "fold": "yu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22374,6 +23127,7 @@
        "fold": "zhu"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22404,6 +23158,7 @@
        "fold": "er"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22434,6 +23189,7 @@
        "fold": "zhen"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22459,6 +23215,7 @@
        "fold": "ying"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22489,6 +23246,7 @@
        "fold": "ying"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22514,6 +23272,7 @@
        "fold": "bai"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22539,6 +23298,7 @@
        "fold": "fu"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22564,6 +23324,7 @@
        "fold": "liang"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22589,6 +23350,7 @@
        "fold": "yu"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22614,6 +23376,7 @@
        "fold": "fei"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22639,6 +23402,7 @@
        "fold": "bei"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22664,6 +23428,7 @@
        "fold": "bang"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22689,6 +23454,7 @@
        "fold": "qian"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22719,6 +23485,7 @@
        "fold": "min"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22744,6 +23511,7 @@
        "fold": "wei"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22769,6 +23537,7 @@
        "fold": "yu"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22799,6 +23568,7 @@
        "fold": "shi"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -22824,6 +23594,7 @@
        "fold": "shi"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22849,6 +23620,7 @@
        "fold": "zhe"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22874,6 +23646,7 @@
        "fold": "xi"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -22904,6 +23677,7 @@
        "fold": "zhang"
       }
      ],
+     "partCount": 2,
      "sources": []
     }
    ],
@@ -22930,7 +23704,8 @@
        "gloss": "plum",
        "fold": "li"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Wáng",
@@ -22954,7 +23729,8 @@
        "gloss": "king",
        "fold": "wang"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Zhāng",
@@ -22978,7 +23754,8 @@
        "gloss": "draw a bow; stretch",
        "fold": "zhang"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Liú",
@@ -23002,7 +23779,8 @@
        "gloss": "battle-axe; kill",
        "fold": "liu"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Chén",
@@ -23026,7 +23804,8 @@
        "gloss": "arrange, display",
        "fold": "chen"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Yáng",
@@ -23050,7 +23829,8 @@
        "gloss": "poplar",
        "fold": "yang"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Zhào",
@@ -23068,7 +23848,8 @@
       "chinese"
      ],
      "viaFamilies": [],
-     "parts": []
+     "parts": [],
+     "partCount": 1
     },
     {
      "name": "Huáng",
@@ -23092,7 +23873,8 @@
        "gloss": "yellow",
        "fold": "huang"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Zhōu",
@@ -23116,7 +23898,8 @@
        "gloss": "circuit, complete",
        "fold": "zhou"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Wú",
@@ -23134,7 +23917,8 @@
       "chinese"
      ],
      "viaFamilies": [],
-     "parts": []
+     "parts": [],
+     "partCount": 1
     },
     {
      "name": "Xú",
@@ -23158,7 +23942,8 @@
        "gloss": "slow, calm",
        "fold": "xu"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Sūn",
@@ -23182,7 +23967,8 @@
        "gloss": "grandson, descendant",
        "fold": "sun"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Mǎ",
@@ -23206,7 +23992,8 @@
        "gloss": "horse",
        "fold": "ma"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Zhū",
@@ -23230,7 +24017,8 @@
        "gloss": "vermilion",
        "fold": "zhu"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Gāo",
@@ -23254,7 +24042,8 @@
        "gloss": "high, tall",
        "fold": "gao"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Lín",
@@ -23278,7 +24067,8 @@
        "gloss": "forest, grove",
        "fold": "lin"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Hé",
@@ -23302,7 +24092,8 @@
        "gloss": "what; carry",
        "fold": "he"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Guō",
@@ -23326,7 +24117,8 @@
        "gloss": "outer city wall",
        "fold": "guo"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Luó",
@@ -23350,7 +24142,8 @@
        "gloss": "bird net",
        "fold": "luo"
       }
-     ]
+     ],
+     "partCount": 1
     },
     {
      "name": "Sòng",
@@ -23368,7 +24161,8 @@
       "chinese"
      ],
      "viaFamilies": [],
-     "parts": []
+     "parts": [],
+     "partCount": 1
     },
     {
      "name": "Zhèng",
@@ -23386,7 +24180,8 @@
       "chinese"
      ],
      "viaFamilies": [],
-     "parts": []
+     "parts": [],
+     "partCount": 1
     },
     {
      "name": "Cáo",
@@ -23410,7 +24205,8 @@
        "gloss": "officials; office",
        "fold": "cao"
       }
-     ]
+     ],
+     "partCount": 1
     }
    ],
    "regions": []
@@ -23441,6 +24237,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23468,6 +24265,7 @@
        "fold": "sita"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -23495,6 +24293,7 @@
        "fold": "dam"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23522,6 +24321,7 @@
        "fold": "sakunta"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -23554,6 +24354,7 @@
        "fold": "su"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods",
       "legend"
@@ -23576,6 +24377,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23597,6 +24399,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23618,6 +24421,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23650,6 +24454,7 @@
        "fold": "ini"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23682,6 +24487,7 @@
        "fold": "bhadra"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23709,6 +24515,7 @@
        "fold": "amba"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -23730,6 +24537,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -23760,6 +24568,7 @@
        "fold": "mitra"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -23790,6 +24599,7 @@
        "fold": "datta"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -23811,6 +24621,7 @@
      ],
      "viaFamilies": [],
      "parts": [],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -23841,6 +24652,7 @@
        "fold": "vati"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -23866,6 +24678,7 @@
        "fold": "arjuna"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -23898,6 +24711,7 @@
        "fold": "sthira"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -23930,6 +24744,7 @@
        "fold": "bhi"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -23957,6 +24772,7 @@
        "fold": "nakula"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -23989,6 +24805,7 @@
        "fold": "deva"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods",
       "legend"
@@ -24017,6 +24834,7 @@
        "fold": "karna"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -24049,6 +24867,7 @@
        "fold": "bhi"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -24076,6 +24895,7 @@
        "fold": "drona"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -24103,6 +24923,7 @@
        "fold": "rama"
       }
      ],
+     "partCount": 1,
      "sources": [
       "legend"
      ]
@@ -24130,6 +24951,7 @@
        "fold": "laksman"
       }
      ],
+     "partCount": 2,
      "sources": [
       "legend"
      ]
@@ -24157,6 +24979,7 @@
        "fold": "krsna"
       }
      ],
+     "partCount": 1,
      "sources": [
       "gods",
       "legend"
@@ -24190,6 +25013,7 @@
        "fold": "soka"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -24220,6 +25044,7 @@
        "fold": "gupta"
       }
      ],
+     "partCount": 2,
      "sources": []
     },
     {
@@ -24245,6 +25070,7 @@
        "fold": "dasa"
       }
      ],
+     "partCount": 2,
      "sources": [
       "gods"
      ]
@@ -24277,6 +25103,7 @@
        "fold": "kram"
       }
      ],
+     "partCount": 1,
      "sources": []
     },
     {
@@ -24302,6 +25129,7 @@
        "fold": "harsa"
       }
      ],
+     "partCount": 1,
      "sources": []
     }
    ],
@@ -25325,6 +26153,86 @@
     "Pulcher",
     "Flaccus"
    ]
+  },
+  {
+   "culture": "english",
+   "layer": "old",
+   "select": {
+    "query": {
+     "given": "parts = 2 AND starts = Ae AND length <= 9",
+     "surnames": "parts >= 2 OR ends = er"
+    }
+   },
+   "given": [
+    "Ælfgifu",
+    "Ælfflæd",
+    "Ælfwynn",
+    "Ælfred",
+    "Æthelred",
+    "Ælfric"
+   ],
+   "surnames": []
+  },
+  {
+   "culture": "slavic",
+   "select": {
+    "query": {
+     "given": "shared = yes AND NOT same IN (mary, john) OR ends = slav AND length > 8"
+    }
+   },
+   "given": [
+    "Olga",
+    "Rogneda",
+    "Anna",
+    "Svyatoslav",
+    "Rostislav",
+    "Fyodor",
+    "Daniil",
+    "Pyotr"
+   ],
+   "surnames": []
+  },
+  {
+   "culture": "norse",
+   "select": {
+    "query": {
+     "given": "parts < 2 AND starts IN (G, S) OR length >= 9 AND parts != 2"
+    }
+   },
+   "given": [
+    "Gyða",
+    "Gróa",
+    "Sveinn",
+    "Grettir",
+    "Snorri",
+    "Gísli",
+    "Grímr",
+    "Skeggi",
+    "Gizurr"
+   ],
+   "surnames": [
+    "inn rauði",
+    "inn hárfagri",
+    "inn digri",
+    "inn spaki",
+    "inn gamli",
+    "blóðøx",
+    "in djúpúðga"
+   ]
+  },
+  {
+   "culture": "arabic",
+   "select": {
+    "query": {
+     "given": "shared = no AND parts = 0 OR same = joseph"
+    }
+   },
+   "given": [
+    "Zaynab",
+    "Yusuf",
+    "Harun"
+   ],
+   "surnames": []
   }
  ]
 }

@@ -235,7 +235,10 @@ DEFAULT_CONFIG = {
         #   query: "origin = slavic AND NOT source IN (bible, saint)"
         #                                like an SQL WHERE clause: name, gender, origin, via,
         #                                root, meaning, source, layer, certainty (settled,
-        #                                uncertain, unknown); AND OR NOT ( ) = != IN
+        #                                uncertain, unknown), parts (pieces it is built from),
+        #                                shared (yes/no: another culture has the same name),
+        #                                same (that name's id), starts, ends, length;
+        #                                AND OR NOT ( ) = != IN, and < <= > >= on parts, length
         #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
         #   min_pool: 6                  fewer names of a gender than this is refused

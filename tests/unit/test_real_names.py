@@ -205,3 +205,23 @@ def test_certainty_is_a_query_field():
     assert "Vladimir" in settled and not settled & doubted
     with pytest.raises(ValueError, match="certainty"):
         pick("certainty = sure")
+
+
+def test_derived_query_fields():
+    data = real_names.load_real_names(DATA)
+    slavic = next(c for c in data["cultures"] if c["id"] == "slavic")
+
+    def pick(text):
+        q = real_names.parse_query(text, "given")
+        real_names.check_query(q, "given", slavic, data)
+        return [n["name"] for n in real_names.query_names(slavic, None, q, None)[0]]
+
+    assert sorted(pick("length <= 4")) == ["Anna", "Gleb", "Igor", "Ivan", "Oleg", "Olga"]
+    assert pick("same = mary") == ["Mariya"]
+    assert "Yaroslav" in pick("ends = slav AND parts = 2") and "Yaroslava" not in pick("ends = slav")
+    assert "Yaroslav" in pick("shared = no") and "Ivan" in pick("shared = yes")
+    with pytest.raises(ValueError, match="works only on parts and length"):
+        pick("origin < slavic")
+    for bad in ("parts = two", "shared = maybe", "same = arthur"):
+        with pytest.raises(ValueError):
+            pick(bad)

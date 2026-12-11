@@ -148,9 +148,12 @@ def meets(entry: Dict[str, Any], crit: Dict[str, List[str]], family_ids: set) ->
 CERTAINTIES = ("settled", "uncertain", "unknown")
 
 QUERY_FIELDS = {
-    "given": ("name", "gender", "origin", "via", "root", "meaning", "source", "layer", "certainty"),
-    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer", "certainty"),
+    "given": ("name", "gender", "origin", "via", "root", "meaning", "source", "layer", "certainty",
+              "parts", "shared", "same", "starts", "ends", "length"),
+    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer", "certainty", "parts", "starts", "ends", "length"),
 }
+_NUMBER_FIELDS = ("parts", "length")
+_COMPARISONS = ("<", "<=", ">", ">=")
 _KEYWORDS = {"and", "or", "not", "in"}
 _KINDS = ("patronymic", "occupational", "locative", "descriptive", "clan", "religious", "other")
 
@@ -164,6 +167,9 @@ def _query_tokens(text: str):
             continue
         if ch == "!" and text[i + 1:i + 2] == "=":
             out.append(("sym", "!=", i)); i += 2; continue
+        if ch in "<>":
+            v = ch + "=" if text[i + 1:i + 2] == "=" else ch
+            out.append(("sym", v, i)); i += len(v); continue
         if ch in "(),=":
             out.append(("sym", ch, i)); i += 1; continue
         if ch == '"':
@@ -172,7 +178,7 @@ def _query_tokens(text: str):
                 raise ValueError(f"a quoted value starting at character {i + 1} is never closed")
             out.append(("str", text[i + 1:end], i)); i = end + 1; continue
         j = i
-        while j < len(text) and not (text[j].isspace() or text[j] in '(),="!'):
+        while j < len(text) and not (text[j].isspace() or text[j] in '(),="!<>'):
             j += 1
         if j == i:
             raise ValueError(f'unexpected "{ch}" at character {i + 1}')
@@ -248,6 +254,12 @@ def parse_query(text: str, scope: str) -> Dict[str, Any]:
             negated = at()[1] == "!="
             pos[0] += 1
             return {"op": "is", "field": field, "values": [value()], "negated": negated}
+        if any(sym(c) for c in _COMPARISONS):
+            cmp = at()[1]
+            if field not in _NUMBER_FIELDS:
+                raise ValueError(f'{cmp} works only on {" and ".join(_NUMBER_FIELDS)}, not on "{t[1]}"')
+            pos[0] += 1
+            return {"op": "is", "field": field, "values": [value()], "negated": False, "cmp": cmp}
         negated = False
         if kw("not"):
             negated = True
@@ -292,13 +304,39 @@ def check_query(q: Dict[str, Any], scope: str, culture: Dict[str, Any], data: Di
         "kind": lambda v: v in _KINDS,
         "layer": lambda v: v in layers,
         "certainty": lambda v: v in CERTAINTIES,
+        "parts": lambda v: bool(re.fullmatch(r"\d{1,2}", v)),
+        "length": lambda v: bool(re.fullmatch(r"\d{1,2}", v)),
+        "shared": lambda v: v in ("yes", "no"),
+        "same": lambda v: any(g["id"] == v and any(m["culture"] == culture["id"] for m in g["members"])
+                              for g in data.get("sameNames") or []),
+        "starts": lambda v: _letters(v) != "",
+        "ends": lambda v: _letters(v) != "",
     }[q["field"]]
     for v in q["values"]:
         if not ok(v):
             raise ValueError(f'{q["field"]} "{v}" is not something {culture["id"]} has')
 
 
+def _letters(s: str) -> str:
+    """Letters only, lower case, as starts and ends compare them."""
+    return "".join(ch for ch in s.lower() if ch.isalpha())
+
+
+def _number_of(field: str, n: Dict[str, Any]) -> int:
+    return n["partCount"] if field == "parts" else len(_letters(n["plain"]))
+
+
 def _field_has(field: str, v: str, n: Dict[str, Any]) -> bool:
+    if field in _NUMBER_FIELDS:
+        return _number_of(field, n) == int(v)
+    if field == "shared":
+        return bool(n.get("same")) == (v == "yes")
+    if field == "same":
+        return n.get("same") == v
+    if field == "starts":
+        return any(_letters(x).startswith(_letters(v)) for x in (n["name"], n["plain"]))
+    if field == "ends":
+        return any(_letters(x).endswith(_letters(v)) for x in (n["name"], n["plain"]))
     if field == "name":
         return n["name"] == v or n["plain"].lower() == v.lower()
     if field == "gender":
@@ -333,6 +371,9 @@ def matches_query(q: Dict[str, Any], n: Dict[str, Any]) -> bool:
         return matches_query(q["left"], n) or matches_query(q["right"], n)
     if op == "not":
         return not matches_query(q["arg"], n)
+    if q.get("cmp"):
+        have, want = _number_of(q["field"], n), int(q["values"][0])
+        return {"<": have < want, "<=": have <= want, ">": have > want, ">=": have >= want}[q["cmp"]]
     hit = any(_field_has(q["field"], v, n) for v in q["values"])
     return not hit if q["negated"] else hit
 
