@@ -326,6 +326,11 @@ DEFAULT_CONFIG = {
         # 0 parse failures, zero tick impact). The same gate covers the judged
         # extractor-resolution path and the finale loop expiry (Phase 3, Slice 0
         # follow-ups), so False restores the pre-Slice-0 behavior exactly for A/B.
+        # Prose name hold (2026-12-11, agent/prose_names.py): a person or place
+        # the written scene names with no record gets one targeted rewrite of
+        # its paragraphs; any left fails the tick and nothing is saved. False
+        # goes back to counting them only (the names and places gauges).
+        'prose_name_hold': True,
         'loop_closure': True,
         'loop_closure_max_tokens': 200,   # Token budget per judge call (verdict JSON only)
         # Scene-prose cap per judge call: generous, because the resolving moment is
@@ -381,6 +386,13 @@ DEFAULT_CONFIG = {
         # on; False drops the metrics payload and restores pre-L1 records exactly.
         # The pressure it exists to inform is not built yet (see ROADMAP.md).
         'loop_aging': True,
+        # Scene-change check (agent/scene_change.py, gauge only, 2026-12-11): did
+        # the scene change anything the records hold? "moved" (a judge agreed:
+        # a death or loss, a question closed, a beat's checks passed), "maybe"
+        # (only the extractor says so: a new goal, belief, item, relationship
+        # status or question), "still" (nothing but mood or description).
+        # Recorded per tick in metrics; nothing reads it. False drops the fields.
+        'scene_change_check': True,
         # Age at which an ARC loop is overdue, as a fraction of
         # coherence.target_story_length rather than an absolute tick count: 8 ticks
         # is half a 16-tick book and a fifth of a 40-tick one. 0.3 sits between what

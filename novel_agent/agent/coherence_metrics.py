@@ -115,8 +115,10 @@ class CoherenceMetrics:
         names_gauge: Optional[Dict[str, Any]] = None,
         places_gauge: Optional[Dict[str, Any]] = None,
         style_check: Optional[Dict[str, Any]] = None,
+        name_hold: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Compute one coherence record, append it to the JSONL log, and return it."""
+        scene_change = self._scene_change(scene_id)
         loops = self.memory.load_open_loops()
         loops_opened = sum(1 for l in loops if scene_id and l.created_in_scene == scene_id)
         # "closed" means resolved: an expired loop (left open at story end) also
@@ -277,6 +279,13 @@ class CoherenceMetrics:
                 places_gauge.get("unrecorded_places") if places_gauge else None),
             "unrecorded_place_mentions": (
                 places_gauge.get("unrecorded_place_mentions") if places_gauge else None),
+            # Prose name hold (2026-12-11): the names the written scene had
+            # with no record, before the repair, and how many paragraphs the
+            # repair rewrote. None when the hold is off or did not run.
+            "prose_names_found": (
+                (name_hold.get("found") or {}) if name_hold else None),
+            "prose_names_repaired": (
+                len(name_hold.get("repaired") or []) if name_hold else None),
             # Style check (gauge only, 2026-11-19): the scene's style counts and
             # which fall outside the profile's p10-p90 chapter ranges ("above" or
             # "below"). All None when no style profile is set.
@@ -323,6 +332,12 @@ class CoherenceMetrics:
             "loop_payoff_answered": (
                 (payoff_result.get("closed") or []) + (payoff_result.get("already_closed") or [])
                 if payoff_result else None),
+            # Scene-change check (agent/scene_change.py, gauge only): the
+            # verdict and the changes behind it. All None when
+            # coherence.scene_change_check is off or the check failed.
+            "scene_change": (scene_change or {}).get("verdict"),
+            "scene_changes_checked": (scene_change or {}).get("checked"),
+            "scene_changes_claimed": (scene_change or {}).get("claimed"),
             "recorded_at": datetime.utcnow().isoformat() + "Z",
         }
         self._append(record)
@@ -385,6 +400,19 @@ class CoherenceMetrics:
         score = int(round(float(data["relevance"])))
         score = max(0, min(10, score))
         return {"score": score, "rationale": str(data.get("rationale", "")).strip()}
+
+    def _scene_change(self, scene_id: Optional[str]) -> Optional[Dict[str, Any]]:
+        """The scene-change verdict for this scene, or None (off, no scene, or
+        any failure: a gauge must never cost the record)."""
+        if not scene_id or not self.config.get('coherence.scene_change_check', True):
+            return None
+        try:
+            from .scene_change import scene_change
+            return scene_change(
+                self.project_path, scene_id,
+                closures_judged=bool(self.config.get('coherence.loop_closure', True)))
+        except Exception:
+            return None
 
     def load_metrics(self) -> List[Dict[str, Any]]:
         """Return the recorded series (last-wins per tick, sorted by tick)."""
