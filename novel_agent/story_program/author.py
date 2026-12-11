@@ -50,7 +50,9 @@ checked, never run. Only these functions exist:
 - `canon([ids])`: settled facts about these people and places.
 - `ENDING`: the scene's turn (the key change). Give it to the ONE step that
   lands the turn, near the end: `sees=ENDING`. No other step is shown the turn,
-  so the earlier steps cannot give it away.
+  so the earlier steps cannot give it away. Make the last step something seen,
+  done or said, not a realisation spelled out: a last paragraph that sums up
+  the scene is sent back.
 
 Any step may take `sees=` (more context for that step only, joined with +) and
 `length="short"` or `length="long"`.
@@ -71,8 +73,8 @@ plan = [
     dialog(C001, C000, "make her leave without asking about the ledger"),
     dialog(C000, C001, "ask about the ledger without saying what she knows"),
     dialog(C001, C000, "deflect with a half-truth"),
-    paragraph("action", C000, "sees the ledger on the shelf, a page torn out"),
-    paragraph("thoughts", C000, "realises he is protecting someone", sees=ENDING),
+    paragraph("thoughts", C000, "notices the hinges have been oiled, though he never oils them"),
+    paragraph("action", C000, "sees the ledger on the shelf, a page torn out, and watches him glance at the door before he answers", sees=ENDING),
 ]
 
 scenes[4] = scene(plan, L003, before, cast)

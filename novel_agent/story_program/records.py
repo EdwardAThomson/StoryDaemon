@@ -263,3 +263,45 @@ def name_check_for(memory, state: dict):
     def check(text: str) -> List[str]:
         return [n for n, _s in unminted_people_in_plan({"scene_intention": text}, known, ignore)]
     return check
+
+
+def prose_strays_for(memory, state: dict):
+    """The prose name hold's detectors over this novel's records, as the
+    runner's per-paragraph names check: a function returning
+    ``{"people": [...], "places": [...]}`` that a text names with no record
+    (``prose_names.stray_names`` with the inputs ``StoryAgent._prose_strays``
+    gives it: every name, nickname and claimed name a record answers to, the
+    location and faction names, and the imported world's lore)."""
+    from ..agent.name_hygiene import world_words
+    from ..agent.place_names import place_gauge
+    from ..agent.prose_names import stray_names
+    from ..world_import import WORLDGEN_TAG
+    known, people, ignore, places = [], [], set(), []
+    for cid in memory.list_characters():
+        c = memory.load_character(cid)
+        if not c:
+            continue
+        people.append(c.full_name)
+        known.append(c.full_name)
+        known.extend(c.nicknames or [])
+        meta = c.metadata or {}
+        known.extend(list(meta.get("replaced_names") or [])
+                     + list(meta.get("unminted_names_in_description") or []))
+    foundation = (state or {}).get("story_foundation") or {}
+    ignore |= world_words(" ".join(str(foundation.get(k) or "") for k in ("premise", "setting")))
+    for loader, lister in ((memory.load_location, memory.list_locations),
+                           (memory.load_faction, memory.list_factions)):
+        for i in lister():
+            e = loader(i)
+            if e and getattr(e, "name", ""):
+                places.append(e.name)
+                ignore.add(e.name)
+                ignore.update(e.name.split())
+    for item in memory.load_all_lore():
+        if WORLDGEN_TAG in (item.tags or []):
+            places.append(item.content)
+
+    def strays(text: str) -> Dict[str, List[str]]:
+        return stray_names(text, known, ignore, foundation,
+                           place_gauge(text, places, people, foundation))
+    return strays

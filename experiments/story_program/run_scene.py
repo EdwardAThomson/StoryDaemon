@@ -27,7 +27,8 @@ from novel_agent.memory.manager import MemoryManager  # noqa: E402
 from novel_agent.story_program import ProgramError, compile_program, run_scene  # noqa: E402
 from novel_agent.story_program.records import (MemoryRecords, brief_for_scene,  # noqa: E402
                                                known_scenes, name_check_for,
-                                               roster_from_memory)
+                                               prose_strays_for, roster_from_memory)
+from novel_agent.story_program.checks import make_check  # noqa: E402
 
 
 def main(argv=None) -> int:
@@ -38,6 +39,8 @@ def main(argv=None) -> int:
     ap.add_argument("--key-change", default="")
     ap.add_argument("--dry-run", action="store_true",
                     help="check and print the requests; no model calls")
+    ap.add_argument("--no-checks", action="store_true",
+                    help="skip the per-paragraph checks (names, summing up, length)")
     ap.add_argument("--backend", default="api")
     ap.add_argument("--model", default=None)
     ap.add_argument("--out", type=Path, default=None,
@@ -86,10 +89,17 @@ def main(argv=None) -> int:
             def write(prompt, max_tokens):
                 return llm.generate(prompt, max_tokens=max_tokens)
 
-        text, report = run_scene(plan, records, brief, write)
+        # A dry run's placeholder paragraphs would fail every check.
+        check = None if (a.dry_run or a.no_checks) else make_check(prose_strays_for(memory, state))
+        text, report = run_scene(plan, records, brief, write, check=check)
         (out / f"scene{plan.number}.md").write_text(text + "\n")
         (out / f"scene{plan.number}.report.json").write_text(json.dumps(report, indent=2))
         words = sum(s["words"] for s in report["steps"])
+        for s in report["steps"]:
+            if s.get("rewritten"):
+                left = s["problems_left"]["hard"] + s["problems_left"]["soft"]
+                print(f"  step {s['step']} written again"
+                      + (f"; still: {' '.join(left)}" if left else "; now passes"))
         print(f"scene {plan.number}: {len(plan.steps)} steps, {words} words"
               f"{' (dry run)' if a.dry_run else ''} -> {out}")
     return 0
