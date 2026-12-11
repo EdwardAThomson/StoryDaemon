@@ -261,6 +261,11 @@ DEFAULT_CONFIG = {
         #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
         #   min_pool: 6                  fewer names of a gender than this is refused
+        #   list: {...}                  a ready-made list from world-building's
+        #                                `names --real <culture> --export-list <file>`, put here
+        #                                by `novel new --names-list <file>`. The names are used
+        #                                exactly as that file chooses, spells and builds them, so
+        #                                no other key but min_pool goes with it.
         # scripts/real_names_list.py writes an allow block to cut down by hand.
         'real': {},
     },

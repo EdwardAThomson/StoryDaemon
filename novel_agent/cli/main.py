@@ -495,6 +495,16 @@ def new(
             "is named."
         )
     ),
+    names_list: Optional[Path] = typer.Option(
+        None,
+        "--names-list",
+        help=(
+            "A ready-made name list (JSON) written by world-building's "
+            "'names --real <culture> --export-list <file>': the novel's people "
+            "are named from exactly those names, as that file spells and "
+            "builds them. Copied into the novel's config."
+        )
+    ),
     world: Optional[Path] = typer.Option(
         None,
         "--world",
@@ -603,6 +613,22 @@ def new(
                 typer.echo("❌ --name-bank and --names-file name different banks.", err=True)
                 raise typer.Exit(1)
             name_banks = {**(name_banks or {}), **block}
+
+        if names_list:
+            from ..tools import real_names
+            if names_file:
+                typer.echo("❌ Give --names-list or --names-file, not both.", err=True)
+                raise typer.Exit(1)
+            try:
+                listed = real_names.read_name_list(Path(names_list))
+            except ValueError as e:
+                typer.echo(f"❌ {e}", err=True)
+                raise typer.Exit(1)
+            bank = f"{real_names.REAL_PREFIX}{listed['culture']['id']}"
+            if name_banks and name_banks.get("person_bank") not in (None, bank):
+                typer.echo(f"❌ --name-bank is {name_banks['person_bank']}, but {names_list} holds {bank} names.", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), "person_bank": bank, "real": {"list": listed}}
 
         if interactive_effective:
             # Interactive prompting (recommended default)

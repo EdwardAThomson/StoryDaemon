@@ -1,5 +1,6 @@
 """Real-name banks: one culture's names, picked in by origin, or an explicit allow list."""
 
+import json
 import random
 from pathlib import Path
 
@@ -245,3 +246,64 @@ def test_hand_label_query_fields():
     for bad in ("theme = battle", "century = 0", "rank = king"):
         with pytest.raises(ValueError):
             pick(bad)
+
+
+# --- Ready-made lists (world-building `names --export-list`): no rule of ours chooses or builds ---
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+# Each fixture with the names.real settings that ask this module's own rules for the same list.
+READY_LISTS = [
+    ("namelist_slavic.json", "real:slavic", {"query": "origin = slavic"}),
+    ("namelist_english.json", "real:english", {"layer": "middle", "spelling": "plain", "select": "origin=germanic",
+                                               "select_surnames": "kind=occupational"}),
+    ("namelist_arabic_turkey.json", "real:arabic", {"region": "turkey"}),
+    ("namelist_norse.json", "real:norse", {}),
+]
+
+
+@pytest.mark.parametrize("file,bank,settings", READY_LISTS)
+def test_a_ready_made_list_gives_the_bank_world_building_wrote(data, file, bank, settings):
+    listed = real_names.read_name_list(FIXTURES / file)
+    ready = real_names.build_real_bank(bank, data, {"list": listed})
+    assert ready["first_name"]["female"] == [n["name"] for n in listed["given"] if n["gender"] != "male"]
+    assert ready["first_name"]["male"] == [n["name"] for n in listed["given"] if n["gender"] != "female"]
+    assert ready["real"]["list_style"] == listed["style"]
+    # The Python port, asked the same thing, builds the same bank: the two tools agree here.
+    ported = real_names.build_real_bank(bank, data, settings)
+    assert ready["first_name"] == ported["first_name"]
+    assert ready["last_name"] == ported["last_name"]
+    for key in ("custom", "order", "patronyms", "surnames", "layer", "region", "spelling"):
+        assert ready["real"][key] == ported["real"][key], key
+
+
+def test_a_ready_made_list_needs_no_shipped_culture():
+    """The list is the whole source: a culture the shipped data has never heard of still works."""
+    listed = json.loads((FIXTURES / "namelist_slavic.json").read_text(encoding="utf-8"))
+    listed["culture"] = {"id": "elsewhere", "name": "Elsewhere", "period": "any"}
+    g = NameGenerator(DATA, person_bank="real:elsewhere", real={"list": listed})
+    random.seed(3)
+    firsts = {n["name"] for n in listed["given"]}
+    seconds = {p[k] for p in listed["patronyms"] for k in ("male", "female")}
+    for gender in ("female", "male") * 10:
+        n = g.generate_name(gender=gender)
+        assert n["first_name"] in firsts and n["last_name"] in seconds
+
+
+def test_a_ready_made_list_refuses_settings_it_already_answers(data):
+    listed = real_names.read_name_list(FIXTURES / "namelist_slavic.json")
+    with pytest.raises(ValueError, match="drop names.real.query"):
+        real_names.build_real_bank("real:slavic", data, {"list": listed, "query": "origin = slavic"})
+    with pytest.raises(ValueError, match="holds slavic names"):
+        real_names.build_real_bank("real:norse", data, {"list": listed})
+    with pytest.raises(ValueError, match="at least 20 are needed"):
+        real_names.build_real_bank("real:slavic", data, {"list": listed, "min_pool": 20})
+    with pytest.raises(ValueError, match="not a name list"):
+        real_names.build_real_bank("real:slavic", data, {"list": {"given": []}})
+
+
+def test_a_missing_or_broken_list_file_is_named(tmp_path):
+    with pytest.raises(ValueError, match="cannot read the name list"):
+        real_names.read_name_list(tmp_path / "none.json")
+    (tmp_path / "bad.json").write_text('{"schema": "worldgen/realnames@0.1"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="not a name list"):
+        real_names.read_name_list(tmp_path / "bad.json")
