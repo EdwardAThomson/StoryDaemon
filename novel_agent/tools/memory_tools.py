@@ -604,6 +604,8 @@ class LocationGenerateTool(Tool):
             place = self.name_generator.generate_place_name(
                 descriptor=descriptor, genre=self.genre, **extra)
             loc_name = place["full_name"]
+            if place.get("source") == "place_list":
+                metadata["place_list"] = {"name": place["root"], "about": place.get("about", "")}
             if place.get("people"):
                 metadata["worldgen"] = {
                     "realm_id": place["people"],
