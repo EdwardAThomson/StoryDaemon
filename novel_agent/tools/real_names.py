@@ -427,6 +427,95 @@ def real_settings_from_config(config) -> Dict[str, Any]:
     return dict(block) if isinstance(block, dict) else {}
 
 
+NAME_LIST_SCHEMA = "worldgen/namelist@0.1"
+
+
+def read_name_list(path: Path) -> Dict[str, Any]:
+    """A ready-made list file written by world-building's ``names --export-list``, checked for shape."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            listed = json.load(f)
+    except (OSError, ValueError) as e:
+        raise ValueError(f"cannot read the name list {path}: {e}") from None
+    _check_name_list(listed, str(path))
+    return listed
+
+
+def _check_name_list(listed: Any, where: str) -> None:
+    if not isinstance(listed, dict) or listed.get("schema") != NAME_LIST_SCHEMA:
+        raise ValueError(f"{where} is not a name list ({NAME_LIST_SCHEMA}); make one with world-building's "
+                         f"'names --real <culture> --export-list <file>'.")
+    if not isinstance(listed.get("culture"), dict) or not listed["culture"].get("id"):
+        raise ValueError(f"{where}: the name list names no culture.")
+    for key in ("given", "surnames", "patronyms"):
+        if not isinstance(listed.get(key), list):
+            raise ValueError(f"{where}: the name list has no {key!r} list.")
+    for n in listed["given"]:
+        if not isinstance(n, dict) or not n.get("name") or n.get("gender") not in ("female", "male", "unisex"):
+            raise ValueError(f"{where}: a given name needs a name and a gender (female, male or unisex): {n!r}")
+    for n in listed["surnames"]:
+        if not isinstance(n, dict) or not n.get("name"):
+            raise ValueError(f"{where}: a surname needs a name: {n!r}")
+    for n in listed["patronyms"]:
+        if not isinstance(n, dict) or not n.get("male") or not n.get("female"):
+            raise ValueError(f"{where}: a patronymic needs a male and a female form: {n!r}")
+    if listed.get("custom") not in ("list", "patronymic", "none"):
+        raise ValueError(f"{where}: custom is {listed.get('custom')!r}; expected list, patronymic or none.")
+
+
+def bank_from_name_list(bank_key: str, listed: Dict[str, Any], settings: Dict[str, Any]) -> Dict[str, Any]:
+    """The bank for a ready-made list (``names.real.list``): the names exactly as the file gives them.
+
+    world-building chose and spelt the names and built every surname form and patronymic, so
+    nothing is chosen, respelt or built here. A setting that would choose or spell is refused,
+    because the list already holds the answer.
+    """
+    _check_name_list(listed, "names.real.list")
+    culture_id = bank_key.strip().lower()[len(REAL_PREFIX):]
+    if listed["culture"]["id"] != culture_id:
+        raise ValueError(f"names.person_bank is {bank_key!r}, but names.real.list holds "
+                         f"{listed['culture']['id']} names ({listed.get('style')}).")
+    extra = [k for k in ("layer", "spelling", "region", "select", "select_surnames", "query", "query_surnames", "allow")
+             if settings.get(k)]
+    if extra:
+        raise ValueError(f"names.real.list is a ready-made list ({listed.get('style')}); it already holds the choice "
+                         f"and the spelling, so drop names.real.{', names.real.'.join(extra)} (or make the list again "
+                         f"in world-building with those settings).")
+    min_pool = settings.get("min_pool", DEFAULT_MIN_POOL)
+    if not isinstance(min_pool, int) or isinstance(min_pool, bool) or min_pool < 1:
+        raise ValueError(f"names.real.min_pool is {min_pool!r}; expected a whole number from 1.")
+    firsts: Dict[str, List[str]] = {"male": [], "female": []}
+    for n in listed["given"]:
+        for g in (("male", "female") if n["gender"] == "unisex" else (n["gender"],)):
+            firsts[g].append(n["name"])
+    for g in ("female", "male"):
+        if len(firsts[g]) < min_pool:
+            who = "women's" if g == "female" else "men's"
+            raise ValueError(f"names.real.list ({listed.get('style')}) holds {len(firsts[g])} {who} names; "
+                             f"at least {min_pool} are needed (names.real.min_pool).")
+    custom = listed["custom"]
+    surnames = [{"name": s["name"], "female": s.get("female"), "male": s.get("male")} for s in listed["surnames"]]
+    return {
+        "mode": "drawn",
+        "_key": f"{REAL_PREFIX}{culture_id}",
+        "first_name": firsts,
+        "last_name": [s["name"] for s in surnames] if custom == "list" else [],
+        "real": {
+            "culture": culture_id,
+            "name": listed["culture"].get("name"),
+            "layer": listed.get("layer"),
+            "spelling": listed.get("spelling") or "original",
+            "region": listed.get("region"),
+            "order": listed.get("order"),
+            "custom": custom,
+            "patronyms": [{"male": p["male"], "female": p["female"]} for p in listed["patronyms"]] if custom == "patronymic" else [],
+            "surnames": surnames,
+            "given_count": len(listed["given"]),
+            "list_style": listed.get("style"),
+        },
+    }
+
+
 def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """A drawn name bank for ``real:<culture>`` under the author's settings.
 
@@ -435,6 +524,9 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
     selection and an allow list, or too few names left.
     """
     settings = settings or {}
+    if settings.get("list"):
+        # A ready-made list from world-building: no rule of this module chooses or builds a name.
+        return bank_from_name_list(bank_key, settings["list"], settings)
     culture_id = bank_key.strip().lower()[len(REAL_PREFIX):]
     cultures = {c["id"]: c for c in data["cultures"]}
     if culture_id not in cultures:

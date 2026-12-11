@@ -237,6 +237,10 @@ DEFAULT_CONFIG = {
         'title_bank': 'auto',      # the rank/honorific roster offered for selection
         'register': 'auto',        # default surname register where a bank splits them
                                    # (victorian: gentry|common)
+        'places_file': None,       # the author's place list (world-building --kind place
+                                   # --write-list); when set, every place name comes from
+                                   # it and nothing else, and a used-up list fails the tick.
+                                   # Relative to the novel's folder.
         # Read only when person_bank is a real culture (real:english, real:norse, ...;
         # lists from the world-building repo, data/names/realnames.json). Keys:
         #   layer: old | middle ...      one period of the culture's names
@@ -261,6 +265,11 @@ DEFAULT_CONFIG = {
         #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
         #   min_pool: 6                  fewer names of a gender than this is refused
+        #   list: {...}                  a ready-made list from world-building's
+        #                                `names --real <culture> --export-list <file>`, put here
+        #                                by `novel new --names-list <file>`. The names are used
+        #                                exactly as that file chooses, spells and builds them, so
+        #                                no other key but min_pool goes with it.
         # scripts/real_names_list.py writes an allow block to cut down by hand.
         'real': {},
     },
@@ -431,6 +440,16 @@ DEFAULT_CONFIG = {
         # Absolute floor for that threshold, so a short run does not flag every loop
         # at tick 2.
         'loop_stale_floor_ticks': 3,
+        # Payoff pressure (loop-aging Slice L2b, default off until measured): the
+        # oldest overdue ARC question is pushed into the planner (stage 1 asks for
+        # a scene that answers it, stage 3 always sees it) and the writer is told
+        # the scene takes it up. After the scene the same one-question judge as
+        # beat claims decides whether it was answered. Before the arc's peak the
+        # ask also accepts a real part of the answer; from the peak on it asks for
+        # the answer. Default-mode planning only: plot-first beats bypass stage 1.
+        'loop_payoff': False,
+        # How many overdue questions to push per scene.
+        'loop_payoff_max': 1,
         # Thread registry (Phase 3, interleaving Slice T1): ratio at or above which
         # a beat's plot_threads label maps to an existing thread instead of minting
         # a new one (difflib SequenceMatcher on normalized labels, deterministic,

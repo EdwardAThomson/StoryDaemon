@@ -238,6 +238,9 @@ plot_app = typer.Typer(name="plot", help="Plot outline (PlotBeat Phase 3) comman
 app.add_typer(plot_app, name="plot")
 
 
+PLACES_FILE_NAME = "places.txt"
+
+
 def _languages_file_for(project_dir) -> Optional[Path]:
     """The project's per-people name banks (memory/languages.json), if any."""
     path = bank_file_path(project_dir)
@@ -495,6 +498,27 @@ def new(
             "is named."
         )
     ),
+    names_list: Optional[Path] = typer.Option(
+        None,
+        "--names-list",
+        help=(
+            "A ready-made name list (JSON) written by world-building's "
+            "'names --real <culture> --export-list <file>': the novel's people "
+            "are named from exactly those names, as that file spells and "
+            "builds them. Copied into the novel's config."
+        )
+    ),
+    places_file: Optional[Path] = typer.Option(
+        None,
+        "--places-file",
+        help=(
+            "The place list the novel names its places from, and from nothing "
+            "else (written by world-building: worldgen names --real <culture> "
+            "--kind place --write-list <file>, then cut down by hand). It is "
+            "copied into the novel's folder as places.txt, which you can keep "
+            "editing; when every place on it is used, the tick fails."
+        )
+    ),
     world: Optional[Path] = typer.Option(
         None,
         "--world",
@@ -604,6 +628,31 @@ def new(
                 raise typer.Exit(1)
             name_banks = {**(name_banks or {}), **block}
 
+        if names_list:
+            from ..tools import real_names
+            if names_file:
+                typer.echo("❌ Give --names-list or --names-file, not both.", err=True)
+                raise typer.Exit(1)
+            try:
+                listed = real_names.read_name_list(Path(names_list))
+            except ValueError as e:
+                typer.echo(f"❌ {e}", err=True)
+                raise typer.Exit(1)
+            bank = f"{real_names.REAL_PREFIX}{listed['culture']['id']}"
+            if name_banks and name_banks.get("person_bank") not in (None, bank):
+                typer.echo(f"❌ --name-bank is {name_banks['person_bank']}, but {names_list} holds {bank} names.", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), "person_bank": bank, "real": {"list": listed}}
+
+        if places_file:
+            from ..tools.place_list import PlaceListError, read_place_list
+            try:
+                listed = read_place_list(places_file)
+            except PlaceListError as e:
+                typer.echo(f"❌ {e}", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), "places_file": PLACES_FILE_NAME}
+
         if interactive_effective:
             # Interactive prompting (recommended default)
             foundation, plot_config = prompt_for_foundation()
@@ -659,6 +708,16 @@ def new(
             protagonist_age=protagonist_age,
         )
         typer.echo(f"✅ Created novel project: {project_dir}")
+
+        if places_file:
+            import shutil
+            shutil.copyfile(places_file, Path(project_dir) / PLACES_FILE_NAME)
+            typer.echo(
+                f"🏘️  Place names come only from {PLACES_FILE_NAME} "
+                f"({len(listed)} places, copied from {places_file})")
+            from .. import history as novel_history
+            if novel_history.has_repo(project_dir):
+                novel_history.commit(project_dir, f"place list from {Path(places_file).name}")
 
         if world_entities is not None:
             created = _import_world_into_project(project_dir, world, world_entities)
@@ -812,7 +871,8 @@ def tick(
         # routing. Settled here, once, so no tool asks the model for it. An
         # imported world's languages add per-people banks from memory/.
         name_gen_tool = NameGeneratorTool.from_config(
-            data_dir, config, genre, languages_file=_languages_file_for(project_dir))
+            data_dir, config, genre, languages_file=_languages_file_for(project_dir),
+            project_dir=project_dir)
         
         # Get beat_mode for strict name generation enforcement
         beat_mode = config.get('plot.beat_mode', 'soft_hint')
@@ -1027,7 +1087,8 @@ def run(
                     # Same resolution as tick(): config first, genre routing
                     # second, the model nowhere.
                     name_gen_tool = NameGeneratorTool.from_config(
-                        data_dir, config, genre, languages_file=_languages_file_for(project_dir))
+                        data_dir, config, genre, languages_file=_languages_file_for(project_dir),
+                        project_dir=project_dir)
 
                     # Get beat_mode for strict name generation enforcement
                     beat_mode = config.get('plot.beat_mode', 'soft_hint')
