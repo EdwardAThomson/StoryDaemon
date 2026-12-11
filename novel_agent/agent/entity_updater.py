@@ -612,7 +612,13 @@ class EntityUpdater:
                 # Check if it's new or existing
                 existing = self.memory.get_relationship_between(char_a, char_b)
                 if existing:
-                    self.memory.update_relationship(relationship.id, history_changes)
+                    # Save the new values and the history line. Passing
+                    # history_changes itself stored {"old", "new"} dicts as the
+                    # status and strength and dropped the history entry,
+                    # because update_relationship reloads from disk.
+                    saved = {field: values["new"] for field, values in history_changes.items()}
+                    saved["history"] = relationship.history
+                    self.memory.update_relationship(relationship.id, saved)
                 else:
                     self.memory.add_relationship(relationship)
                 
