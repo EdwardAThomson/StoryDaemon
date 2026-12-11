@@ -1,0 +1,804 @@
+{
+ "schema": "worldgen/namelist@0.1",
+ "style": "real:norse",
+ "culture": {
+  "id": "norse",
+  "name": "Old Norse (Viking Age Scandinavia)",
+  "period": "c. 800–1100"
+ },
+ "layer": null,
+ "region": null,
+ "spelling": "original",
+ "order": "given-first",
+ "custom": "patronymic",
+ "given": [
+  {
+   "name": "Sigríðr",
+   "gender": "female",
+   "about": "Old Norse sigr 'victory' + fríðr 'beautiful, beloved', \"beautiful victory\" (later Sigrid)"
+  },
+  {
+   "name": "Ástríðr",
+   "gender": "female",
+   "about": "Old Norse áss 'god' + fríðr 'beautiful, beloved', \"god-beautiful\" (later Astrid)"
+  },
+  {
+   "name": "Ingibjǫrg",
+   "gender": "female",
+   "about": "Old Norse Ingi (the god Yngvi-Freyr) + bjǫrg 'help, rescue', \"Ing's help\""
+  },
+  {
+   "name": "Guðrún",
+   "gender": "female",
+   "about": "Old Norse guð 'god' + rún 'secret, lore', \"god's secret\" (Guðrún Ósvífrsdóttir of Laxdæla saga)"
+  },
+  {
+   "name": "Gunnhildr",
+   "gender": "female",
+   "about": "Old Norse gunnr 'battle' + hildr 'battle', \"battle-battle\" (Gunnhildr, queen of Eiríkr blóðøx)"
+  },
+  {
+   "name": "Ragnhildr",
+   "gender": "female",
+   "about": "Old Norse regin 'the gods, the ruling powers' + hildr 'battle', \"battle of the gods\""
+  },
+  {
+   "name": "Þórdís",
+   "gender": "female",
+   "about": "Old Norse Þórr (the god) + dís 'goddess, woman', \"Thor's goddess\""
+  },
+  {
+   "name": "Þóra",
+   "gender": "female",
+   "about": "Old Norse Þórr (the god), feminine form, \"of Thor\" (a short form of names in Þór-)"
+  },
+  {
+   "name": "Helga",
+   "gender": "female",
+   "about": "Old Norse heilagr 'holy, blessed', \"holy, blessed\""
+  },
+  {
+   "name": "Ása",
+   "gender": "female",
+   "about": "Old Norse áss 'god', \"god\" (Queen Ása, thought by some to be buried in the Oseberg ship)"
+  },
+  {
+   "name": "Freydís",
+   "gender": "female",
+   "about": "Old Norse Freyr or Freyja (the deities) + dís 'goddess, woman', \"Freyr's goddess\" (Freydís Eiríksdóttir of the Vínland sagas)"
+  },
+  {
+   "name": "Álfhildr",
+   "gender": "female",
+   "about": "Old Norse álfr 'elf' + hildr 'battle', \"elf-battle\""
+  },
+  {
+   "name": "Vigdís",
+   "gender": "female",
+   "about": "Old Norse víg 'battle, killing' + dís 'goddess, woman', \"battle-goddess\""
+  },
+  {
+   "name": "Steinunn",
+   "gender": "female",
+   "about": "Old Norse steinn 'stone' + unnr 'wave' (or unna 'to love'), \"stone-wave\" (second element disputed: unnr 'wave' or unna 'to love')"
+  },
+  {
+   "name": "Auðr",
+   "gender": "female",
+   "about": "Old Norse auðr 'wealth, riches', \"wealth\" (Auðr in djúpúðga, settler of Iceland)"
+  },
+  {
+   "name": "Ásgerðr",
+   "gender": "female",
+   "about": "Old Norse áss 'god' + garðr 'enclosure, protection', \"god-enclosure\""
+  },
+  {
+   "name": "Bergljót",
+   "gender": "female",
+   "about": "Old Norse bjǫrg 'help, rescue' + ljótr 'bright, shining', \"bright help\" (wife of Einarr þambarskelfir)"
+  },
+  {
+   "name": "Hallgerðr",
+   "gender": "female",
+   "about": "Old Norse hallr 'rock, slope' + garðr 'enclosure, protection', \"rock-enclosure\" (Hallgerðr langbrók of Njáls saga)"
+  },
+  {
+   "name": "Bergþóra",
+   "gender": "female",
+   "about": "Old Norse bjǫrg 'help, rescue' + Þóra, \"help of Thor\" (wife of Njáll in Njáls saga)"
+  },
+  {
+   "name": "Unnr",
+   "gender": "female",
+   "about": "Old Norse unnr 'wave', \"wave\" (Laxdæla saga's name for the settler elsewhere called Auðr in djúpúðga)"
+  },
+  {
+   "name": "Ingiríðr",
+   "gender": "female",
+   "about": "Old Norse Ingi (the god Yngvi-Freyr) + fríðr 'beautiful, beloved', \"Ing's beauty\""
+  },
+  {
+   "name": "Þórhildr",
+   "gender": "female",
+   "about": "Old Norse Þórr (the god) + hildr 'battle', \"Thor's battle\""
+  },
+  {
+   "name": "Ásdís",
+   "gender": "female",
+   "about": "Old Norse áss 'god' + dís 'goddess, woman', \"god-goddess\" (mother of Grettir in Grettis saga)"
+  },
+  {
+   "name": "Jórunn",
+   "gender": "female",
+   "about": "Old Norse jór 'horse' + unnr 'wave' (or unna 'to love'), \"horse-wave\" (second element disputed, as in Steinunn)"
+  },
+  {
+   "name": "Svanhildr",
+   "gender": "female",
+   "about": "Old Norse svanr 'swan' + hildr 'battle', \"swan-battle\" (daughter of Sigurðr and Guðrún in the Vǫlsung legend)"
+  },
+  {
+   "name": "Þuríðr",
+   "gender": "female",
+   "about": "Old Norse Þórr (the god) + fríðr 'beautiful, beloved', \"Thor's beauty\" (contracted from Þórfríðr)"
+  },
+  {
+   "name": "Gyða",
+   "gender": "female",
+   "about": "Old Norse uncertain, \"uncertain\" (Gyða Þorkelsdóttir, wife of Earl Godwine of Wessex; origin disputed)"
+  },
+  {
+   "name": "Guðríðr",
+   "gender": "female",
+   "about": "Old Norse guð 'god' + fríðr 'beautiful, beloved', \"god's beauty\" (Guðríðr Þorbjarnardóttir, who sailed to Vínland)"
+  },
+  {
+   "name": "Hildr",
+   "gender": "female",
+   "about": "Old Norse hildr 'battle', \"battle\" (also a valkyrie's name)"
+  },
+  {
+   "name": "Oddný",
+   "gender": "female",
+   "about": "Old Norse oddr 'point of a weapon' + ný 'new', \"new point\""
+  },
+  {
+   "name": "Arnbjǫrg",
+   "gender": "female",
+   "about": "Old Norse ǫrn 'eagle' + bjǫrg 'help, rescue', \"eagle-help\""
+  },
+  {
+   "name": "Valgerðr",
+   "gender": "female",
+   "about": "Old Norse valr 'the slain' + garðr 'enclosure, protection', \"protection of the slain\""
+  },
+  {
+   "name": "Halldóra",
+   "gender": "female",
+   "about": "Old Norse hallr 'rock, slope' + Þóra, \"rock of Thor\""
+  },
+  {
+   "name": "Sigrún",
+   "gender": "female",
+   "about": "Old Norse sigr 'victory' + rún 'secret, lore', \"victory-secret\" (a valkyrie in the Helgi poems of the Edda)"
+  },
+  {
+   "name": "Brynhildr",
+   "gender": "female",
+   "about": "Old Norse brynja 'mail-coat' + hildr 'battle', \"mail-coated battle\" (the valkyrie of the Vǫlsung legend)"
+  },
+  {
+   "name": "Ingunn",
+   "gender": "female",
+   "about": "Old Norse Ingi (the god Yngvi-Freyr) + unnr 'wave' (or unna 'to love'), \"Ing's wave\""
+  },
+  {
+   "name": "Þorbjǫrg",
+   "gender": "female",
+   "about": "Old Norse Þórr (the god) + bjǫrg 'help, rescue', \"Thor's help\" (Þorbjǫrg lítilvǫlva, the seeress of Eiríks saga rauða)"
+  },
+  {
+   "name": "Ólǫf",
+   "gender": "female",
+   "about": "Old Norse anu 'ancestor' + leif 'heir, descendant', \"ancestor's heir\" (the woman's form of Óláfr)"
+  },
+  {
+   "name": "Ketilríðr",
+   "gender": "female",
+   "about": "Old Norse ketill 'cauldron, helmet' + fríðr 'beautiful, beloved', \"cauldron-beauty\""
+  },
+  {
+   "name": "Signý",
+   "gender": "female",
+   "about": "Old Norse sigr 'victory' + ný 'new', \"new victory\" (sister of Sigmundr in the Vǫlsung legend)"
+  },
+  {
+   "name": "Hervǫr",
+   "gender": "female",
+   "about": "Old Norse herr 'army' + vǫr 'aware, careful', \"army-wary\" (the shield-maiden of Hervarar saga)"
+  },
+  {
+   "name": "Gróa",
+   "gender": "female",
+   "about": "Old Norse gróa 'to grow', \"growing\" (the seeress who chants over Þórr in the Prose Edda)"
+  },
+  {
+   "name": "Rannveig",
+   "gender": "female",
+   "about": "Old Norse rann 'house' + veig 'strength' (or 'drink'), \"house-strength\" (second element disputed)"
+  },
+  {
+   "name": "Sæunn",
+   "gender": "female",
+   "about": "Old Norse sær 'sea' + unnr 'wave', \"sea-wave\""
+  },
+  {
+   "name": "Þórunn",
+   "gender": "female",
+   "about": "Old Norse Þórr (the god) + unnr 'wave' (or unna 'to love'), \"Thor's wave\""
+  },
+  {
+   "name": "Herdís",
+   "gender": "female",
+   "about": "Old Norse herr 'army' + dís 'goddess, woman', \"army-goddess\""
+  },
+  {
+   "name": "Geirríðr",
+   "gender": "female",
+   "about": "Old Norse geirr 'spear' + fríðr 'beautiful, beloved', \"spear-beauty\""
+  },
+  {
+   "name": "Yngvildr",
+   "gender": "female",
+   "about": "Old Norse Yngvi (the god Freyr) + hildr 'battle', \"Yngvi's battle\""
+  },
+  {
+   "name": "Áslaug",
+   "gender": "female",
+   "about": "Old Norse áss 'god' + laug 'betrothed woman' (sense disputed), \"god-betrothed\" (wife of Ragnarr loðbrók in legend; second element disputed)"
+  },
+  {
+   "name": "Ragnheiðr",
+   "gender": "female",
+   "about": "Old Norse regin 'the gods, the ruling powers' + heiðr 'brightness, honour', \"bright one of the gods\""
+  },
+  {
+   "name": "Ásbjǫrn",
+   "gender": "male",
+   "about": "Old Norse áss 'god' + bjǫrn 'bear', \"god-bear\""
+  },
+  {
+   "name": "Þórsteinn",
+   "gender": "male",
+   "about": "Old Norse Þórr (the god) + steinn 'stone', \"Thor's stone\" (also written Þorsteinn)"
+  },
+  {
+   "name": "Þorkell",
+   "gender": "male",
+   "about": "Old Norse Þórr (the god) + ketill 'cauldron, helmet', \"Thor's cauldron\" (contracted from Þórketill)"
+  },
+  {
+   "name": "Haraldr",
+   "gender": "male",
+   "about": "Old Norse herr 'army' + valdr 'ruler', \"army-ruler\" (Haraldr hárfagri, first king of Norway)"
+  },
+  {
+   "name": "Óláfr",
+   "gender": "male",
+   "about": "Old Norse anu 'ancestor' + leifr 'heir, descendant', \"ancestor's heir\" (Proto-Norse *Anulaibaz; Óláfr Tryggvason and St Óláfr)"
+  },
+  {
+   "name": "Sigurðr",
+   "gender": "male",
+   "about": "Old Norse sigr 'victory' + vǫrðr 'guardian', \"victory-guardian\" (the dragon-slayer of the Vǫlsunga saga)"
+  },
+  {
+   "name": "Bjǫrn",
+   "gender": "male",
+   "about": "Old Norse bjǫrn 'bear', \"bear\""
+  },
+  {
+   "name": "Ragnarr",
+   "gender": "male",
+   "about": "Old Norse regin 'the gods, the ruling powers' + herr 'army', \"army of the gods\" (Ragnarr loðbrók of legend)"
+  },
+  {
+   "name": "Gunnarr",
+   "gender": "male",
+   "about": "Old Norse gunnr 'battle' + herr 'army', \"battle-army\" (Gunnarr of Hlíðarendi in Njáls saga)"
+  },
+  {
+   "name": "Hrafn",
+   "gender": "male",
+   "about": "Old Norse hrafn 'raven', \"raven\""
+  },
+  {
+   "name": "Úlfr",
+   "gender": "male",
+   "about": "Old Norse úlfr 'wolf', \"wolf\""
+  },
+  {
+   "name": "Eiríkr",
+   "gender": "male",
+   "about": "Old Norse ei- 'ever, always' (or einn 'one, alone') + ríkr 'ruler', \"ever-ruler\" (first element disputed; Eiríkr inn rauði, who settled Greenland)"
+  },
+  {
+   "name": "Ketill",
+   "gender": "male",
+   "about": "Old Norse ketill 'cauldron, kettle; helmet', \"cauldron\""
+  },
+  {
+   "name": "Hálfdan",
+   "gender": "male",
+   "about": "Old Norse hálfr 'half' + Danr 'Dane', \"half-Dane\" (Hálfdan inn svarti, father of Haraldr hárfagri)"
+  },
+  {
+   "name": "Sveinn",
+   "gender": "male",
+   "about": "Old Norse sveinn 'boy, young man, servant', \"young man\" (Sveinn tjúguskegg (Forkbeard), king of Denmark and England)"
+  },
+  {
+   "name": "Leifr",
+   "gender": "male",
+   "about": "Old Norse leifr 'heir, descendant', \"heir\" (Leifr Eiríksson)"
+  },
+  {
+   "name": "Hákon",
+   "gender": "male",
+   "about": "Old Norse há- 'high' + konr 'son, kinsman', \"high-born kinsman\" (Hákon inn góði, king of Norway (d. 961))"
+  },
+  {
+   "name": "Egill",
+   "gender": "male",
+   "about": "Old Norse uncertain; perhaps agi 'awe, terror', \"uncertain\" (Egill Skalla-Grímsson, the poet; meaning disputed)"
+  },
+  {
+   "name": "Njáll",
+   "gender": "male",
+   "about": "Old Norse (from Irish) Irish Niall, of uncertain meaning, \"uncertain\" (Njáll Þorgeirsson of Njáls saga)"
+  },
+  {
+   "name": "Kári",
+   "gender": "male",
+   "about": "Old Norse kári 'gust of wind' (or kárr 'curly'), \"gust\" (Kári Sǫlmundarson of Njáls saga; sense disputed)"
+  },
+  {
+   "name": "Ormr",
+   "gender": "male",
+   "about": "Old Norse ormr 'serpent, dragon', \"serpent\""
+  },
+  {
+   "name": "Hrólfr",
+   "gender": "male",
+   "about": "Old Norse hróðr 'fame' + úlfr 'wolf', \"famous wolf\" (contracted from Hróðúlfr; Gǫngu-Hrólfr is traditionally Rollo of Normandy)"
+  },
+  {
+   "name": "Hallbjǫrn",
+   "gender": "male",
+   "about": "Old Norse hallr 'rock, slope' + bjǫrn 'bear', \"rock-bear\""
+  },
+  {
+   "name": "Ívarr",
+   "gender": "male",
+   "about": "Old Norse ýr 'yew, bow' + herr 'army', \"bow-warrior\" (Ívarr inn beinlausi (the Boneless) of legend)"
+  },
+  {
+   "name": "Kolbeinn",
+   "gender": "male",
+   "about": "Old Norse kol 'coal' + bein 'bone, leg', \"coal-leg\" (the sense of the compound is uncertain)"
+  },
+  {
+   "name": "Þórólfr",
+   "gender": "male",
+   "about": "Old Norse Þórr (the god) + úlfr 'wolf', \"Thor's wolf\" (Þórólfr Mostrarskegg, settler in Eyrbyggja saga)"
+  },
+  {
+   "name": "Hallr",
+   "gender": "male",
+   "about": "Old Norse hallr 'rock, slope', \"rock\" (Hallr of Síða, an early Christian in Iceland)"
+  },
+  {
+   "name": "Hrafnkell",
+   "gender": "male",
+   "about": "Old Norse hrafn 'raven' + ketill 'cauldron, helmet', \"raven-cauldron\" (Hrafnkell Freysgoði of Hrafnkels saga)"
+  },
+  {
+   "name": "Grettir",
+   "gender": "male",
+   "about": "Old Norse uncertain; perhaps gretta 'to grimace', \"uncertain\" (Grettir Ásmundarson, the outlaw; meaning disputed)"
+  },
+  {
+   "name": "Snorri",
+   "gender": "male",
+   "about": "Old Norse snerra 'onslaught' (or snerrinn 'sharp'), \"onslaught\" (Snorri goði (d. 1031); sense disputed)"
+  },
+  {
+   "name": "Ari",
+   "gender": "male",
+   "about": "Old Norse ari 'eagle', \"eagle\" (Ari Þorgilsson inn fróði (d. 1148), Iceland's first historian)"
+  },
+  {
+   "name": "Flóki",
+   "gender": "male",
+   "about": "Old Norse flóki 'tangle, felted hair', \"tangle\" (Hrafna-Flóki, who named Iceland)"
+  },
+  {
+   "name": "Ingólfr",
+   "gender": "male",
+   "about": "Old Norse Ingi (the god Yngvi-Freyr) + úlfr 'wolf', \"Ing's wolf\" (Ingólfr Arnarson, first settler of Iceland)"
+  },
+  {
+   "name": "Knútr",
+   "gender": "male",
+   "about": "Old Norse knútr 'knot', \"knot\" (Knútr inn ríki (Cnut the Great), d. 1035)"
+  },
+  {
+   "name": "Sigmundr",
+   "gender": "male",
+   "about": "Old Norse sigr 'victory' + mundr 'protection', \"victory-protector\" (father of Sigurðr in the Vǫlsung legend)"
+  },
+  {
+   "name": "Arnbjǫrn",
+   "gender": "male",
+   "about": "Old Norse ǫrn 'eagle' + bjǫrn 'bear', \"eagle-bear\""
+  },
+  {
+   "name": "Vésteinn",
+   "gender": "male",
+   "about": "Old Norse vé 'shrine, holy place' + steinn 'stone', \"shrine-stone\" (Vésteinn of Gísla saga)"
+  },
+  {
+   "name": "Geirmundr",
+   "gender": "male",
+   "about": "Old Norse geirr 'spear' + mundr 'protection', \"spear-protector\" (Geirmundr heljarskinn, a settler of Iceland)"
+  },
+  {
+   "name": "Gísli",
+   "gender": "male",
+   "about": "Old Norse gísl 'hostage, pledge' (or gísli 'ray, beam'), \"hostage\" (Gísli Súrsson of Gísla saga; sense disputed)"
+  },
+  {
+   "name": "Bárðr",
+   "gender": "male",
+   "about": "Old Norse bǫð 'battle' + friðr 'peace' (contracted), \"battle-peace\" (Bárðr Snæfellsáss; the analysis is not certain)"
+  },
+  {
+   "name": "Ásmundr",
+   "gender": "male",
+   "about": "Old Norse áss 'god' + mundr 'protection', \"god-protector\""
+  },
+  {
+   "name": "Grímr",
+   "gender": "male",
+   "about": "Old Norse gríma 'mask, helmet', \"masked one\" (Grímnir 'the masked one' is a name of Óðinn)"
+  },
+  {
+   "name": "Steinarr",
+   "gender": "male",
+   "about": "Old Norse steinn 'stone' + herr 'army', \"stone-army\""
+  },
+  {
+   "name": "Þorgeirr",
+   "gender": "male",
+   "about": "Old Norse Þórr (the god) + geirr 'spear', \"Thor's spear\" (Þorgeirr Ljósvetningagoði, who settled Iceland's conversion in 999 or 1000)"
+  },
+  {
+   "name": "Hjalti",
+   "gender": "male",
+   "about": "Old Norse hjalt 'hilt' (or Hjaltland 'Shetland'), \"hilt\" (Hjalti Skeggjason, who brought Christianity to the Althing)"
+  },
+  {
+   "name": "Skeggi",
+   "gender": "male",
+   "about": "Old Norse skegg 'beard', \"bearded one\""
+  },
+  {
+   "name": "Eyvindr",
+   "gender": "male",
+   "about": "Old Norse ey 'island' (or 'luck') + vindr 'wind' (or Vindr 'Wend'), \"island-wind\" (Eyvindr skáldaspillir, poet; both elements disputed)"
+  },
+  {
+   "name": "Finnr",
+   "gender": "male",
+   "about": "Old Norse Finnr 'a Finn or Sámi', \"Finn\""
+  },
+  {
+   "name": "Atli",
+   "gender": "male",
+   "about": "Old Norse (from Gothic) Gothic Attila 'little father', \"little father\" (Atli of the Eddic poems is Attila the Hun)"
+  },
+  {
+   "name": "Gizurr",
+   "gender": "male",
+   "about": "Old Norse uncertain, \"uncertain\" (Gizurr Ísleifsson, bishop of Iceland (d. 1118))"
+  }
+ ],
+ "surnames": [
+  {
+   "name": "inn rauði",
+   "female": "in rauða",
+   "about": "Old Norse rauðr 'red', \"the red\" (descriptive; red-haired or red-bearded; Eiríkr inn rauði. Masculine; a woman's form is in rauða)"
+  },
+  {
+   "name": "inn hárfagri",
+   "female": "in hárfagra",
+   "about": "Old Norse hár 'hair' + fagr 'fair, beautiful', \"the fine-haired\" (descriptive; Haraldr hárfagri. Masculine)"
+  },
+  {
+   "name": "inn digri",
+   "female": "in digra",
+   "about": "Old Norse digr 'stout, thick', \"the stout\" (descriptive; St Óláfr was Óláfr inn digri in life. Masculine)"
+  },
+  {
+   "name": "inn spaki",
+   "female": "in spaka",
+   "about": "Old Norse spakr 'wise', \"the wise\" (descriptive; Masculine; a woman's form is in spaka)"
+  },
+  {
+   "name": "inn gamli",
+   "female": "in gamla",
+   "about": "Old Norse gamall 'old', \"the old\" (descriptive; Gormr inn gamli, king of Denmark. Masculine)"
+  },
+  {
+   "name": "blóðøx",
+   "about": "Old Norse blóð 'blood' + øx 'axe', \"blood-axe\" (descriptive; Eiríkr blóðøx; a noun byname, same for any bearer)"
+  },
+  {
+   "name": "in djúpúðga",
+   "male": "inn djúpúðgi",
+   "about": "Old Norse djúpr 'deep' + úð 'mind, thought', \"the deep-minded\" (descriptive; Auðr in djúpúðga. Feminine; a man's form is inn djúpúðgi)"
+  }
+ ],
+ "patronyms": [
+  {
+   "father": "Ásbjǫrn",
+   "male": "Ásbjarnarson",
+   "female": "Ásbjarnardóttir"
+  },
+  {
+   "father": "Þórsteinn",
+   "male": "Þórsteinsson",
+   "female": "Þórsteinsdóttir"
+  },
+  {
+   "father": "Þorkell",
+   "male": "Þorkelsson",
+   "female": "Þorkelsdóttir"
+  },
+  {
+   "father": "Haraldr",
+   "male": "Haraldsson",
+   "female": "Haraldsdóttir"
+  },
+  {
+   "father": "Óláfr",
+   "male": "Óláfsson",
+   "female": "Óláfsdóttir"
+  },
+  {
+   "father": "Sigurðr",
+   "male": "Sigurðarson",
+   "female": "Sigurðardóttir"
+  },
+  {
+   "father": "Bjǫrn",
+   "male": "Bjarnarson",
+   "female": "Bjarnardóttir"
+  },
+  {
+   "father": "Ragnarr",
+   "male": "Ragnarsson",
+   "female": "Ragnarsdóttir"
+  },
+  {
+   "father": "Gunnarr",
+   "male": "Gunnarsson",
+   "female": "Gunnarsdóttir"
+  },
+  {
+   "father": "Hrafn",
+   "male": "Hrafnsson",
+   "female": "Hrafnsdóttir"
+  },
+  {
+   "father": "Úlfr",
+   "male": "Úlfsson",
+   "female": "Úlfsdóttir"
+  },
+  {
+   "father": "Eiríkr",
+   "male": "Eiríksson",
+   "female": "Eiríksdóttir"
+  },
+  {
+   "father": "Ketill",
+   "male": "Ketilsson",
+   "female": "Ketilsdóttir"
+  },
+  {
+   "father": "Hálfdan",
+   "male": "Hálfdanarson",
+   "female": "Hálfdanardóttir"
+  },
+  {
+   "father": "Sveinn",
+   "male": "Sveinsson",
+   "female": "Sveinsdóttir"
+  },
+  {
+   "father": "Leifr",
+   "male": "Leifsson",
+   "female": "Leifsdóttir"
+  },
+  {
+   "father": "Hákon",
+   "male": "Hákonarson",
+   "female": "Hákonardóttir"
+  },
+  {
+   "father": "Egill",
+   "male": "Egilsson",
+   "female": "Egilsdóttir"
+  },
+  {
+   "father": "Njáll",
+   "male": "Njálsson",
+   "female": "Njálsdóttir"
+  },
+  {
+   "father": "Kári",
+   "male": "Kárason",
+   "female": "Káradóttir"
+  },
+  {
+   "father": "Ormr",
+   "male": "Ormsson",
+   "female": "Ormsdóttir"
+  },
+  {
+   "father": "Hrólfr",
+   "male": "Hrólfsson",
+   "female": "Hrólfsdóttir"
+  },
+  {
+   "father": "Hallbjǫrn",
+   "male": "Hallbjarnarson",
+   "female": "Hallbjarnardóttir"
+  },
+  {
+   "father": "Ívarr",
+   "male": "Ívarsson",
+   "female": "Ívarsdóttir"
+  },
+  {
+   "father": "Kolbeinn",
+   "male": "Kolbeinsson",
+   "female": "Kolbeinsdóttir"
+  },
+  {
+   "father": "Þórólfr",
+   "male": "Þórólfsson",
+   "female": "Þórólfsdóttir"
+  },
+  {
+   "father": "Hallr",
+   "male": "Hallsson",
+   "female": "Hallsdóttir"
+  },
+  {
+   "father": "Hrafnkell",
+   "male": "Hrafnkelsson",
+   "female": "Hrafnkelsdóttir"
+  },
+  {
+   "father": "Grettir",
+   "male": "Grettisson",
+   "female": "Grettisdóttir"
+  },
+  {
+   "father": "Snorri",
+   "male": "Snorrason",
+   "female": "Snorradóttir"
+  },
+  {
+   "father": "Ari",
+   "male": "Arason",
+   "female": "Aradóttir"
+  },
+  {
+   "father": "Flóki",
+   "male": "Flókason",
+   "female": "Flókadóttir"
+  },
+  {
+   "father": "Ingólfr",
+   "male": "Ingólfsson",
+   "female": "Ingólfsdóttir"
+  },
+  {
+   "father": "Knútr",
+   "male": "Knútsson",
+   "female": "Knútsdóttir"
+  },
+  {
+   "father": "Sigmundr",
+   "male": "Sigmundarson",
+   "female": "Sigmundardóttir"
+  },
+  {
+   "father": "Arnbjǫrn",
+   "male": "Arnbjarnarson",
+   "female": "Arnbjarnardóttir"
+  },
+  {
+   "father": "Vésteinn",
+   "male": "Vésteinsson",
+   "female": "Vésteinsdóttir"
+  },
+  {
+   "father": "Geirmundr",
+   "male": "Geirmundarson",
+   "female": "Geirmundardóttir"
+  },
+  {
+   "father": "Gísli",
+   "male": "Gíslason",
+   "female": "Gísladóttir"
+  },
+  {
+   "father": "Bárðr",
+   "male": "Bárðarson",
+   "female": "Bárðardóttir"
+  },
+  {
+   "father": "Ásmundr",
+   "male": "Ásmundarson",
+   "female": "Ásmundardóttir"
+  },
+  {
+   "father": "Grímr",
+   "male": "Grímsson",
+   "female": "Grímsdóttir"
+  },
+  {
+   "father": "Steinarr",
+   "male": "Steinarsson",
+   "female": "Steinarsdóttir"
+  },
+  {
+   "father": "Þorgeirr",
+   "male": "Þorgeirsson",
+   "female": "Þorgeirsdóttir"
+  },
+  {
+   "father": "Hjalti",
+   "male": "Hjaltason",
+   "female": "Hjaltadóttir"
+  },
+  {
+   "father": "Skeggi",
+   "male": "Skeggjason",
+   "female": "Skeggjadóttir"
+  },
+  {
+   "father": "Eyvindr",
+   "male": "Eyvindarson",
+   "female": "Eyvindardóttir"
+  },
+  {
+   "father": "Finnr",
+   "male": "Finnsson",
+   "female": "Finnsdóttir"
+  },
+  {
+   "father": "Atli",
+   "male": "Atlason",
+   "female": "Atladóttir"
+  },
+  {
+   "father": "Gizurr",
+   "male": "Gizurarson",
+   "female": "Gizurardóttir"
+  }
+ ]
+}

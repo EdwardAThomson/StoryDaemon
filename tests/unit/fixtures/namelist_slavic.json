@@ -1,0 +1,144 @@
+{
+ "schema": "worldgen/namelist@0.1",
+ "style": "real:slavic[?origin = slavic]",
+ "culture": {
+  "id": "slavic",
+  "name": "Medieval East Slavic (Kievan Rus' to Muscovy)",
+  "period": "c. 900–1600"
+ },
+ "layer": null,
+ "region": null,
+ "spelling": "original",
+ "order": "given-first",
+ "custom": "patronymic",
+ "given": [
+  {
+   "name": "Lyudmila",
+   "gender": "female",
+   "about": "Slavic lyudu 'people' + milu 'gracious, dear', \"dear to the people\" (Name of the Czech saint Ludmila; rare in medieval Rus', common later.)"
+  },
+  {
+   "name": "Yaroslava",
+   "gender": "female",
+   "about": "Slavic yaru 'fierce, energetic, bright' + slava 'glory', \"fierce glory\" (Feminine of Yaroslav.)"
+  },
+  {
+   "name": "Predslava",
+   "gender": "female",
+   "about": "Slavic pred 'before, foremost' + slava 'glory', \"foremost glory\" (Borne by a daughter of Vladimir I.)"
+  },
+  {
+   "name": "Vysheslava",
+   "gender": "female",
+   "about": "Slavic vyshe 'higher' + slava 'glory', \"higher glory\" (Borne by a daughter of Svyatoslav II, queen of Poland.)"
+  },
+  {
+   "name": "Verkhuslava",
+   "gender": "female",
+   "about": "Slavic verkh 'top, height' + slava 'glory', \"highest glory\" (Borne by a daughter of Vsevolod the Big Nest, 12th century.)"
+  },
+  {
+   "name": "Rostislava",
+   "gender": "female",
+   "about": "Slavic rasti 'to grow' + slava 'glory', \"growing glory\" (Borne by a daughter of Mstislav Rostislavich, 12th century.)"
+  },
+  {
+   "name": "Dobronega",
+   "gender": "female",
+   "about": "Slavic dobr 'good' + nega 'tenderness, delight', \"good delight\" (Borne by a daughter of Vladimir I, wife of Casimir I of Poland.)"
+  },
+  {
+   "name": "Gorislava",
+   "gender": "female",
+   "about": "Slavic goreti 'to burn' (or gore 'grief') + slava 'glory', \"burning glory\" (The chronicle's byname for Rogneda; first element disputed.)"
+  },
+  {
+   "name": "Dobrodeya",
+   "gender": "female",
+   "about": "Slavic dobr 'good' + deyati 'to do', \"doer of good\" (Borne by a daughter of Mstislav the Great, married into the Byzantine court in 1122.)"
+  },
+  {
+   "name": "Vladimir",
+   "gender": "male",
+   "about": "Slavic vladeti 'to rule' + miru 'peace, world', \"ruler of the world, ruler of peace\" (Old form Volodimer; the second element may have been influenced by Germanic -mar 'famous'. Vladimir I converted Rus' in 988.)"
+  },
+  {
+   "name": "Yaroslav",
+   "gender": "male",
+   "about": "Slavic yaru 'fierce, energetic, bright' + slava 'glory', \"fierce glory\" (Yaroslav the Wise, prince of Kiev.)"
+  },
+  {
+   "name": "Svyatoslav",
+   "gender": "male",
+   "about": "Slavic svyatu 'holy' + slava 'glory', \"holy glory\" (Svyatoslav I, conqueror of the Khazars.)"
+  },
+  {
+   "name": "Mstislav",
+   "gender": "male",
+   "about": "Slavic mistu 'vengeance' + slava 'glory', \"glory of vengeance\""
+  },
+  {
+   "name": "Vsevolod",
+   "gender": "male",
+   "about": "Slavic visi 'all' + vladeti 'to rule', \"ruler of all\" (Vsevolod the Big Nest of Vladimir-Suzdal.)"
+  },
+  {
+   "name": "Yaropolk",
+   "gender": "male",
+   "about": "Slavic yar 'fierce, bright' + polk 'host, army', \"fierce host\" (Yaropolk I of Kiev (d. 980).)"
+  },
+  {
+   "name": "Izyaslav",
+   "gender": "male",
+   "about": "Slavic izyati 'to take, seize' + slava 'glory', \"who takes glory\" (Izyaslav I of Kiev (d. 1078).)"
+  },
+  {
+   "name": "Rostislav",
+   "gender": "male",
+   "about": "Slavic rasti 'to grow' + slava 'glory', \"growing glory\" (Rostislav Mstislavich of Kiev (d. 1167).)"
+  }
+ ],
+ "surnames": [],
+ "patronyms": [
+  {
+   "father": "Vladimir",
+   "male": "Vladimirovich",
+   "female": "Vladimirovna"
+  },
+  {
+   "father": "Yaroslav",
+   "male": "Yaroslavich",
+   "female": "Yaroslavna"
+  },
+  {
+   "father": "Svyatoslav",
+   "male": "Svyatoslavich",
+   "female": "Svyatoslavna"
+  },
+  {
+   "father": "Mstislav",
+   "male": "Mstislavich",
+   "female": "Mstislavna"
+  },
+  {
+   "father": "Vsevolod",
+   "male": "Vsevolodovich",
+   "female": "Vsevolodovna"
+  },
+  {
+   "father": "Yaropolk",
+   "male": "Yaropolkovich",
+   "female": "Yaropolkovna"
+  },
+  {
+   "father": "Izyaslav",
+   "male": "Izyaslavich",
+   "female": "Izyaslavna"
+  },
+  {
+   "father": "Rostislav",
+   "male": "Rostislavich",
+   "female": "Rostislavna"
+  }
+ ]
+}

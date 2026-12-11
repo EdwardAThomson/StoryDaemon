@@ -488,6 +488,26 @@ def new(
             "science-fiction setting."
         )
     ),
+    names_file: Optional[Path] = typer.Option(
+        None,
+        "--names-file",
+        help=(
+            "A YAML file with a names: block (e.g. written by "
+            "scripts/real_names_list.py: a real culture, its layer, and the "
+            "exact names the novel may use), applied before the protagonist "
+            "is named."
+        )
+    ),
+    names_list: Optional[Path] = typer.Option(
+        None,
+        "--names-list",
+        help=(
+            "A ready-made name list (JSON) written by world-building's "
+            "'names --real <culture> --export-list <file>': the novel's people "
+            "are named from exactly those names, as that file spells and "
+            "builds them. Copied into the novel's config."
+        )
+    ),
     places_file: Optional[Path] = typer.Option(
         None,
         "--places-file",
@@ -591,6 +611,38 @@ def new(
                     f"Choose one of: auto, {', '.join(valid)}.", err=True)
                 raise typer.Exit(1)
             name_banks = {"person_bank": name_bank.strip().lower()}
+
+        if names_file:
+            import yaml
+            try:
+                loaded = yaml.safe_load(Path(names_file).read_text(encoding="utf-8")) or {}
+            except (OSError, yaml.YAMLError) as e:
+                typer.echo(f"❌ Cannot read {names_file}: {e}", err=True)
+                raise typer.Exit(1)
+            block = loaded.get("names") if isinstance(loaded, dict) else None
+            if not isinstance(block, dict):
+                typer.echo(f"❌ {names_file} has no names: block.", err=True)
+                raise typer.Exit(1)
+            if name_banks and block.get("person_bank") and block["person_bank"] != name_banks.get("person_bank"):
+                typer.echo("❌ --name-bank and --names-file name different banks.", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), **block}
+
+        if names_list:
+            from ..tools import real_names
+            if names_file:
+                typer.echo("❌ Give --names-list or --names-file, not both.", err=True)
+                raise typer.Exit(1)
+            try:
+                listed = real_names.read_name_list(Path(names_list))
+            except ValueError as e:
+                typer.echo(f"❌ {e}", err=True)
+                raise typer.Exit(1)
+            bank = f"{real_names.REAL_PREFIX}{listed['culture']['id']}"
+            if name_banks and name_banks.get("person_bank") not in (None, bank):
+                typer.echo(f"❌ --name-bank is {name_banks['person_bank']}, but {names_list} holds {bank} names.", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), "person_bank": bank, "real": {"list": listed}}
 
         if places_file:
             from ..tools.place_list import PlaceListError, read_place_list

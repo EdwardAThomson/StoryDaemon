@@ -1,0 +1,164 @@
+{
+ "schema": "worldgen/namelist@0.1",
+ "style": "real:english.middle+plain[origin=germanic|kind=occupational]",
+ "culture": {
+  "id": "english",
+  "name": "Old and Middle English (Anglo-Saxon and medieval England)",
+  "period": "c. 600–1400"
+ },
+ "layer": "middle",
+ "region": null,
+ "spelling": "plain",
+ "order": "given-first",
+ "custom": "list",
+ "given": [
+  {
+   "name": "Matilda",
+   "gender": "female",
+   "about": "Germanic (via Norman French) maht 'might' + hild 'battle', \"mighty in battle\" (wife of William the Conqueror; often written Maud in England)"
+  },
+  {
+   "name": "Alice",
+   "gender": "female",
+   "about": "Germanic (via Norman French) adal 'noble' + heid 'kind, sort', \"of noble kind\" (Old French Aalis, a contraction of Adelais (Adelaide))"
+  },
+  {
+   "name": "Emma",
+   "gender": "female",
+   "about": "Germanic (via Norman French) ermen 'whole, great', \"whole, universal\" (originally a short form of names in Ermen-; Emma of Normandy (d. 1052))"
+  },
+  {
+   "name": "Edith",
+   "gender": "female",
+   "about": "Old English Eadgyth: ēad 'riches, prosperity' + gūþ 'battle', \"prosperity-battle\" (one of the few Old English women's names in use after 1066; Edith, queen of Edward the Confessor)"
+  },
+  {
+   "name": "Avice",
+   "gender": "female",
+   "about": "Germanic (via Norman French) uncertain, \"uncertain\" (a Norman name whose origin is disputed)"
+  },
+  {
+   "name": "Ida",
+   "gender": "female",
+   "about": "Germanic (via Norman French) perhaps īd- 'work, labour', \"uncertain\" (a Norman name; the root is disputed)"
+  },
+  {
+   "name": "Cuthbert",
+   "gender": "male",
+   "about": "Old English cūþ 'known, famous' + beorht 'bright', \"famously bright\" (Old English Cūþbeorht; St Cuthbert of Lindisfarne (d. 687))"
+  },
+  {
+   "name": "William",
+   "gender": "male",
+   "about": "Germanic (via Norman French) wil 'will, desire' + helm 'helmet, protection', \"will-helmet\" (Norman French Willelm; the commonest name in England within a century of 1066)"
+  },
+  {
+   "name": "Robert",
+   "gender": "male",
+   "about": "Germanic (via Norman French) hrōd 'fame' + beraht 'bright', \"bright fame\""
+  },
+  {
+   "name": "Richard",
+   "gender": "male",
+   "about": "Germanic (via Norman French) rīc 'power, ruler' + hard 'hardy, brave', \"brave ruler\""
+  },
+  {
+   "name": "Walter",
+   "gender": "male",
+   "about": "Germanic (via Norman French) wald 'rule' + heri 'army', \"ruler of the army\" (pronounced and often written Water in medieval England)"
+  },
+  {
+   "name": "Geoffrey",
+   "gender": "male",
+   "about": "Germanic (via Norman French) first element uncertain + fridu 'peace', \"uncertain; second element 'peace'\" (meaning disputed; the first element may be gawia 'territory', walah 'stranger' or gisil 'pledge')"
+  },
+  {
+   "name": "Hugh",
+   "gender": "male",
+   "about": "Germanic (via Norman French) hug 'heart, mind, spirit', \"heart, mind\" (a short form of names in Hug-; St Hugh of Lincoln (d. 1200))"
+  },
+  {
+   "name": "Edward",
+   "gender": "male",
+   "about": "Old English Eadweard: ēad 'riches, prosperity' + weard 'guardian', \"guardian of prosperity\" (kept in use after 1066 by the cult of Edward the Confessor)"
+  },
+  {
+   "name": "Edmund",
+   "gender": "male",
+   "about": "Old English Eadmund: ēad 'riches, prosperity' + mund 'protection', \"protector of prosperity\" (kept in use by the cult of St Edmund at Bury)"
+  },
+  {
+   "name": "Henry",
+   "gender": "male",
+   "about": "Germanic (via Norman French) haim 'home' + rīc 'ruler', \"ruler of the home\" (Henry I to Henry IV)"
+  },
+  {
+   "name": "Ralph",
+   "gender": "male",
+   "about": "Germanic (via Norman French) rād 'counsel' + wulf 'wolf', \"counsel-wolf\" (Norman Radulf; Middle English Rauf)"
+  },
+  {
+   "name": "Roger",
+   "gender": "male",
+   "about": "Germanic (via Norman French) hrōd 'fame' + gēr 'spear', \"famous spear\""
+  },
+  {
+   "name": "Gilbert",
+   "gender": "male",
+   "about": "Germanic (via Norman French) gīsil 'pledge, hostage' + beraht 'bright', \"bright pledge\" (St Gilbert of Sempringham (d. 1189))"
+  },
+  {
+   "name": "Reginald",
+   "gender": "male",
+   "about": "Germanic (via Norman French) ragin 'counsel' + wald 'rule', \"ruler by counsel\" (Middle English Reynold)"
+  },
+  {
+   "name": "Baldwin",
+   "gender": "male",
+   "about": "Germanic (via Norman French) bald 'bold' + wini 'friend', \"bold friend\""
+  }
+ ],
+ "surnames": [
+  {
+   "name": "Smith",
+   "about": "Old English smiþ 'smith, metalworker', \"metalworker\" (occupational)"
+  },
+  {
+   "name": "Baker",
+   "about": "Old English bæcere 'baker', \"baker\" (occupational)"
+  },
+  {
+   "name": "Fletcher",
+   "about": "Old French flechier 'arrow-maker', from fleche 'arrow', \"arrow-maker\" (occupational)"
+  },
+  {
+   "name": "Taylor",
+   "about": "Anglo-Norman French taillour 'cutter', from taillier 'to cut', \"tailor\" (occupational)"
+  },
+  {
+   "name": "Wright",
+   "about": "Old English wyrhta 'maker, craftsman', \"craftsman, especially in wood\" (occupational; often a carpenter or wheelwright)"
+  },
+  {
+   "name": "Thatcher",
+   "about": "Old English þæc 'thatch' + -ere (agent suffix), \"roof-thatcher\" (occupational)"
+  },
+  {
+   "name": "Chapman",
+   "about": "Old English cēapmann: cēap 'trade, barter' + mann 'man', \"merchant, trader\" (occupational)"
+  },
+  {
+   "name": "Cooper",
+   "about": "Middle English couper 'cask-maker', from Middle Dutch or Low German kūper, \"maker of casks and barrels\" (occupational)"
+  },
+  {
+   "name": "Ward",
+   "about": "Old English weard 'guard, watchman', \"watchman, guard\" (occupational)"
+  },
+  {
+   "name": "Shepherd",
+   "about": "Old English scēap 'sheep' + hierde 'herdsman', \"shepherd\" (occupational)"
+  }
+ ],
+ "patronyms": []
+}
