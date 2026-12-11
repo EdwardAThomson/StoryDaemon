@@ -667,3 +667,21 @@ def test_checks_are_not_part_of_the_story_language():
     assert "check" not in program.FUNCTIONS
     import importlib.util
     assert importlib.util.find_spec("novel_agent.story_program.checks") is None
+
+
+def test_every_kind_the_sampled_plan_uses_can_be_written():
+    from novel_agent.agent.scene_skeleton import MODE_GUIDE
+    from novel_agent.story_program.program import KINDS, PLAIN_KIND
+    assert set(PLAIN_KIND) == set(MODE_GUIDE)
+    assert set(KINDS.values()) | {"DIALOGUE"} == set(MODE_GUIDE)
+    src = ('cast = [C000, C001]\n'
+           'plan = [paragraph("setting", C000, "fog on the quay"),\n'
+           '        paragraph("transition", C000, "an hour later"),\n'
+           '        paragraph("appearance", C000, "the clerk, ink on his cuffs"),\n'
+           '        dialog(C001, C000, "send her away", sees=ENDING)]\n'
+           'scenes[4] = scene(plan, L003, context(4), cast)\n')
+    plan = compile_program(src, ROSTER, targets={4: {"SETTING": 1, "TRANSITION": 1,
+                                                    "CHARACTER_DESC": 1, "DIALOGUE": 1}}).scenes[0]
+    assert [s.kind for s in plan.steps] == ["SETTING", "TRANSITION", "CHARACTER_DESC", "DIALOGUE"]
+    lines = author.target_lines({"SETTING": 2})
+    assert "- setting: 2" in lines and "- appearance: at most 1" in lines

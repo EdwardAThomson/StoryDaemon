@@ -28,6 +28,9 @@ _PROGRAM_KINDS = (
     ("action", "ACTION", "events happening now: movement, physical activity"),
     ("thoughts", "INTERIORITY", "a character's thoughts, feelings, reasoning"),
     ("background", "LORE", "history, backstory, how things came to be"),
+    ("setting", "SETTING", "the place: atmosphere, weather, light, objects"),
+    ("appearance", "CHARACTER_DESC", "a character's looks, dress, manner, bearing"),
+    ("transition", "TRANSITION", "a few words moving time or place on"),
     ("dialog", "DIALOGUE", "one speech turn by one speaker to one listener"),
 )
 
@@ -36,8 +39,9 @@ LANGUAGE_GUIDE = """## How to Write a Scene Program
 A scene program is a few lines in a small Python-like language. It is read and
 checked, never run. Only these functions exist:
 
-- `paragraph(kind, pov, what)`: one paragraph. `kind` is "action", "thoughts" or
-  "background". `pov` is the id of the character whose point of view it is.
+- `paragraph(kind, pov, what)`: one paragraph. `kind` is "action", "thoughts",
+  "background", "setting", "appearance" or "transition". `pov` is the id of
+  the character whose point of view it is.
   `what` is one plain sentence saying what happens.
 - `dialog(speaker, listener, aim)`: one speech turn. `aim` is what the speaker
   WANTS from this turn, not the words they say; the writer chooses the words.

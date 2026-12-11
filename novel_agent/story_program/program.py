@@ -61,16 +61,23 @@ RESERVED = set(FUNCTIONS) | {"ENDING", "scenes"}
 ID_RE = re.compile(r"^[A-Z]{1,2}\d{3,}$")
 
 # Plain words for the paragraph kinds, mapped to the block grammar's names.
+# Every paragraph kind Python's sampled plan uses (scene_skeleton.MODE_GUIDE),
+# so a program can be held to the same mix today's paragraph plan is.
 KINDS = {
     "action": "ACTION",
     "thoughts": "INTERIORITY",
     "background": "LORE",
+    "setting": "SETTING",
+    "appearance": "CHARACTER_DESC",
+    "transition": "TRANSITION",
     # the grammar's own names are accepted too
     "interiority": "INTERIORITY",
     "lore": "LORE",
+    "character_desc": "CHARACTER_DESC",
 }
 PLAIN_KIND = {"ACTION": "action", "INTERIORITY": "thoughts", "LORE": "background",
-              "DIALOGUE": "dialogue"}
+              "SETTING": "setting", "CHARACTER_DESC": "appearance",
+              "TRANSITION": "transition", "DIALOGUE": "dialogue"}
 LENGTHS = ("short", "long")
 
 # A scene's planned words may run this fraction over or under its budget.
@@ -368,7 +375,8 @@ class _Reader:
                 self.fail(node, "write speech with dialog(speaker, listener, aim)")
             if kind_word not in KINDS:
                 self.fail(node, f"unknown paragraph kind {kind_word!r}; use "
-                                f"action, thoughts or background")
+                                f"action, thoughts, background, setting, "
+                                f"appearance or transition")
             sees, ending, length = self.step_extras(node, a)
             return Step(kind=KINDS[kind_word],
                         who=self.need_id(node, a["pov"], "the point of view"),
