@@ -102,6 +102,11 @@
    "family": "celtic"
   },
   {
+   "id": "brittonic",
+   "name": "Brittonic (the British language before Welsh)",
+   "family": "celtic"
+  },
+  {
    "id": "latin",
    "name": "Latin",
    "family": "romance"
