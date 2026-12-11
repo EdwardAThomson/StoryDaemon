@@ -232,6 +232,10 @@ DEFAULT_CONFIG = {
         #                                (arabic, hebrew, slavic; same people, other letters)
         #   select: "origin=germanic;source=saint"      pick given names in
         #   select_surnames: "kind=occupational"        pick surnames in
+        #   query: "origin = slavic AND NOT source IN (bible, saint)"
+        #                                like an SQL WHERE clause: name, gender, origin, via,
+        #                                root, meaning, source, layer; AND OR NOT ( ) = != IN
+        #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
         #   min_pool: 6                  fewer names of a gender than this is refused
         # scripts/real_names_list.py writes an allow block to cut down by hand.

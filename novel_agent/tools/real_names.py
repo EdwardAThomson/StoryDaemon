@@ -12,6 +12,8 @@ choosing picks names IN:
 
 - ``select`` / ``select_surnames``: criteria such as ``origin=germanic;source=saint``
   (the same text the world-building tool takes);
+- ``query`` / ``query_surnames``: a query like an SQL WHERE clause, such as
+  ``origin = slavic AND NOT source IN (bible, saint)`` (see ``parse_query``);
 - ``allow``: the exact names, by name, as a list the author cuts down by hand.
 
 Nothing is ever kept out by being named, cultures are never mixed, and a choice
@@ -136,6 +138,207 @@ def meets(entry: Dict[str, Any], crit: Dict[str, List[str]], family_ids: set) ->
     return True
 
 
+# ---------------------------------------------------------------------------
+# Queries, written like an SQL WHERE clause. This is a port of world-building's
+# src/realnames/query.ts and must give the same names: the export's `checks`
+# carry queries with the names world-building picks, and the tests replay them.
+# ---------------------------------------------------------------------------
+
+QUERY_FIELDS = {
+    "given": ("name", "gender", "origin", "via", "root", "meaning", "source", "layer"),
+    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer"),
+}
+_KEYWORDS = {"and", "or", "not", "in"}
+_KINDS = ("patronymic", "occupational", "locative", "descriptive", "clan", "religious", "other")
+
+
+def _query_tokens(text: str):
+    out, i = [], 0
+    while i < len(text):
+        ch = text[i]
+        if ch.isspace():
+            i += 1
+            continue
+        if ch == "!" and text[i + 1:i + 2] == "=":
+            out.append(("sym", "!=", i)); i += 2; continue
+        if ch in "(),=":
+            out.append(("sym", ch, i)); i += 1; continue
+        if ch == '"':
+            end = text.find('"', i + 1)
+            if end < 0:
+                raise ValueError(f"a quoted value starting at character {i + 1} is never closed")
+            out.append(("str", text[i + 1:end], i)); i = end + 1; continue
+        j = i
+        while j < len(text) and not (text[j].isspace() or text[j] in '(),="!'):
+            j += 1
+        if j == i:
+            raise ValueError(f'unexpected "{ch}" at character {i + 1}')
+        out.append(("word", text[i:j], i)); i = j
+    return out
+
+
+def parse_query(text: str, scope: str) -> Dict[str, Any]:
+    """Read a query for given names (scope "given") or surnames ("surnames")."""
+    toks = _query_tokens(text or "")
+    pos = [0]
+
+    def at(k=0):
+        return toks[pos[0] + k] if pos[0] + k < len(toks) else None
+
+    def kw(word):
+        t = at()
+        return t is not None and t[0] == "word" and t[1].lower() == word
+
+    def sym(s):
+        t = at()
+        return t is not None and t[0] == "sym" and t[1] == s
+
+    def where():
+        t = at()
+        return f'at "{t[1]}" (character {t[2] + 1})' if t else "at the end"
+
+    def expect(s):
+        if not sym(s):
+            raise ValueError(f'expected "{s}" {where()}')
+        pos[0] += 1
+
+    def value():
+        t = at()
+        if t is None or t[0] == "sym" or (t[0] == "word" and t[1].lower() in _KEYWORDS):
+            raise ValueError(f"expected a value {where()}")
+        pos[0] += 1
+        return t[1]
+
+    def p_or():
+        left = p_and()
+        while kw("or"):
+            pos[0] += 1
+            left = {"op": "or", "left": left, "right": p_and()}
+        return left
+
+    def p_and():
+        left = p_unary()
+        while kw("and"):
+            pos[0] += 1
+            left = {"op": "and", "left": left, "right": p_unary()}
+        return left
+
+    def p_unary():
+        if kw("not"):
+            pos[0] += 1
+            return {"op": "not", "arg": p_unary()}
+        if sym("("):
+            pos[0] += 1
+            e = p_or()
+            expect(")")
+            return e
+        t = at()
+        fields = QUERY_FIELDS[scope]
+        if t is None or t[0] != "word" or t[1].lower() in _KEYWORDS:
+            raise ValueError(f"expected a field ({', '.join(fields)}) {where()}")
+        field = t[1].lower()
+        if field not in fields:
+            kind = "given-name" if scope == "given" else "surname"
+            raise ValueError(f'unknown {kind} field "{t[1]}" (expected {", ".join(fields)})')
+        pos[0] += 1
+        if sym("=") or sym("!="):
+            negated = at()[1] == "!="
+            pos[0] += 1
+            return {"op": "is", "field": field, "values": [value()], "negated": negated}
+        negated = False
+        if kw("not"):
+            negated = True
+            pos[0] += 1
+        if not kw("in"):
+            raise ValueError(f'expected =, !=, IN or NOT IN after "{t[1]}" {where()}')
+        pos[0] += 1
+        expect("(")
+        values = [value()]
+        while sym(","):
+            pos[0] += 1
+            values.append(value())
+        expect(")")
+        return {"op": "is", "field": field, "values": values, "negated": negated}
+
+    if not toks:
+        raise ValueError("the query is empty")
+    q = p_or()
+    if pos[0] < len(toks):
+        raise ValueError(f"unexpected {where()}; join conditions with AND or OR")
+    return q
+
+
+def check_query(q: Dict[str, Any], scope: str, culture: Dict[str, Any], data: Dict[str, Any]) -> None:
+    """Every value must be one the culture and the tables know, so a typo is an error."""
+    if q["op"] == "not":
+        return check_query(q["arg"], scope, culture, data)
+    if q["op"] in ("and", "or"):
+        check_query(q["left"], scope, culture, data)
+        return check_query(q["right"], scope, culture, data)
+    entries = culture["given"] if scope == "given" else culture["surnameList"]
+    languages = {l["id"] for l in data["languages"]} | {f["id"] for f in data["families"]}
+    layers = [l["id"] for l in culture.get("layers") or []]
+    ok = {
+        "name": lambda v: any(n["name"] == v or n["plain"].lower() == v.lower() for n in entries),
+        "gender": lambda v: v in ("female", "male", "unisex"),
+        "origin": lambda v: v in languages,
+        "via": lambda v: v in languages,
+        "root": lambda v: fold_form(v) != "",
+        "meaning": lambda v: bool(gloss_words(v)),
+        "source": lambda v: v in data["sourceTags"],
+        "kind": lambda v: v in _KINDS,
+        "layer": lambda v: v in layers,
+    }[q["field"]]
+    for v in q["values"]:
+        if not ok(v):
+            raise ValueError(f'{q["field"]} "{v}" is not something {culture["id"]} has')
+
+
+def _field_has(field: str, v: str, n: Dict[str, Any]) -> bool:
+    if field == "name":
+        return n["name"] == v or n["plain"].lower() == v.lower()
+    if field == "gender":
+        return n.get("gender") == v
+    if field == "kind":
+        return n.get("kind") == v
+    if field == "source":
+        return v in (n.get("sources") or [])
+    if field == "layer":
+        return not n.get("layers") or v in n["layers"]
+    if field == "origin":
+        return v in n["origins"] or v in n["originFamilies"]
+    if field == "via":
+        return v in n["via"] or v in n["viaFamilies"]
+    if field == "root":
+        return fold_form(v) in {p["fold"] for p in n["parts"]}
+    if field == "meaning":
+        words = set(gloss_words(n["meaning"]))
+        for p in n["parts"]:
+            words |= set(gloss_words(p["gloss"]))
+        return all(w in words for w in gloss_words(v))
+    return False
+
+
+def matches_query(q: Dict[str, Any], n: Dict[str, Any]) -> bool:
+    op = q["op"]
+    if op == "and":
+        return matches_query(q["left"], n) and matches_query(q["right"], n)
+    if op == "or":
+        return matches_query(q["left"], n) or matches_query(q["right"], n)
+    if op == "not":
+        return not matches_query(q["arg"], n)
+    hit = any(_field_has(q["field"], v, n) for v in q["values"])
+    return not hit if q["negated"] else hit
+
+
+def query_names(culture: Dict[str, Any], layer: Optional[str], given_q: Optional[Dict[str, Any]],
+                surname_q: Optional[Dict[str, Any]]):
+    """The entries a query picks, in list order."""
+    g = [n for n in culture["given"] if _in_layer(n, layer) and (not given_q or matches_query(given_q, n))]
+    s = [n for n in culture["surnameList"] if _in_layer(n, layer) and (not surname_q or matches_query(surname_q, n))]
+    return g, s
+
+
 def _in_layer(entry: Dict[str, Any], layer: Optional[str]) -> bool:
     return layer is None or not entry.get("layers") or layer in entry["layers"]
 
@@ -149,7 +352,7 @@ def select_names(culture: Dict[str, Any], layer: Optional[str], given: Optional[
 
 
 def real_settings_from_config(config) -> Dict[str, Any]:
-    """The ``names.real`` block: layer, spelling, region, select, select_surnames, allow, min_pool."""
+    """The ``names.real`` block: layer, spelling, region, select, select_surnames, query, query_surnames, allow, min_pool."""
     block = config.get("names.real") or {}
     return dict(block) if isinstance(block, dict) else {}
 
@@ -188,8 +391,11 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
     family_ids = {f["id"] for f in data["families"]}
     allow = settings.get("allow")
     has_select = bool(settings.get("select") or settings.get("select_surnames"))
+    has_query = bool(settings.get("query") or settings.get("query_surnames"))
+    if has_select and has_query:
+        raise ValueError("names.real: give select or query, not both (a query can say everything select can).")
     where = f"{culture_id}{'.' + layer if layer else ''}"
-    if allow and has_select:
+    if allow and (has_select or has_query):
         raise ValueError("names.real: give select or allow, not both (a selection is a way to make the list).")
 
     if allow:
@@ -211,6 +417,21 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
         surnames = [n for n in surnames_all if keep_s is None or n["name"] in keep_s]
         narrowed_surnames = keep_s is not None
         how = "names.real.allow"
+    elif has_query:
+        def one(key, scope):
+            text = settings.get(key)
+            if not text:
+                return None
+            try:
+                q = parse_query(str(text), scope)
+                check_query(q, scope, c, data)
+            except ValueError as e:
+                raise ValueError(f"names.real.{key}: {e}") from None
+            return q
+        gq, sq = one("query", "given"), one("query_surnames", "surnames")
+        given, surnames = query_names(c, layer, gq, sq)
+        narrowed_surnames = sq is not None
+        how = "names.real.query"
     else:
         gc = parse_criteria(settings.get("select"), "given", data) if settings.get("select") else None
         sc = parse_criteria(settings.get("select_surnames"), "surnames", data) if settings.get("select_surnames") else None
@@ -235,7 +456,7 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
         for g in (("male", "female") if n["gender"] == "unisex" else (n["gender"],)):
             firsts[g].append(spell(n))
     # A novel has people of both genders, so both lists must hold enough names.
-    if has_select or allow:
+    if has_select or has_query or allow:
         for g in ("female", "male"):
             if len(firsts[g]) < min_pool:
                 who = "women's" if g == "female" else "men's"

@@ -26,8 +26,16 @@ def test_selection_matches_the_world_building_library(data):
     families = {f["id"] for f in data["families"]}
     cultures = {c["id"]: c for c in data["cultures"]}
     assert data["checks"]
+    assert any("query" in ch["select"] for ch in data["checks"])
     for ch in data["checks"]:
         sel = ch["select"]
+        if "query" in sel:
+            q = sel["query"]
+            pq = lambda scope, key: real_names.parse_query(q[key], scope) if q.get(key) else None
+            given, surnames = real_names.query_names(cultures[ch["culture"]], ch.get("layer"), pq("given", "given"), pq("surnames", "surnames"))
+            assert [n["name"] for n in given] == ch["given"], ch
+            assert [n["name"] for n in surnames] == ch["surnames"], ch
+            continue
         crit = lambda scope: {k: list(v) for k, v in (sel.get(scope) or {}).items()} or None
         given, surnames = real_names.select_names(cultures[ch["culture"]], ch.get("layer"), crit("given"), crit("surnames"), families)
         assert [n["name"] for n in given] == ch["given"], ch
@@ -166,3 +174,17 @@ def test_regions_spell_every_name(data):
     for c in data["cultures"]:
         for r in c.get("regions") or []:
             assert set(r["spellings"]) == {n["name"] for n in c["given"] + c["surnameList"]}, (c["id"], r["id"])
+
+
+def test_a_query_in_the_novel_settings(data):
+    bank = real_names.build_real_bank("real:slavic", data, {"query": "origin = slavic AND NOT source IN (bible, saint)"})
+    assert "Yaroslav" in bank["first_name"]["male"] and "Anna" not in bank["first_name"]["female"]
+    assert all(not p["male"].startswith(("Ivan", "Oleg", "Igor")) for p in bank["real"]["patronyms"])
+    with pytest.raises(ValueError, match='origin "slavc"'):
+        real_names.build_real_bank("real:slavic", data, {"query": "origin = slavc"})
+    with pytest.raises(ValueError, match="at the end"):
+        real_names.build_real_bank("real:slavic", data, {"query": "origin = slavic AND"})
+    with pytest.raises(ValueError, match="0 men's names"):
+        real_names.build_real_bank("real:slavic", data, {"query": "gender = female"})
+    with pytest.raises(ValueError, match="not both"):
+        real_names.build_real_bank("real:slavic", data, {"query": "origin = slavic", "select": "origin=slavic"})

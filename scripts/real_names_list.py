@@ -65,6 +65,8 @@ def main():
     ap.add_argument("--region", help="a region's spelling, e.g. turkey for --culture arabic (see --choices)")
     ap.add_argument("--select", help='given names, e.g. "origin=germanic;source=saint"')
     ap.add_argument("--select-surnames", help='surnames, e.g. "kind=occupational,locative"')
+    ap.add_argument("--query", help='given names by a query, e.g. "origin = slavic AND NOT source IN (bible, saint)"')
+    ap.add_argument("--query-surnames", help='surnames by a query, e.g. "kind = occupational OR name IN (Hill, Atwood)"')
     ap.add_argument("--choices", action="store_true", help="list what each field can pick, then stop")
     ap.add_argument("--out", help="write the names: block here (default: print it)")
     args = ap.parse_args()
@@ -89,7 +91,22 @@ def main():
     except ValueError as e:
         sys.exit(str(e))
     families = {f["id"] for f in data["families"]}
-    given, surnames = real_names.select_names(culture, args.layer, gc, sc, families)
+    if (args.query or args.query_surnames) and (gc or sc):
+        sys.exit("give --select or --query, not both")
+    if args.query or args.query_surnames:
+        try:
+            gq = sq = None
+            if args.query:
+                gq = real_names.parse_query(args.query, "given")
+                real_names.check_query(gq, "given", culture, data)
+            if args.query_surnames:
+                sq = real_names.parse_query(args.query_surnames, "surnames")
+                real_names.check_query(sq, "surnames", culture, data)
+        except ValueError as e:
+            sys.exit(f"query: {e}")
+        given, surnames = real_names.query_names(culture, args.layer, gq, sq)
+    else:
+        given, surnames = real_names.select_names(culture, args.layer, gc, sc, families)
     text = real_names.allow_list_yaml(data, args.culture, args.layer, given, surnames, args.region)
     # Check the list now, so a choice too narrow to name a cast is found before a novel uses it.
     try:

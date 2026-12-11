@@ -24927,6 +24927,229 @@
     "Mac Con Mara",
     "Mac Giolla Phádraig"
    ]
+  },
+  {
+   "culture": "slavic",
+   "select": {
+    "query": {
+     "given": "origin = slavic AND NOT source IN (bible, saint)"
+    }
+   },
+   "given": [
+    "Yaroslava",
+    "Predslava",
+    "Vysheslava",
+    "Verkhuslava",
+    "Rostislava",
+    "Dobronega",
+    "Gorislava",
+    "Dobrodeya",
+    "Vladimir",
+    "Yaroslav",
+    "Svyatoslav",
+    "Mstislav",
+    "Vsevolod",
+    "Yaropolk",
+    "Izyaslav",
+    "Rostislav"
+   ],
+   "surnames": []
+  },
+  {
+   "culture": "slavic",
+   "select": {
+    "query": {
+     "given": "(gender = female AND origin = slavic) OR gender = male AND origin NOT IN (greek, semitic)"
+    }
+   },
+   "given": [
+    "Lyudmila",
+    "Yaroslava",
+    "Predslava",
+    "Vysheslava",
+    "Verkhuslava",
+    "Rostislava",
+    "Dobronega",
+    "Gorislava",
+    "Dobrodeya",
+    "Vladimir",
+    "Yaroslav",
+    "Svyatoslav",
+    "Mstislav",
+    "Vsevolod",
+    "Yaropolk",
+    "Izyaslav",
+    "Rostislav",
+    "Oleg",
+    "Igor",
+    "Gleb",
+    "Boris",
+    "Konstantin"
+   ],
+   "surnames": []
+  },
+  {
+   "culture": "english",
+   "layer": "middle",
+   "select": {
+    "query": {
+     "given": "origin = germanic AND NOT via = norman-french OR source = saint",
+     "surnames": "kind = occupational OR name IN (Hill, Atwood)"
+    }
+   },
+   "given": [
+    "Agnes",
+    "Margaret",
+    "Edith",
+    "Cecily",
+    "Juliana",
+    "Katherine",
+    "Petronilla",
+    "Lucy",
+    "Cuthbert",
+    "John",
+    "Hugh",
+    "Edward",
+    "Edmund",
+    "Thomas",
+    "Gilbert",
+    "Nicholas",
+    "Peter",
+    "Stephen",
+    "Lawrence",
+    "Martin"
+   ],
+   "surnames": [
+    "Smith",
+    "Baker",
+    "Fletcher",
+    "Taylor",
+    "Wright",
+    "Thatcher",
+    "Chapman",
+    "Cooper",
+    "Ward",
+    "Shepherd",
+    "Atwood",
+    "Hill"
+   ]
+  },
+  {
+   "culture": "english",
+   "select": {
+    "query": {
+     "given": "root IN (aethel, wulf) AND meaning != wolf OR name = Aethelflaed AND layer = old"
+    }
+   },
+   "given": [
+    "Æthelflæd",
+    "Æthelthryth",
+    "Æthelburh",
+    "Æthelgifu",
+    "Æthelstan",
+    "Æthelred",
+    "Æthelwine"
+   ],
+   "surnames": [
+    "Smith",
+    "Baker",
+    "Fletcher",
+    "Taylor",
+    "Wright",
+    "Thatcher",
+    "Chapman",
+    "Cooper",
+    "Ward",
+    "Shepherd",
+    "Atwood",
+    "Atwater",
+    "Hill",
+    "Underwood",
+    "Bradford",
+    "Brown",
+    "White",
+    "Little",
+    "Armstrong",
+    "Johnson",
+    "Wilkinson",
+    "Dickson"
+   ]
+  },
+  {
+   "culture": "norse",
+   "select": {
+    "query": {
+     "given": "NOT (source = gods OR meaning = god) AND gender != female"
+    }
+   },
+   "given": [
+    "Haraldr",
+    "Óláfr",
+    "Sigurðr",
+    "Bjǫrn",
+    "Gunnarr",
+    "Hrafn",
+    "Úlfr",
+    "Eiríkr",
+    "Ketill",
+    "Hálfdan",
+    "Sveinn",
+    "Leifr",
+    "Hákon",
+    "Egill",
+    "Njáll",
+    "Kári",
+    "Ormr",
+    "Hrólfr",
+    "Hallbjǫrn",
+    "Ívarr",
+    "Kolbeinn",
+    "Hallr",
+    "Hrafnkell",
+    "Grettir",
+    "Snorri",
+    "Ari",
+    "Flóki",
+    "Knútr",
+    "Sigmundr",
+    "Arnbjǫrn",
+    "Vésteinn",
+    "Geirmundr",
+    "Gísli",
+    "Bárðr",
+    "Grímr",
+    "Steinarr",
+    "Hjalti",
+    "Skeggi",
+    "Eyvindr",
+    "Finnr",
+    "Atli",
+    "Gizurr"
+   ],
+   "surnames": [
+    "inn rauði",
+    "inn hárfagri",
+    "inn digri",
+    "inn spaki",
+    "inn gamli",
+    "blóðøx",
+    "in djúpúðga"
+   ]
+  },
+  {
+   "culture": "arabic",
+   "select": {
+    "query": {
+     "given": "via = hebrew OR origin = hebrew OR source = bible"
+    }
+   },
+   "given": [
+    "Maryam",
+    "Yusuf",
+    "Ibrahim",
+    "Harun"
+   ],
+   "surnames": []
   }
  ]
 }
