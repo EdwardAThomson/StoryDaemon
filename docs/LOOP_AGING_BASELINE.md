@@ -323,3 +323,34 @@ They are not exclusive, and the numbers to look at first are
 `loop_shown_oldest_age` vs `loop_unshown_oldest_age` (does the planner even see
 the debt) and the `loop_horizon_counts` series on a full 16-tick run with the
 gauge live from tick 0.
+
+## The push (Slice L2b, 2026-12-11)
+
+Candidate 1 of the fork is built, behind `coherence.loop_payoff` (default off).
+The oldest overdue `arc` loop (`loop_aging.payoff_candidates`) is put in front of
+all three planner stages: stage 1 is asked for a scene that answers it (before the
+arc's peak, a real part of the answer also counts), stage 2 always shows it, stage
+3 marks it, and the writer's canon section names it. After the scene the
+one-question judge is asked about it directly (`StoryAgent._judge_payoff_loops`,
+tick step 11.65). Metrics: `loop_payoff_pushed`, `loop_payoff_answered`.
+
+First measurement: two 16-scene runs of the ore-hauler premise on gpt-5.4-mini,
+identical but for the flag (`experiments/loop_payoff/audit.py` reads a run and,
+with `--judge`, re-checks every overdue loop against each later scene).
+
+| | off | on |
+|---|---|---|
+| loops opened | 31 | 31 |
+| recorded as resolved | 10 (32%) | 21 (68%) |
+| overdue at the last scene | 15 | 1 |
+| pushed / answered | n/a | 8 / 8 |
+
+The re-check changes the reading. With the flag off, all 12 loops that went
+overdue were in fact answered somewhere in the prose, five of them only in the
+final scene, and the ledger recorded none of them: a resolution reaches the
+ledger only if the extractor happens to claim it. So on this premise the low
+closure rate was mostly bookkeeping, and the push's real effect is timing (the
+answer lands in the scene it is pushed in, rather than piling up at the end) plus
+direct judging of the loop it pushed. One run each, one mystery premise, a
+lenient judge; it stays off until an Opus run and a non-mystery premise have
+been read.
