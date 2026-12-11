@@ -13812,7 +13812,9 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Cornelia",
@@ -13885,7 +13887,9 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Aemilia",
@@ -14137,7 +14141,10 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "bible",
+      "gods"
+     ]
     },
     {
      "name": "Porcia",
@@ -14348,6 +14355,1214 @@
      "sources": []
     },
     {
+     "name": "Antonia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Antonius (clan name), of unknown origin, perhaps Etruscan",
+     "meaning": "of the Antonian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -1,
+     "common": "common",
+     "today": "yes",
+     "note": "Antonia, daughter of Mark Antony and mother of Claudius",
+     "plain": "Antonia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Aurelia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Aurelius (clan name), said to be from Sabine *ausel 'sun'",
+     "meaning": "of the Aurelian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "common",
+     "today": "yes",
+     "note": "the Sabine sun-word is an ancient explanation; Aurelia, mother of Julius Caesar",
+     "plain": "Aurelia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ausel",
+       "gloss": "sun",
+       "fold": "ausel"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Calpurnia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Calpurnius (clan name), of unknown origin",
+     "meaning": "of the Calpurnian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "the clan claimed descent from a son of King Numa; Calpurnia, wife of Julius Caesar",
+     "plain": "Calpurnia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Cassia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Cassius (clan name), perhaps from cassus 'empty'",
+     "meaning": "of the Cassian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Cassia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cassus",
+       "gloss": "empty",
+       "fold": "cassus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Clodia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Clodius, the common people's spelling of Claudius (clan name), from claudus 'lame'",
+     "meaning": "of the Claudian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "Clodia Metelli, the Lesbia of Catullus' poems",
+     "plain": "Clodia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "claudus",
+       "gloss": "lame",
+       "fold": "claudus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Cloelia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Cloelius (clan name), of unknown origin",
+     "meaning": "of the Cloelian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -6,
+     "common": "rare",
+     "today": "no",
+     "note": "the hostage who swam the Tiber in Livy's story",
+     "plain": "Cloelia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Fulvia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Fulvius (clan name), from fulvus 'tawny'",
+     "meaning": "of the Fulvian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin",
+      "body"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "the link to fulvus is traditional; Fulvia, wife of Mark Antony",
+     "plain": "Fulvia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "fulvus",
+       "gloss": "tawny",
+       "fold": "fulvus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Hortensia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Hortensius (clan name), from hortus 'garden'",
+     "meaning": "of the Hortensian clan",
+     "themes": [
+      "kin",
+      "nature"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "rare",
+     "today": "changed",
+     "note": "the orator who spoke against the tax on women in 42 BC; later Hortense",
+     "plain": "Hortensia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hortus",
+       "gloss": "garden",
+       "fold": "hortus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Horatia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Horatius (clan name), of unknown origin",
+     "meaning": "of the Horatian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -7,
+     "common": "rare",
+     "today": "no",
+     "note": "in Livy's story, the sister killed by her brother after the fight of the Horatii",
+     "plain": "Horatia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Lucretia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Lucretius (clan name), perhaps from lucrum 'gain'",
+     "meaning": "of the Lucretian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -6,
+     "common": "occasional",
+     "today": "yes",
+     "note": "whose death in Livy's story ended the kings; later Lucrezia",
+     "plain": "Lucretia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "lucrum",
+       "gloss": "gain",
+       "fold": "lucrum"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Postumia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Postumius (clan name), from Postumus 'last-born'",
+     "meaning": "of the Postumian clan",
+     "themes": [
+      "kin",
+      "birth"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "plain": "Postumia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "Postumus",
+       "gloss": "last-born",
+       "fold": "postumus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Sempronia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Sempronius (clan name), of unknown origin",
+     "meaning": "of the Sempronian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "no",
+     "note": "Sempronia, sister of the Gracchi",
+     "plain": "Sempronia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Servilia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Servilius (clan name), from the praenomen Servius",
+     "meaning": "of the Servilian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "Servius itself is of unknown meaning; Servilia, mother of Brutus",
+     "plain": "Servilia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Sulpicia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Sulpicius (clan name), of unknown origin",
+     "meaning": "of the Sulpician clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "Sulpicia, the only Roman woman poet whose verse survives from the Republic",
+     "plain": "Sulpicia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Terentia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Terentius (clan name), of unknown origin",
+     "meaning": "of the Terentian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "Terentia, wife of Cicero",
+     "plain": "Terentia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Tullia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Tullius (clan name), from the praenomen Tullus, of unknown origin",
+     "meaning": "of the Tullian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "Tullia, daughter of Cicero; in Livy, a king's daughter of the same name",
+     "plain": "Tullia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Verginia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Verginius (clan name), of unknown origin",
+     "meaning": "of the Verginian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "in Livy's story, killed by her father to save her from the decemvir Appius Claudius",
+     "plain": "Verginia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Sabina",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Sabinus 'Sabine', the people north-east of Rome",
+     "meaning": "Sabine woman",
+     "themes": [
+      "place"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 1,
+     "common": "common",
+     "today": "yes",
+     "note": "a family name used as a woman's name under the Empire; Poppaea Sabina",
+     "plain": "Sabina",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "Sabinus",
+       "gloss": "Sabine",
+       "fold": "sabinus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Agrippina",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Agrippa (praenomen and family name), said to mean born feet first",
+     "meaning": "of Agrippa",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "the feet-first reading is ancient (Pliny); Agrippina the Younger, mother of Nero",
+     "plain": "Agrippina",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Drusilla",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Drusus (family name), of unknown origin, + -illa 'little'",
+     "meaning": "little Drusa",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Livia Drusilla; Drusilla, wife of the governor Felix in Acts",
+     "plain": "Drusilla",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "illa",
+       "gloss": "little",
+       "fold": "illa"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Prisca",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "priscus 'ancient, old-fashioned'",
+     "meaning": "old-fashioned",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 1,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Prisca or Priscilla, Paul's fellow worker",
+     "plain": "Prisca",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "priscus",
+       "gloss": "ancient, old-fashioned",
+       "fold": "priscus"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Prima",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "primus 'first'",
+     "meaning": "first daughter",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Prima",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "primus",
+       "gloss": "first",
+       "fold": "primus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Secunda",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "secundus 'second'",
+     "meaning": "second daughter",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Secunda",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "secundus",
+       "gloss": "second",
+       "fold": "secundus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Tertia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "tertius 'third'",
+     "meaning": "third daughter",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Tertia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "tertius",
+       "gloss": "third",
+       "fold": "tertius"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Maxima",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "maximus 'greatest, eldest'",
+     "meaning": "eldest daughter",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Maxima",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "maximus",
+       "gloss": "greatest, eldest",
+       "fold": "maximus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Paulla",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "paullus 'small'",
+     "meaning": "small",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Paula",
+     "plain": "Paulla",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "paullus",
+       "gloss": "small",
+       "fold": "paullus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Aelia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Aelius (clan name), of unknown origin",
+     "meaning": "of the Aelian clan",
+     "certainty": "uncertain",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -2,
+     "common": "common",
+     "today": "no",
+     "plain": "Aelia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Helvia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Helvius (clan name), from helvus 'yellowish'",
+     "meaning": "of the Helvian clan",
+     "themes": [
+      "kin",
+      "body"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "rare",
+     "today": "no",
+     "note": "Helvia, mother of Seneca",
+     "plain": "Helvia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "helvus",
+       "gloss": "yellowish",
+       "fold": "helvus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Scribonia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Scribonius (clan name), from scriba 'clerk, scribe'",
+     "meaning": "of the Scribonian clan",
+     "themes": [
+      "kin",
+      "craft"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -1,
+     "common": "rare",
+     "today": "no",
+     "note": "Scribonia, wife of Augustus",
+     "plain": "Scribonia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "scriba",
+       "gloss": "clerk, scribe",
+       "fold": "scriba"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Pomponia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Pomponius (clan name), from Oscan pompe 'five'",
+     "meaning": "of the Pomponian clan",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "no",
+     "note": "Pomponia, sister of Cicero's friend Atticus",
+     "plain": "Pomponia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "pompe",
+       "gloss": "five",
+       "fold": "pompe"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Fausta",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "faustus 'lucky, fortunate'",
+     "meaning": "lucky",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Fausta, daughter of Sulla",
+     "plain": "Fausta",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "faustus",
+       "gloss": "lucky, fortunate",
+       "fold": "faustus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Rutilia",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "Rutilius (clan name), from rutilus 'reddish'",
+     "meaning": "of the Rutilian clan",
+     "themes": [
+      "kin",
+      "body"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -1,
+     "common": "rare",
+     "today": "no",
+     "plain": "Rutilia",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "rutilus",
+       "gloss": "reddish",
+       "fold": "rutilus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Fortunata",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "fortunatus 'fortunate'",
+     "meaning": "fortunate",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": 1,
+     "common": "common",
+     "today": "yes",
+     "note": "very common among slaves and freedwomen; the wife of Trimalchio in the Satyricon",
+     "plain": "Fortunata",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "fortunatus",
+       "gloss": "fortunate",
+       "fold": "fortunatus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Restituta",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "restitutus 'restored'",
+     "meaning": "restored",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": 1,
+     "common": "common",
+     "today": "no",
+     "note": "a common name on the gravestones of ordinary women",
+     "plain": "Restituta",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "restitutus",
+       "gloss": "restored",
+       "fold": "restitutus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Felicula",
+     "gender": "female",
+     "from": "Latin",
+     "roots": "felix 'lucky' + -ula 'little'",
+     "meaning": "little lucky one",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": 1,
+     "common": "occasional",
+     "today": "no",
+     "note": "a name of slaves and freedwomen",
+     "plain": "Felicula",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "felix",
+       "gloss": "lucky",
+       "fold": "felix"
+      },
+      {
+       "form": "ula",
+       "gloss": "little",
+       "fold": "ula"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
      "name": "Gaius",
      "gender": "male",
      "from": "Latin",
@@ -14381,7 +15596,9 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Marcus",
@@ -14415,6 +15632,7 @@
      "parts": [],
      "partCount": 1,
      "sources": [
+      "bible",
       "gods"
      ]
     },
@@ -14454,7 +15672,9 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Publius",
@@ -14491,7 +15711,9 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Quintus",
@@ -14661,7 +15883,9 @@
      "viaFamilies": [],
      "parts": [],
      "partCount": 0,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Gnaeus",
@@ -14915,6 +16139,557 @@
       }
      ],
      "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Appius",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "Sabine Attius, of unknown origin",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": -6,
+     "common": "rare",
+     "today": "no",
+     "note": "used almost only by the Claudii; Appius Claudius the Blind",
+     "plain": "Appius",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Aulus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "perhaps avulus 'little grandfather', or Etruscan",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "note": "meaning disputed",
+     "plain": "Aulus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "avulus",
+       "gloss": "little grandfather",
+       "fold": "avulus"
+      }
+     ],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Kaeso",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "caedere 'to cut'",
+     "meaning": "cut (from the womb)",
+     "certainty": "uncertain",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "an ancient explanation (Pliny); used by the Fabii and Quinctii",
+     "plain": "Kaeso",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "caedere",
+       "gloss": "to cut",
+       "fold": "caedere"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Mamercus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "Oscan Mamers 'Mars'",
+     "meaning": "of Mars",
+     "themes": [
+      "faith",
+      "war"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "used by the Aemilii",
+     "plain": "Mamercus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "Mamers",
+       "gloss": "Mars",
+       "fold": "mamers"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Vibius",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "Oscan Vibis, of unknown origin",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -3,
+     "common": "occasional",
+     "today": "no",
+     "note": "common in Oscan-speaking Italy",
+     "plain": "Vibius",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Tullus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "of unknown origin",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -7,
+     "common": "rare",
+     "today": "no",
+     "note": "Tullus Hostilius, third king of Rome in legend",
+     "plain": "Tullus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Opiter",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "ops 'help' + pater 'father'",
+     "meaning": "whose grandfather stands as father",
+     "certainty": "uncertain",
+     "themes": [
+      "kin",
+      "birth"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "said (Festus) to be given to a child born after his father's death while his grandfather lived",
+     "plain": "Opiter",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ops",
+       "gloss": "help",
+       "fold": "ops"
+      },
+      {
+       "form": "pater",
+       "gloss": "father",
+       "fold": "pater"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Agrippa",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "said to mean born feet first",
+     "meaning": "born feet first",
+     "certainty": "uncertain",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "an ancient explanation (Pliny); later a family name, as of Marcus Vipsanius Agrippa",
+     "plain": "Agrippa",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Proculus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "procul 'far off'",
+     "meaning": "born while his father was far away",
+     "certainty": "uncertain",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "an ancient explanation (Festus); later common as a family name",
+     "plain": "Proculus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "procul",
+       "gloss": "far off",
+       "fold": "procul"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Statius",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "Oscan Staatis, perhaps from stare 'to stand'",
+     "meaning": "steadfast",
+     "certainty": "uncertain",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -3,
+     "common": "occasional",
+     "today": "no",
+     "note": "an Oscan praenomen",
+     "plain": "Statius",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "stare",
+       "gloss": "to stand",
+       "fold": "stare"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Vopiscus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "of unknown origin",
+     "meaning": "surviving twin",
+     "certainty": "uncertain",
+     "themes": [
+      "birth",
+      "kin"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "Pliny gives the meaning, the twin who lived when the other died at birth; the word's root is unknown",
+     "plain": "Vopiscus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Salvius",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "salvus 'safe, sound'",
+     "meaning": "safe",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Salvius",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "salvus",
+       "gloss": "safe, sound",
+       "fold": "salvus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Paullus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "paullus 'small'",
+     "meaning": "small",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -3,
+     "common": "occasional",
+     "today": "yes",
+     "note": "used as a praenomen by the Fabii; later Paul",
+     "plain": "Paullus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "paullus",
+       "gloss": "small",
+       "fold": "paullus"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Faustus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "faustus 'lucky, fortunate'",
+     "meaning": "lucky",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -1,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Faustus Cornelius Sulla, son of the dictator",
+     "plain": "Faustus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "faustus",
+       "gloss": "lucky, fortunate",
+       "fold": "faustus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Hostus",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "perhaps hostis 'stranger, enemy'",
+     "meaning": "stranger",
+     "certainty": "uncertain",
+     "themes": [
+      "place"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -7,
+     "common": "rare",
+     "today": "no",
+     "note": "Hostus Hostilius in Livy's story of Romulus",
+     "plain": "Hostus",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hostis",
+       "gloss": "stranger, enemy",
+       "fold": "hostis"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Volero",
+     "gender": "male",
+     "from": "Latin",
+     "roots": "of unknown origin",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "Volero Publilius, tribune of 471 BC",
+     "plain": "Volero",
+     "origins": [
+      "latin"
+     ],
+     "via": [],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
      "sources": []
     }
    ],
@@ -15768,7 +17543,9 @@
       }
      ],
      "partCount": 1,
-     "sources": []
+     "sources": [
+      "legend"
+     ]
     },
     {
      "name": "Aspasia",
@@ -15845,7 +17622,9 @@
       }
      ],
      "partCount": 2,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Elpinike",
@@ -15970,7 +17749,9 @@
       }
      ],
      "partCount": 2,
-     "sources": []
+     "sources": [
+      "legend"
+     ]
     },
     {
      "name": "Xanthippe",
@@ -16209,7 +17990,9 @@
       }
      ],
      "partCount": 2,
-     "sources": []
+     "sources": [
+      "gods"
+     ]
     },
     {
      "name": "Myrto",
@@ -16519,7 +18302,9 @@
       }
      ],
      "partCount": 2,
-     "sources": [],
+     "sources": [
+      "bible"
+     ],
      "same": "philip"
     },
     {
@@ -16556,7 +18341,10 @@
       }
      ],
      "partCount": 2,
-     "sources": []
+     "sources": [
+      "bible",
+      "legend"
+     ]
     },
     {
      "name": "Demosthenes",
@@ -16673,7 +18461,9 @@
       }
      ],
      "partCount": 2,
-     "sources": [],
+     "sources": [
+      "gods"
+     ],
      "same": "theodore"
     },
     {
@@ -16869,7 +18659,9 @@
       }
      ],
      "partCount": 2,
-     "sources": []
+     "sources": [
+      "bible"
+     ]
     },
     {
      "name": "Leonidas",
@@ -16950,6 +18742,2642 @@
      "partCount": 2,
      "sources": [
       "gods"
+     ]
+    },
+    {
+     "name": "Hipparete",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "hippos 'horse' + aretē 'excellence, virtue'",
+     "meaning": "virtue of horses",
+     "themes": [
+      "animal",
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "wife of Alkibiades",
+     "plain": "Hipparete",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hippos",
+       "gloss": "horse",
+       "fold": "hippos"
+      },
+      {
+       "form": "aretē",
+       "gloss": "excellence, virtue",
+       "fold": "arete"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Archippe",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "archē 'rule, first place' + hippos 'horse'",
+     "meaning": "ruler of horses",
+     "themes": [
+      "rule",
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "note": "wife of Themistokles",
+     "plain": "Archippe",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "archē",
+       "gloss": "rule, first place",
+       "fold": "arche"
+      },
+      {
+       "form": "hippos",
+       "gloss": "horse",
+       "fold": "hippos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Nikarete",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "nikē 'victory' + aretē 'excellence, virtue'",
+     "meaning": "victorious virtue",
+     "themes": [
+      "war",
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "a freedwoman in Demosthenes' speech against Neaira",
+     "plain": "Nikarete",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "nikē",
+       "gloss": "victory",
+       "fold": "nike"
+      },
+      {
+       "form": "aretē",
+       "gloss": "excellence, virtue",
+       "fold": "arete"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Neaira",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "neaira, poetic form of neos 'new, young'",
+     "meaning": "young one",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "the woman tried in the speech Against Neaira",
+     "plain": "Neaira",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "neos",
+       "gloss": "new, young",
+       "fold": "neos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Phila",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "philos 'dear, beloved'",
+     "meaning": "dear one",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "no",
+     "note": "daughter of Antipatros, wife of Demetrios the Besieger",
+     "plain": "Phila",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "philos",
+       "gloss": "dear, beloved",
+       "fold": "philos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Arsinoe",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "perhaps airein 'to raise' + noos 'mind'",
+     "meaning": "raising the mind",
+     "certainty": "uncertain",
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "no",
+     "note": "a Ptolemaic royal name",
+     "plain": "Arsinoe",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "airein",
+       "gloss": "to raise",
+       "fold": "airein"
+      },
+      {
+       "form": "noos",
+       "gloss": "mind",
+       "fold": "noos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Laodike",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "laos 'people' + dikē 'justice'",
+     "meaning": "justice of the people",
+     "themes": [
+      "kin",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "a Seleukid royal name; also a daughter of Priam in the Iliad",
+     "plain": "Laodike",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "laos",
+       "gloss": "people",
+       "fold": "laos"
+      },
+      {
+       "form": "dikē",
+       "gloss": "justice",
+       "fold": "dike"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Philinna",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "philos 'dear' + -inna, a pet-name ending",
+     "meaning": "little dear",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "mother of Philip III Arrhidaios",
+     "plain": "Philinna",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "philos",
+       "gloss": "dear",
+       "fold": "philos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Olympias",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Olympos, the mountain of the gods",
+     "meaning": "of Olympos",
+     "themes": [
+      "place",
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "yes",
+     "note": "mother of Alexander the Great",
+     "plain": "Olympias",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Mnesarete",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "mnēsis 'remembering' + aretē 'excellence, virtue'",
+     "meaning": "mindful of virtue",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "the given name of the courtesan called Phryne",
+     "plain": "Mnesarete",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "mnēsis",
+       "gloss": "remembering",
+       "fold": "mnesis"
+      },
+      {
+       "form": "aretē",
+       "gloss": "excellence, virtue",
+       "fold": "arete"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Phryne",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "phrynē 'toad'",
+     "meaning": "toad",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "a nickname for a sallow skin; the courtesan who sat for Praxiteles",
+     "plain": "Phryne",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "phrynē",
+       "gloss": "toad",
+       "fold": "phryne"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Glykera",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "glykeros 'sweet'",
+     "meaning": "sweet",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Glykera",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "glykeros",
+       "gloss": "sweet",
+       "fold": "glykeros"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Korinna",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "korē 'girl' + -inna, a pet-name ending",
+     "meaning": "little girl",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "yes",
+     "note": "the poet of Tanagra; later Corinna",
+     "plain": "Korinna",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "korē",
+       "gloss": "girl",
+       "fold": "kore"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Sappho",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "ranks": [
+      "noble"
+     ],
+     "century": -7,
+     "common": "rare",
+     "today": "no",
+     "note": "the poet of Lesbos",
+     "plain": "Sappho",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Hegeso",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "hēgeisthai 'to lead'",
+     "meaning": "leader",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "known from her grave stele in the Kerameikos",
+     "plain": "Hegeso",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hēgeisthai",
+       "gloss": "to lead",
+       "fold": "hegeisthai"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Ampharete",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "amphi 'on both sides, around' + aretē 'excellence, virtue'",
+     "meaning": "virtue all round",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "known from her grave stele in the Kerameikos",
+     "plain": "Ampharete",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "amphi",
+       "gloss": "on both sides, around",
+       "fold": "amphi"
+      },
+      {
+       "form": "aretē",
+       "gloss": "excellence, virtue",
+       "fold": "arete"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Philoumene",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "philoumenē 'being loved'",
+     "meaning": "beloved",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -3,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Philomena",
+     "plain": "Philoumene",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "philoumenē",
+       "gloss": "being loved",
+       "fold": "philoumene"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Eirene",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "eirēnē 'peace'",
+     "meaning": "peace",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Irene",
+     "plain": "Eirene",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "eirēnē",
+       "gloss": "peace",
+       "fold": "eirene"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Demetria",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Dēmētēr, the goddess of grain",
+     "meaning": "of Demeter",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "yes",
+     "plain": "Demetria",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Artemisia",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Artemis, the goddess of the hunt",
+     "meaning": "of Artemis",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "yes",
+     "note": "queen of Halikarnassos at Salamis",
+     "plain": "Artemisia",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Athenais",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Athēna, the goddess",
+     "meaning": "of Athena",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -3,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Athenais",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Dionysia",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Dionysos, the god of wine",
+     "meaning": "of Dionysos",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "yes",
+     "plain": "Dionysia",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Isidora",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Isis, the Egyptian goddess + dōron 'gift'",
+     "meaning": "gift of Isis",
+     "themes": [
+      "faith",
+      "wealth"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -3,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Isidora",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dōron",
+       "gloss": "gift",
+       "fold": "doron"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Hermione",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Hermēs, the god",
+     "meaning": "of Hermes",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "yes",
+     "note": "in myth the daughter of Helen",
+     "plain": "Hermione",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods",
+      "legend"
+     ]
+    },
+    {
+     "name": "Chrysis",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "chrysos 'gold'",
+     "meaning": "golden",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Chrysis",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "chrysos",
+       "gloss": "gold",
+       "fold": "chrysos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Phanostrate",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "phainein 'to show' + stratos 'army'",
+     "meaning": "showing the army",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "a midwife and doctor known from her Athenian gravestone",
+     "plain": "Phanostrate",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "phainein",
+       "gloss": "to show",
+       "fold": "phainein"
+      },
+      {
+       "form": "stratos",
+       "gloss": "army",
+       "fold": "stratos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Timarete",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "timē 'honour' + aretē 'excellence, virtue'",
+     "meaning": "honoured virtue",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "a painter named by Pliny",
+     "plain": "Timarete",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "timē",
+       "gloss": "honour",
+       "fold": "time"
+      },
+      {
+       "form": "aretē",
+       "gloss": "excellence, virtue",
+       "fold": "arete"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Malthake",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "malthakos 'soft, gentle'",
+     "meaning": "gentle",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "plain": "Malthake",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "malthakos",
+       "gloss": "soft, gentle",
+       "fold": "malthakos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Theano",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "perhaps theos 'god'",
+     "meaning": "godly",
+     "certainty": "uncertain",
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -6,
+     "common": "occasional",
+     "today": "no",
+     "note": "a priestess in the Iliad; the Pythagorean philosopher",
+     "plain": "Theano",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "theos",
+       "gloss": "god",
+       "fold": "theos"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Plangon",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "plangōn 'wax doll'",
+     "meaning": "doll",
+     "themes": [
+      "craft"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "plain": "Plangon",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "plangōn",
+       "gloss": "wax doll",
+       "fold": "plangon"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Hedyle",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "hēdys 'sweet, pleasant'",
+     "meaning": "sweet",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "a poet named by Athenaios",
+     "plain": "Hedyle",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hēdys",
+       "gloss": "sweet, pleasant",
+       "fold": "hedys"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Thessalonike",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Thessaloi 'Thessalians' + nikē 'victory'",
+     "meaning": "victory over the Thessalians",
+     "themes": [
+      "war",
+      "place"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "note": "half-sister of Alexander; the city Thessaloniki is named for her",
+     "plain": "Thessalonike",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "Thessaloi",
+       "gloss": "Thessalians",
+       "fold": "thessaloi"
+      },
+      {
+       "form": "nikē",
+       "gloss": "victory",
+       "fold": "nike"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Agathokleia",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "agathos 'good' + kleos 'glory'",
+     "meaning": "good glory",
+     "themes": [
+      "virtue",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": -3,
+     "common": "rare",
+     "today": "no",
+     "plain": "Agathokleia",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "agathos",
+       "gloss": "good",
+       "fold": "agathos"
+      },
+      {
+       "form": "kleos",
+       "gloss": "glory",
+       "fold": "kleos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Apollonia",
+     "gender": "female",
+     "from": "Ancient Greek",
+     "roots": "Apollōn, the god",
+     "meaning": "of Apollo",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "yes",
+     "plain": "Apollonia",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Sokrates",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "sōs 'safe, whole' + kratos 'power'",
+     "meaning": "whole power",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "yes",
+     "note": "the philosopher, a stonemason's son; Sokratis in Greece today",
+     "plain": "Sokrates",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "sōs",
+       "gloss": "safe, whole",
+       "fold": "sos"
+      },
+      {
+       "form": "kratos",
+       "gloss": "power",
+       "fold": "kratos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Platon",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "platys 'broad'",
+     "meaning": "broad",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Platon",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "platys",
+       "gloss": "broad",
+       "fold": "platys"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Xenophon",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "xenos 'stranger, guest' + phōnē 'voice'",
+     "meaning": "foreign voice",
+     "themes": [
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Xenophon",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "xenos",
+       "gloss": "stranger, guest",
+       "fold": "xenos"
+      },
+      {
+       "form": "phōnē",
+       "gloss": "voice",
+       "fold": "phone"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Thoukydides",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "perhaps theos 'god' + kydos 'glory' + -idēs 'son of'",
+     "meaning": "son of god's glory",
+     "certainty": "uncertain",
+     "ranks": [
+      "noble"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "the historian",
+     "plain": "Thoukydides",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "theos",
+       "gloss": "god",
+       "fold": "theos"
+      },
+      {
+       "form": "kydos",
+       "gloss": "glory",
+       "fold": "kydos"
+      },
+      {
+       "form": "idēs",
+       "gloss": "son of",
+       "fold": "ides"
+      }
+     ],
+     "partCount": 3,
+     "sources": []
+    },
+    {
+     "name": "Herodotos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Hēra, the goddess + dotos 'given'",
+     "meaning": "given by Hera",
+     "themes": [
+      "faith",
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Herodotos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dotos",
+       "gloss": "given",
+       "fold": "dotos"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Aristeides",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "aristos 'best' + -eidēs 'son of'",
+     "meaning": "son of the best",
+     "themes": [
+      "virtue",
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -6,
+     "common": "common",
+     "today": "yes",
+     "note": "Aristeides the Just; Aristidis in Greece today",
+     "plain": "Aristeides",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "aristos",
+       "gloss": "best",
+       "fold": "aristos"
+      },
+      {
+       "form": "eidēs",
+       "gloss": "son of",
+       "fold": "eides"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Alkibiades",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "alkē 'strength' + bia 'force' + -adēs 'son of'",
+     "meaning": "son of strong force",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -6,
+     "common": "rare",
+     "today": "no",
+     "plain": "Alkibiades",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "alkē",
+       "gloss": "strength",
+       "fold": "alke"
+      },
+      {
+       "form": "bia",
+       "gloss": "force",
+       "fold": "bia"
+      },
+      {
+       "form": "adēs",
+       "gloss": "son of",
+       "fold": "ades"
+      }
+     ],
+     "partCount": 3,
+     "sources": []
+    },
+    {
+     "name": "Dion",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Zeus (genitive Dios)",
+     "meaning": "of Zeus",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "yes",
+     "note": "Dion of Syracuse",
+     "plain": "Dion",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Apollodoros",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Apollōn, the god + dōron 'gift'",
+     "meaning": "gift of Apollo",
+     "themes": [
+      "faith",
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "plain": "Apollodoros",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dōron",
+       "gloss": "gift",
+       "fold": "doron"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Dionysios",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Dionysos, the god of wine",
+     "meaning": "of Dionysos",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "yes",
+     "note": "tyrants of Syracuse; later Denis",
+     "plain": "Dionysios",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "bible",
+      "gods"
+     ]
+    },
+    {
+     "name": "Hermogenes",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Hermēs, the god + genēs 'born'",
+     "meaning": "born of Hermes",
+     "themes": [
+      "faith",
+      "birth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Hermogenes",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "genēs",
+       "gloss": "born",
+       "fold": "genes"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Demetrios",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Dēmētēr, the goddess of grain",
+     "meaning": "of Demeter",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "yes",
+     "note": "Demetrios the Besieger; Dimitrios in Greece today",
+     "plain": "Demetrios",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "bible",
+      "gods"
+     ]
+    },
+    {
+     "name": "Ptolemaios",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "ptolemos, epic form of polemos 'war'",
+     "meaning": "warlike",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "the Ptolemies of Egypt",
+     "plain": "Ptolemaios",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "polemos",
+       "gloss": "war",
+       "fold": "polemos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Antigonos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "anti 'in place of, equal to' + gonos 'offspring, parent'",
+     "meaning": "worthy of his father",
+     "certainty": "uncertain",
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "Antigonos the One-Eyed; the reading of the compound is disputed",
+     "plain": "Antigonos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "anti",
+       "gloss": "in place of, equal to",
+       "fold": "anti"
+      },
+      {
+       "form": "gonos",
+       "gloss": "offspring, parent",
+       "fold": "gonos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Pyrrhos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "pyrrhos 'flame-coloured, red'",
+     "meaning": "red-haired",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "king of Epeiros; in myth another name of Achilles' son",
+     "plain": "Pyrrhos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "pyrrhos",
+       "gloss": "flame-coloured, red",
+       "fold": "pyrrhos"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Phokion",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Phōkis, a region of central Greece",
+     "meaning": "Phocian",
+     "themes": [
+      "place"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "plain": "Phokion",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Isokrates",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "isos 'equal' + kratos 'power'",
+     "meaning": "equal power",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Isokrates",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "isos",
+       "gloss": "equal",
+       "fold": "isos"
+      },
+      {
+       "form": "kratos",
+       "gloss": "power",
+       "fold": "kratos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Lysias",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "lysis 'loosing, release'",
+     "meaning": "releaser",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "note": "the speechwriter",
+     "plain": "Lysias",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "lysis",
+       "gloss": "loosing, release",
+       "fold": "lysis"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Euripides",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Euripos, the strait at Chalkis + -idēs 'son of'",
+     "meaning": "of the Euripos",
+     "themes": [
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "rare",
+     "today": "no",
+     "note": "the tragedian",
+     "plain": "Euripides",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "idēs",
+       "gloss": "son of",
+       "fold": "ides"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Aristophanes",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "aristos 'best' + phainein 'to show, appear'",
+     "meaning": "best in appearance",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Aristophanes",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "aristos",
+       "gloss": "best",
+       "fold": "aristos"
+      },
+      {
+       "form": "phainein",
+       "gloss": "to show, appear",
+       "fold": "phainein"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Menandros",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "menos 'strength, spirit' + anēr (andros) 'man'",
+     "meaning": "man of spirit",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "the comic poet",
+     "plain": "Menandros",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "menos",
+       "gloss": "strength, spirit",
+       "fold": "menos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Philon",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "philos 'dear, loving'",
+     "meaning": "loving",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "plain": "Philon",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "philos",
+       "gloss": "dear, loving",
+       "fold": "philos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Glaukos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "glaukos 'gleaming, grey-blue'",
+     "meaning": "gleaming",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -6,
+     "common": "common",
+     "today": "no",
+     "note": "also a Lykian hero in the Iliad",
+     "plain": "Glaukos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "glaukos",
+       "gloss": "gleaming, grey-blue",
+       "fold": "glaukos"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Krates",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "kratos 'power'",
+     "meaning": "power",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "plain": "Krates",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "kratos",
+       "gloss": "power",
+       "fold": "kratos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Straton",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "stratos 'army'",
+     "meaning": "of the army",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "plain": "Straton",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "stratos",
+       "gloss": "army",
+       "fold": "stratos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Timotheos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "timē 'honour' + theos 'god'",
+     "meaning": "honouring god",
+     "themes": [
+      "faith",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "yes",
+     "note": "later Timothy",
+     "plain": "Timotheos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "timē",
+       "gloss": "honour",
+       "fold": "time"
+      },
+      {
+       "form": "theos",
+       "gloss": "god",
+       "fold": "theos"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "bible",
+      "gods"
+     ]
+    },
+    {
+     "name": "Stephanos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "stephanos 'wreath, crown'",
+     "meaning": "crown",
+     "themes": [
+      "fame"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "yes",
+     "note": "later Stephen",
+     "plain": "Stephanos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "stephanos",
+       "gloss": "wreath, crown",
+       "fold": "stephanos"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Andreas",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "andreios 'manly', from anēr (andros) 'man'",
+     "meaning": "manly",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -7,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Andrew",
+     "plain": "Andreas",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "andreios",
+       "gloss": "manly",
+       "fold": "andreios"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Nikanor",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "nikē 'victory' + anēr (andros) 'man'",
+     "meaning": "victorious man",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "no",
+     "plain": "Nikanor",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "nikē",
+       "gloss": "victory",
+       "fold": "nike"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Nikolaos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "nikē 'victory' + laos 'people'",
+     "meaning": "victory of the people",
+     "themes": [
+      "war",
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Nicholas",
+     "plain": "Nikolaos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "nikē",
+       "gloss": "victory",
+       "fold": "nike"
+      },
+      {
+       "form": "laos",
+       "gloss": "people",
+       "fold": "laos"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Philemon",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "philēma 'kiss', from philein 'to love'",
+     "meaning": "affectionate",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "the comic poet",
+     "plain": "Philemon",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "philēma",
+       "gloss": "kiss",
+       "fold": "philema"
+      },
+      {
+       "form": "philein",
+       "gloss": "to love",
+       "fold": "philein"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Zenon",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "Zeus (Zēn-)",
+     "meaning": "of Zeus",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "common",
+     "today": "no",
+     "note": "Zeno of Elea; Zeno of Kition",
+     "plain": "Zenon",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Euboulos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "eu 'well' + boulē 'counsel'",
+     "meaning": "good counsel",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "common",
+     "today": "no",
+     "plain": "Euboulos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "eu",
+       "gloss": "well",
+       "fold": "eu"
+      },
+      {
+       "form": "boulē",
+       "gloss": "counsel",
+       "fold": "boule"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Kallikrates",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "kallos 'beauty' + kratos 'power'",
+     "meaning": "beautiful power",
+     "themes": [
+      "body",
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": -5,
+     "common": "occasional",
+     "today": "no",
+     "note": "an architect of the Parthenon",
+     "plain": "Kallikrates",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "kallos",
+       "gloss": "beauty",
+       "fold": "kallos"
+      },
+      {
+       "form": "kratos",
+       "gloss": "power",
+       "fold": "kratos"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Iason",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "iasthai 'to heal'",
+     "meaning": "healer",
+     "themes": [
+      "craft"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Jason of Pherai; in myth the leader of the Argonauts",
+     "plain": "Iason",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "iasthai",
+       "gloss": "to heal",
+       "fold": "iasthai"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible",
+      "legend"
+     ]
+    },
+    {
+     "name": "Erastos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "erastos 'beloved'",
+     "meaning": "beloved",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "rare",
+     "today": "no",
+     "plain": "Erastos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "erastos",
+       "gloss": "beloved",
+       "fold": "erastos"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Onesimos",
+     "gender": "male",
+     "from": "Ancient Greek",
+     "roots": "onēsimos 'useful, profitable'",
+     "meaning": "useful",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": -4,
+     "common": "occasional",
+     "today": "no",
+     "note": "a common name for a slave",
+     "plain": "Onesimos",
+     "origins": [
+      "greek"
+     ],
+     "via": [],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "onēsimos",
+       "gloss": "useful, profitable",
+       "fold": "onesimos"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
      ]
     }
    ],
@@ -18586,7 +23014,9 @@
       }
      ],
      "partCount": 2,
-     "sources": [],
+     "sources": [
+      "legend"
+     ],
      "same": "brunhild"
     },
     {
@@ -18970,6 +23400,1413 @@
      "sources": []
     },
     {
+     "name": "Amalaswintha",
+     "gender": "female",
+     "from": "Gothic",
+     "roots": "Amal-, the Ostrogothic royal house (amals 'vigour') + swinþs 'strong'",
+     "meaning": "strong Amal",
+     "themes": [
+      "kin",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "queen of the Ostrogoths (d. 535)",
+     "plain": "Amalaswintha",
+     "origins": [
+      "gothic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "amals",
+       "gloss": "vigour",
+       "fold": "amals"
+      },
+      {
+       "form": "swinþs",
+       "gloss": "strong",
+       "fold": "swinths"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Theudelinda",
+     "gender": "female",
+     "from": "Germanic",
+     "roots": "þeud 'people' + lind 'gentle' or 'linden shield'",
+     "meaning": "gentle one of the people",
+     "certainty": "uncertain",
+     "themes": [
+      "kin",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "Lombard queen (d. 628); the second element's meaning is disputed",
+     "plain": "Theudelinda",
+     "origins": [
+      "germanic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "þeud",
+       "gloss": "people",
+       "fold": "theud"
+      },
+      {
+       "form": "lind",
+       "gloss": "gentle",
+       "fold": "lind"
+      },
+      {
+       "form": "or",
+       "gloss": "linden shield",
+       "fold": "or"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Fredegund",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "friþu 'peace' + gund 'war'",
+     "meaning": "peace-war",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "Frankish queen (d. 597), Brunhild's enemy",
+     "plain": "Fredegund",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "friþu",
+       "gloss": "peace",
+       "fold": "frithu"
+      },
+      {
+       "form": "gund",
+       "gloss": "war",
+       "fold": "gund"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Bertrada",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "beraht 'bright' + rād 'counsel'",
+     "meaning": "bright counsel",
+     "themes": [
+      "fame",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "no",
+     "note": "mother of Charlemagne",
+     "plain": "Bertrada",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      },
+      {
+       "form": "rād",
+       "gloss": "counsel",
+       "fold": "rad"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Himiltrud",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "himil 'heaven' + trūt 'strength'",
+     "meaning": "heavenly strength",
+     "themes": [
+      "faith",
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 8,
+     "common": "rare",
+     "today": "no",
+     "note": "Charlemagne's first partner",
+     "plain": "Himiltrud",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "himil",
+       "gloss": "heaven",
+       "fold": "himil"
+      },
+      {
+       "form": "trūt",
+       "gloss": "strength",
+       "fold": "trut"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Emma",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "short form of names in irmin 'whole, great'",
+     "meaning": "whole, great",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "wife of Louis the German",
+     "plain": "Emma",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "irmin",
+       "gloss": "whole, great",
+       "fold": "irmin"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Ida",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "perhaps īd- 'work, labour'",
+     "meaning": "work",
+     "certainty": "uncertain",
+     "themes": [
+      "craft"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Ida",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "īd",
+       "gloss": "work, labour",
+       "fold": "id"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Ermentrud",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "ermen 'whole, great' + trūt 'strength'",
+     "meaning": "great strength",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "no",
+     "note": "wife of Charles the Bald; also common among the tenants in the Saint-Germain estate book (c. 823)",
+     "plain": "Ermentrud",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ermen",
+       "gloss": "whole, great",
+       "fold": "ermen"
+      },
+      {
+       "form": "trūt",
+       "gloss": "strength",
+       "fold": "trut"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Teutberga",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "þeud 'people' + bergan 'to protect'",
+     "meaning": "protection of the people",
+     "themes": [
+      "kin",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "wife of Lothar II",
+     "plain": "Teutberga",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "þeud",
+       "gloss": "people",
+       "fold": "theud"
+      },
+      {
+       "form": "bergan",
+       "gloss": "to protect",
+       "fold": "bergan"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Waldrada",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "walt 'rule' + rād 'counsel'",
+     "meaning": "ruling counsel",
+     "themes": [
+      "rule",
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 9,
+     "common": "rare",
+     "today": "no",
+     "note": "partner of Lothar II",
+     "plain": "Waldrada",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "walt",
+       "gloss": "rule",
+       "fold": "walt"
+      },
+      {
+       "form": "rād",
+       "gloss": "counsel",
+       "fold": "rad"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Engelberga",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "perhaps Angil- 'Angle' (the people) + bergan 'to protect'",
+     "meaning": "protection of the Angles",
+     "certainty": "uncertain",
+     "themes": [
+      "place",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 9,
+     "common": "rare",
+     "today": "no",
+     "note": "wife of Louis II of Italy",
+     "plain": "Engelberga",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "Angil",
+       "gloss": "Angle",
+       "fold": "angil"
+      },
+      {
+       "form": "bergan",
+       "gloss": "to protect",
+       "fold": "bergan"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Richardis",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "rīhhi 'ruler' + hart 'hard, brave'",
+     "meaning": "brave ruler",
+     "themes": [
+      "rule",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 9,
+     "common": "rare",
+     "today": "no",
+     "note": "wife of Charles the Fat",
+     "plain": "Richardis",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "rīhhi",
+       "gloss": "ruler",
+       "fold": "rihhi"
+      },
+      {
+       "form": "hart",
+       "gloss": "hard, brave",
+       "fold": "hart"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Hiltrud",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "hiltja 'battle' + trūt 'strength'",
+     "meaning": "battle-strength",
+     "themes": [
+      "war",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Charlemagne's sister",
+     "plain": "Hiltrud",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hiltja",
+       "gloss": "battle",
+       "fold": "hiltja"
+      },
+      {
+       "form": "trūt",
+       "gloss": "strength",
+       "fold": "trut"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Oda",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "ōt 'wealth, fortune'",
+     "meaning": "wealthy",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "no",
+     "plain": "Oda",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ōt",
+       "gloss": "wealth, fortune",
+       "fold": "ot"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Swanahild",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "swan 'swan' + hild 'battle'",
+     "meaning": "swan of battle",
+     "themes": [
+      "animal",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 8,
+     "common": "rare",
+     "today": "no",
+     "note": "wife of Charles Martel",
+     "plain": "Swanahild",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "swan",
+       "gloss": "swan",
+       "fold": "swan"
+      },
+      {
+       "form": "hild",
+       "gloss": "battle",
+       "fold": "hild"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Plectrud",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "perhaps plek- 'bright' + trūt 'strength'",
+     "meaning": "bright strength",
+     "certainty": "uncertain",
+     "themes": [
+      "fame",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 7,
+     "common": "rare",
+     "today": "no",
+     "note": "wife of Pippin of Herstal",
+     "plain": "Plectrud",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "plek",
+       "gloss": "bright",
+       "fold": "plek"
+      },
+      {
+       "form": "trūt",
+       "gloss": "strength",
+       "fold": "trut"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Liutberga",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "liut 'people' + bergan 'to protect'",
+     "meaning": "protection of the people",
+     "themes": [
+      "kin",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Liutberga",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "liut",
+       "gloss": "people",
+       "fold": "liut"
+      },
+      {
+       "form": "bergan",
+       "gloss": "to protect",
+       "fold": "bergan"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Adaltrud",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "adal 'noble' + trūt 'strength'",
+     "meaning": "noble strength",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Adaltrud",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "adal",
+       "gloss": "noble",
+       "fold": "adal"
+      },
+      {
+       "form": "trūt",
+       "gloss": "strength",
+       "fold": "trut"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Hildeburg",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "hiltja 'battle' + burg 'stronghold'",
+     "meaning": "battle-stronghold",
+     "themes": [
+      "war",
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Hildeburg",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hiltja",
+       "gloss": "battle",
+       "fold": "hiltja"
+      },
+      {
+       "form": "burg",
+       "gloss": "stronghold",
+       "fold": "burg"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Waltrud",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "walt 'rule' + trūt 'strength'",
+     "meaning": "ruling strength",
+     "themes": [
+      "rule",
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Waltrude (Waudru) of Mons, abbess (d. 688)",
+     "plain": "Waltrud",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "walt",
+       "gloss": "rule",
+       "fold": "walt"
+      },
+      {
+       "form": "trūt",
+       "gloss": "strength",
+       "fold": "trut"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Amalberga",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "amal 'vigour' + bergan 'to protect'",
+     "meaning": "vigorous protection",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 8,
+     "common": "rare",
+     "today": "no",
+     "plain": "Amalberga",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "amal",
+       "gloss": "vigour",
+       "fold": "amal"
+      },
+      {
+       "form": "bergan",
+       "gloss": "to protect",
+       "fold": "bergan"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gundrada",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "gund 'war' + rād 'counsel'",
+     "meaning": "war-counsel",
+     "themes": [
+      "war",
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 8,
+     "common": "rare",
+     "today": "no",
+     "note": "a cousin of Charlemagne",
+     "plain": "Gundrada",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gund",
+       "gloss": "war",
+       "fold": "gund"
+      },
+      {
+       "form": "rād",
+       "gloss": "counsel",
+       "fold": "rad"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Sigihilt",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "sigu 'victory' + hiltja 'battle'",
+     "meaning": "victory in battle",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Sigihilt",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "sigu",
+       "gloss": "victory",
+       "fold": "sigu"
+      },
+      {
+       "form": "hiltja",
+       "gloss": "battle",
+       "fold": "hiltja"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Raganhilt",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "ragin 'counsel, decision' + hiltja 'battle'",
+     "meaning": "counsel in battle",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "Ragenhildis among the tenants of the Saint-Germain estate book",
+     "plain": "Raganhilt",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ragin",
+       "gloss": "counsel, decision",
+       "fold": "ragin"
+      },
+      {
+       "form": "hiltja",
+       "gloss": "battle",
+       "fold": "hiltja"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Adalgund",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "adal 'noble' + gund 'war'",
+     "meaning": "noble war",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Adalgund",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "adal",
+       "gloss": "noble",
+       "fold": "adal"
+      },
+      {
+       "form": "gund",
+       "gloss": "war",
+       "fold": "gund"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gerlind",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "gēr 'spear' + lind 'gentle' or 'linden shield'",
+     "meaning": "gentle spear",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "note": "the second element's meaning is disputed",
+     "plain": "Gerlind",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gēr",
+       "gloss": "spear",
+       "fold": "ger"
+      },
+      {
+       "form": "lind",
+       "gloss": "gentle",
+       "fold": "lind"
+      },
+      {
+       "form": "or",
+       "gloss": "linden shield",
+       "fold": "or"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Sigilind",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "sigu 'victory' + lind 'gentle' or 'linden shield'",
+     "meaning": "gentle victory",
+     "certainty": "uncertain",
+     "themes": [
+      "war",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Sieglinde; the second element's meaning is disputed",
+     "plain": "Sigilind",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "sigu",
+       "gloss": "victory",
+       "fold": "sigu"
+      },
+      {
+       "form": "lind",
+       "gloss": "gentle",
+       "fold": "lind"
+      },
+      {
+       "form": "or",
+       "gloss": "linden shield",
+       "fold": "or"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Theudrada",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "þeud 'people' + rād 'counsel'",
+     "meaning": "counsel of the people",
+     "themes": [
+      "kin",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Theudrada",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "þeud",
+       "gloss": "people",
+       "fold": "theud"
+      },
+      {
+       "form": "rād",
+       "gloss": "counsel",
+       "fold": "rad"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Bilihild",
+     "gender": "female",
+     "from": "Frankish",
+     "roots": "bili 'gentle, fitting' + hild 'battle'",
+     "meaning": "gentle battle",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 7,
+     "common": "rare",
+     "today": "no",
+     "note": "founder of Altmünster at Mainz",
+     "plain": "Bilihild",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "bili",
+       "gloss": "gentle, fitting",
+       "fold": "bili"
+      },
+      {
+       "form": "hild",
+       "gloss": "battle",
+       "fold": "hild"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Uota",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "ōt 'wealth, fortune'",
+     "meaning": "wealthy",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "wife of the emperor Arnulf; later Uta",
+     "plain": "Uota",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ōt",
+       "gloss": "wealth, fortune",
+       "fold": "ot"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Imma",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "short form of names in irmin 'whole, great'",
+     "meaning": "whole, great",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "wife of Einhard",
+     "plain": "Imma",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "irmin",
+       "gloss": "whole, great",
+       "fold": "irmin"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Reginlind",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "ragin 'counsel, decision' + lind 'gentle' or 'linden shield'",
+     "meaning": "gentle counsel",
+     "certainty": "uncertain",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 10,
+     "common": "rare",
+     "today": "no",
+     "note": "duchess of Swabia; the second element's meaning is disputed",
+     "plain": "Reginlind",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ragin",
+       "gloss": "counsel, decision",
+       "fold": "ragin"
+      },
+      {
+       "form": "lind",
+       "gloss": "gentle",
+       "fold": "lind"
+      },
+      {
+       "form": "or",
+       "gloss": "linden shield",
+       "fold": "or"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Wilburg",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "willo 'will, desire' + burg 'stronghold'",
+     "meaning": "stronghold of will",
+     "themes": [
+      "virtue",
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Wilburg",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "willo",
+       "gloss": "will, desire",
+       "fold": "willo"
+      },
+      {
+       "form": "burg",
+       "gloss": "stronghold",
+       "fold": "burg"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Fridaburg",
+     "gender": "female",
+     "from": "Old High German",
+     "roots": "fridu 'peace' + burg 'stronghold'",
+     "meaning": "stronghold of peace",
+     "themes": [
+      "virtue",
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Fridaburg",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "fridu",
+       "gloss": "peace",
+       "fold": "fridu"
+      },
+      {
+       "form": "burg",
+       "gloss": "stronghold",
+       "fold": "burg"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
      "name": "Hrodberht",
      "gender": "male",
      "from": "Frankish",
@@ -19172,7 +25009,9 @@
       }
      ],
      "partCount": 2,
-     "sources": []
+     "sources": [
+      "legend"
+     ]
     },
     {
      "name": "Alareiks",
@@ -19623,6 +25462,1492 @@
       }
      ],
      "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Pippin",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "no accepted root, perhaps a nursery word",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "no",
+     "note": "Pippin the Short, father of Charlemagne",
+     "plain": "Pippin",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Karlmann",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "karal 'man, free man' + man 'man'",
+     "meaning": "free man",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "changed",
+     "note": "Charlemagne's brother; later Carloman",
+     "plain": "Karlmann",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "karal",
+       "gloss": "man, free man",
+       "fold": "karal"
+      },
+      {
+       "form": "man",
+       "gloss": "man",
+       "fold": "man"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Childebert",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "hild 'battle' + beraht 'bright'",
+     "meaning": "bright in battle",
+     "themes": [
+      "war",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "no",
+     "note": "Merovingian kings",
+     "plain": "Childebert",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hild",
+       "gloss": "battle",
+       "fold": "hild"
+      },
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Childeric",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "hild 'battle' + rīk 'ruler'",
+     "meaning": "battle-ruler",
+     "themes": [
+      "war",
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 5,
+     "common": "occasional",
+     "today": "no",
+     "note": "father of Chlodowech",
+     "plain": "Childeric",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hild",
+       "gloss": "battle",
+       "fold": "hild"
+      },
+      {
+       "form": "rīk",
+       "gloss": "ruler",
+       "fold": "rik"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Dagobert",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "dag 'day' + beraht 'bright'",
+     "meaning": "bright as day",
+     "themes": [
+      "fame",
+      "nature"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Dagobert",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dag",
+       "gloss": "day",
+       "fold": "dag"
+      },
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Sigibert",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "sigu 'victory' + beraht 'bright'",
+     "meaning": "bright victory",
+     "themes": [
+      "war",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "no",
+     "note": "husband of Brunhild",
+     "plain": "Sigibert",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "sigu",
+       "gloss": "victory",
+       "fold": "sigu"
+      },
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Chilperic",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "hilp 'help' + rīk 'ruler'",
+     "meaning": "helping ruler",
+     "themes": [
+      "rule",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "husband of Fredegund",
+     "plain": "Chilperic",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hilp",
+       "gloss": "help",
+       "fold": "hilp"
+      },
+      {
+       "form": "rīk",
+       "gloss": "ruler",
+       "fold": "rik"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gundobad",
+     "gender": "male",
+     "from": "Germanic",
+     "roots": "gund 'war' + badu 'battle'",
+     "meaning": "war-battle",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "no",
+     "note": "Burgundian king and lawgiver",
+     "plain": "Gundobad",
+     "origins": [
+      "germanic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gund",
+       "gloss": "war",
+       "fold": "gund"
+      },
+      {
+       "form": "badu",
+       "gloss": "battle",
+       "fold": "badu"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Geiserich",
+     "gender": "male",
+     "from": "Germanic",
+     "roots": "gais 'spear' + rīk 'ruler'",
+     "meaning": "spear-ruler",
+     "themes": [
+      "war",
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "no",
+     "note": "Vandal king who took Carthage (439); Genseric",
+     "plain": "Geiserich",
+     "origins": [
+      "germanic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gais",
+       "gloss": "spear",
+       "fold": "gais"
+      },
+      {
+       "form": "rīk",
+       "gloss": "ruler",
+       "fold": "rik"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Athaulf",
+     "gender": "male",
+     "from": "Gothic",
+     "roots": "aþal 'noble' + wulfs 'wolf'",
+     "meaning": "noble wolf",
+     "themes": [
+      "virtue",
+      "animal"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "changed",
+     "note": "Visigothic king; later Adolf",
+     "plain": "Athaulf",
+     "origins": [
+      "gothic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "aþal",
+       "gloss": "noble",
+       "fold": "athal"
+      },
+      {
+       "form": "wulfs",
+       "gloss": "wolf",
+       "fold": "wulfs"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Amalareiks",
+     "gender": "male",
+     "from": "Gothic",
+     "roots": "amals 'vigour' + reiks 'ruler'",
+     "meaning": "vigorous ruler",
+     "themes": [
+      "virtue",
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "changed",
+     "note": "Visigothic king; later Amalric, Amaury",
+     "plain": "Amalareiks",
+     "origins": [
+      "gothic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "amals",
+       "gloss": "vigour",
+       "fold": "amals"
+      },
+      {
+       "form": "reiks",
+       "gloss": "ruler",
+       "fold": "reiks"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Airmanareiks",
+     "gender": "male",
+     "from": "Gothic",
+     "roots": "airmana- 'whole, great' + reiks 'ruler'",
+     "meaning": "great ruler",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 4,
+     "common": "rare",
+     "today": "no",
+     "note": "Ermanaric, Gothic king, later a figure of heroic legend",
+     "plain": "Airmanareiks",
+     "origins": [
+      "gothic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "airmana",
+       "gloss": "whole, great",
+       "fold": "airmana"
+      },
+      {
+       "form": "reiks",
+       "gloss": "ruler",
+       "fold": "reiks"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Liudolf",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "liut 'people' + wolf 'wolf'",
+     "meaning": "wolf of the people",
+     "themes": [
+      "kin",
+      "animal"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Liudolf",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "liut",
+       "gloss": "people",
+       "fold": "liut"
+      },
+      {
+       "form": "wolf",
+       "gloss": "wolf",
+       "fold": "wolf"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Burchard",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "burg 'stronghold' + hart 'hard, brave'",
+     "meaning": "strong stronghold",
+     "themes": [
+      "place",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "common",
+     "today": "no",
+     "plain": "Burchard",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "burg",
+       "gloss": "stronghold",
+       "fold": "burg"
+      },
+      {
+       "form": "hart",
+       "gloss": "hard, brave",
+       "fold": "hart"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gebhard",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "geba 'gift' + hart 'hard, brave'",
+     "meaning": "strong giver",
+     "themes": [
+      "wealth",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Gebhard",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "geba",
+       "gloss": "gift",
+       "fold": "geba"
+      },
+      {
+       "form": "hart",
+       "gloss": "hard, brave",
+       "fold": "hart"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Hartmann",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "hart 'hard, brave' + man 'man'",
+     "meaning": "brave man",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Hartmann",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hart",
+       "gloss": "hard, brave",
+       "fold": "hart"
+      },
+      {
+       "form": "man",
+       "gloss": "man",
+       "fold": "man"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Walthari",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "walt 'rule' + heri 'army'",
+     "meaning": "ruler of the army",
+     "themes": [
+      "rule",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "common",
+     "today": "changed",
+     "note": "hero of the Latin Waltharius; later Walther, Walter",
+     "plain": "Walthari",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "walt",
+       "gloss": "rule",
+       "fold": "walt"
+      },
+      {
+       "form": "heri",
+       "gloss": "army",
+       "fold": "heri"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Gunthari",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "gund 'war' + heri 'army'",
+     "meaning": "war-army",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 5,
+     "common": "common",
+     "today": "yes",
+     "note": "the Burgundian king Gundahar, Gunther of the Nibelungenlied",
+     "plain": "Gunthari",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gund",
+       "gloss": "war",
+       "fold": "gund"
+      },
+      {
+       "form": "heri",
+       "gloss": "army",
+       "fold": "heri"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Sigifrid",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "sigu 'victory' + fridu 'peace'",
+     "meaning": "victory-peace",
+     "themes": [
+      "war",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "yes",
+     "note": "later Siegfried, the dragon-slayer of legend",
+     "plain": "Sigifrid",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "sigu",
+       "gloss": "victory",
+       "fold": "sigu"
+      },
+      {
+       "form": "fridu",
+       "gloss": "peace",
+       "fold": "fridu"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Ruodolf",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "hrōd 'fame' + wolf 'wolf'",
+     "meaning": "famous wolf",
+     "themes": [
+      "fame",
+      "animal"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "later Rudolf",
+     "plain": "Ruodolf",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hrōd",
+       "gloss": "fame",
+       "fold": "hrod"
+      },
+      {
+       "form": "wolf",
+       "gloss": "wolf",
+       "fold": "wolf"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Adalbert",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "adal 'noble' + beraht 'bright'",
+     "meaning": "noble and bright",
+     "themes": [
+      "virtue",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "common",
+     "today": "yes",
+     "note": "later also Albert",
+     "plain": "Adalbert",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "adal",
+       "gloss": "noble",
+       "fold": "adal"
+      },
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Engilbert",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "perhaps Angil- 'Angle' (the people) + beraht 'bright'",
+     "meaning": "bright Angle",
+     "certainty": "uncertain",
+     "themes": [
+      "place",
+      "fame"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Angilbert, poet at Charlemagne's court; later Engelbert",
+     "plain": "Engilbert",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "Angil",
+       "gloss": "Angle",
+       "fold": "angil"
+      },
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Einhard",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "egin 'edge, sword' + hart 'hard, brave'",
+     "meaning": "sword-brave",
+     "themes": [
+      "war",
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 8,
+     "common": "rare",
+     "today": "no",
+     "note": "Charlemagne's biographer",
+     "plain": "Einhard",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "egin",
+       "gloss": "edge, sword",
+       "fold": "egin"
+      },
+      {
+       "form": "hart",
+       "gloss": "hard, brave",
+       "fold": "hart"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Hugo",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "hugu 'mind, thought'",
+     "meaning": "mind",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "common",
+     "today": "yes",
+     "note": "later Hugh",
+     "plain": "Hugo",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "hugu",
+       "gloss": "mind, thought",
+       "fold": "hugu"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Odo",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "ōt 'wealth, fortune'",
+     "meaning": "wealthy",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "no",
+     "note": "Odo, count of Paris and king (d. 898)",
+     "plain": "Odo",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ōt",
+       "gloss": "wealth, fortune",
+       "fold": "ot"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Benno",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "short form of names in bero 'bear'",
+     "meaning": "bear",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Benno",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "bero",
+       "gloss": "bear",
+       "fold": "bero"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Theudbert",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "þeud 'people' + beraht 'bright'",
+     "meaning": "bright among the people",
+     "themes": [
+      "kin",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "no",
+     "note": "Merovingian kings; also common among the Saint-Germain tenants (Teutbertus)",
+     "plain": "Theudbert",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "þeud",
+       "gloss": "people",
+       "fold": "theud"
+      },
+      {
+       "form": "beraht",
+       "gloss": "bright",
+       "fold": "beraht"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Raginolf",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "ragin 'counsel, decision' + wolf 'wolf'",
+     "meaning": "wolf of counsel",
+     "themes": [
+      "virtue",
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "no",
+     "note": "Ragenulfus among the Saint-Germain tenants",
+     "plain": "Raginolf",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ragin",
+       "gloss": "counsel, decision",
+       "fold": "ragin"
+      },
+      {
+       "form": "wolf",
+       "gloss": "wolf",
+       "fold": "wolf"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Aginulf",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "agin 'edge, sword' + wolf 'wolf'",
+     "meaning": "sword-wolf",
+     "themes": [
+      "war",
+      "animal"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "Agenulfus among the Saint-Germain tenants",
+     "plain": "Aginulf",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "agin",
+       "gloss": "edge, sword",
+       "fold": "agin"
+      },
+      {
+       "form": "wolf",
+       "gloss": "wolf",
+       "fold": "wolf"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Ansgar",
+     "gender": "male",
+     "from": "Frankish",
+     "roots": "ans 'god' + gēr 'spear'",
+     "meaning": "god's spear",
+     "themes": [
+      "faith",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "note": "missionary to Denmark and Sweden (d. 865); ans names the old gods",
+     "plain": "Ansgar",
+     "origins": [
+      "frankish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ans",
+       "gloss": "god",
+       "fold": "ans"
+      },
+      {
+       "form": "gēr",
+       "gloss": "spear",
+       "fold": "ger"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "gods"
+     ]
+    },
+    {
+     "name": "Notker",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "nōt 'need, struggle' + gēr 'spear'",
+     "meaning": "spear in need",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "Notker the Stammerer, monk of St Gall",
+     "plain": "Notker",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "nōt",
+       "gloss": "need, struggle",
+       "fold": "not"
+      },
+      {
+       "form": "gēr",
+       "gloss": "spear",
+       "fold": "ger"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Wolfgang",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "wolf 'wolf' + gang 'going, path'",
+     "meaning": "wolf's path",
+     "themes": [
+      "animal",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Wolfgang of Regensburg, bishop (d. 994)",
+     "plain": "Wolfgang",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "wolf",
+       "gloss": "wolf",
+       "fold": "wolf"
+      },
+      {
+       "form": "gang",
+       "gloss": "going, path",
+       "fold": "gang"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gotafrid",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "got 'God' + fridu 'peace'",
+     "meaning": "God's peace",
+     "themes": [
+      "faith",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "common",
+     "today": "yes",
+     "note": "later Gottfried, Godfrey",
+     "plain": "Gotafrid",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "got",
+       "gloss": "God",
+       "fold": "got"
+      },
+      {
+       "form": "fridu",
+       "gloss": "peace",
+       "fold": "fridu"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Liutprand",
+     "gender": "male",
+     "from": "Germanic",
+     "roots": "liut 'people' + brant 'sword'",
+     "meaning": "sword of the people",
+     "themes": [
+      "kin",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 8,
+     "common": "rare",
+     "today": "no",
+     "note": "Lombard king (d. 744)",
+     "plain": "Liutprand",
+     "origins": [
+      "germanic"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "liut",
+       "gloss": "people",
+       "fold": "liut"
+      },
+      {
+       "form": "brant",
+       "gloss": "sword",
+       "fold": "brant"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Meginhard",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "magan 'strength' + hart 'hard, brave'",
+     "meaning": "strong and brave",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "changed",
+     "note": "later Meinhard",
+     "plain": "Meginhard",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "magan",
+       "gloss": "strength",
+       "fold": "magan"
+      },
+      {
+       "form": "hart",
+       "gloss": "hard, brave",
+       "fold": "hart"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Wernher",
+     "gender": "male",
+     "from": "Old High German",
+     "roots": "perhaps warin 'guard', or the Warini people, + heri 'army'",
+     "meaning": "guarding army",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "later Werner",
+     "plain": "Wernher",
+     "origins": [
+      "old-high-german"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "warin",
+       "gloss": "guard",
+       "fold": "warin"
+      },
+      {
+       "form": "heri",
+       "gloss": "army",
+       "fold": "heri"
+      }
+     ],
+     "partCount": 1,
      "sources": []
     }
    ],
@@ -33999,10 +41324,33 @@
     "Livia",
     "Junia",
     "Licinia",
+    "Antonia",
+    "Aurelia",
+    "Calpurnia",
+    "Cassia",
+    "Clodia",
+    "Cloelia",
+    "Fulvia",
+    "Horatia",
+    "Lucretia",
+    "Sempronia",
+    "Servilia",
+    "Sulpicia",
+    "Terentia",
+    "Tullia",
+    "Verginia",
+    "Agrippina",
+    "Drusilla",
+    "Aelia",
     "Titus",
     "Servius",
     "Spurius",
-    "Numerius"
+    "Numerius",
+    "Appius",
+    "Aulus",
+    "Vibius",
+    "Tullus",
+    "Volero"
    ],
    "surnames": [
     "Cicero",
@@ -34184,6 +41532,12 @@
     "Fabia",
     "Porcia",
     "Caecilia",
+    "Cloelia",
+    "Hortensia",
+    "Horatia",
+    "Lucretia",
+    "Postumia",
+    "Verginia",
     "Gaius",
     "Marcus",
     "Lucius",
@@ -34198,7 +41552,19 @@
     "Spurius",
     "Tiberius",
     "Numerius",
-    "Postumus"
+    "Postumus",
+    "Appius",
+    "Aulus",
+    "Kaeso",
+    "Mamercus",
+    "Tullus",
+    "Opiter",
+    "Agrippa",
+    "Proculus",
+    "Vopiscus",
+    "Salvius",
+    "Hostus",
+    "Volero"
    ],
    "surnames": [
     "Cicero",
