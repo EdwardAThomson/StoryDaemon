@@ -114,6 +114,7 @@ class CoherenceMetrics:
         names_gauge: Optional[Dict[str, Any]] = None,
         places_gauge: Optional[Dict[str, Any]] = None,
         style_check: Optional[Dict[str, Any]] = None,
+        name_hold: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Compute one coherence record, append it to the JSONL log, and return it."""
         loops = self.memory.load_open_loops()
@@ -276,6 +277,13 @@ class CoherenceMetrics:
                 places_gauge.get("unrecorded_places") if places_gauge else None),
             "unrecorded_place_mentions": (
                 places_gauge.get("unrecorded_place_mentions") if places_gauge else None),
+            # Prose name hold (2026-12-11): the names the written scene had
+            # with no record, before the repair, and how many paragraphs the
+            # repair rewrote. None when the hold is off or did not run.
+            "prose_names_found": (
+                (name_hold.get("found") or {}) if name_hold else None),
+            "prose_names_repaired": (
+                len(name_hold.get("repaired") or []) if name_hold else None),
             # Style check (gauge only, 2026-11-19): the scene's style counts and
             # which fall outside the profile's p10-p90 chapter ranges ("above" or
             # "below"). All None when no style profile is set.
