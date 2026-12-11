@@ -326,6 +326,11 @@ DEFAULT_CONFIG = {
         # 0 parse failures, zero tick impact). The same gate covers the judged
         # extractor-resolution path and the finale loop expiry (Phase 3, Slice 0
         # follow-ups), so False restores the pre-Slice-0 behavior exactly for A/B.
+        # Prose name hold (2026-12-11, agent/prose_names.py): a person or place
+        # the written scene names with no record gets one targeted rewrite of
+        # its paragraphs; any left fails the tick and nothing is saved. False
+        # goes back to counting them only (the names and places gauges).
+        'prose_name_hold': True,
         'loop_closure': True,
         'loop_closure_max_tokens': 200,   # Token budget per judge call (verdict JSON only)
         # Scene-prose cap per judge call: generous, because the resolving moment is
