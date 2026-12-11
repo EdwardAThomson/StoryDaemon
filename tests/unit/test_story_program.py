@@ -1,0 +1,325 @@
+"""Story programs (novel_agent/story_program): reading, checking and running.
+
+Fakes only: no API calls. Characters are written by id and named in the fake
+records only, as the name generator would mint them.
+"""
+import pytest
+
+from novel_agent.story_program import (Entity, ProgramError, SceneBrief,
+                                       compile_program, run_scene, step_prompt)
+from novel_agent.story_program.run import StoryProgramRunError
+
+ROSTER = {
+    "C000": Entity("C000", "character", "Petronilla Carpenter", last_scene=3),
+    "C001": Entity("C001", "character", "William Somerville", last_scene=3),
+    "C002": Entity("C002", "character", "Rowland Bosworth", status="dead"),
+    "C003": Entity("C003", "character", "Agnes Tavistock"),
+    "L003": Entity("L003", "location", "the harbour office"),
+    "L004": Entity("L004", "location", "the old granary", status="destroyed"),
+}
+
+GOOD = '''
+cast = [C000, C001]
+before = context(4) + facts(scenes[3]) + canon([C000, C001, L003])
+
+plan = [
+    paragraph("action", C000, "arrives at the office after closing and finds the door unlocked"),
+    paragraph("thoughts", C000, "weighs whether he expected her"),
+    dialog(C001, C000, "make her leave without asking about the ledger"),
+    dialog(C000, C001, "ask about the ledger without saying what she knows"),
+    dialog(C001, C000, "deflect with a half-truth"),
+    paragraph("action", C000, "sees the ledger on the shelf, a page torn out"),
+    paragraph("thoughts", C000, "realises he is protecting someone", sees=ENDING),
+]
+
+scenes[4] = scene(plan, L003, before, cast)
+'''
+
+TARGETS = {4: {"ACTION": 2, "INTERIORITY": 2, "DIALOGUE": 3}}
+
+
+def compile_good(**kw):
+    kw.setdefault("known_scenes", [0, 1, 2, 3])
+    return compile_program(GOOD, ROSTER, **kw)
+
+
+def problems_of(source, **kw):
+    with pytest.raises(ProgramError) as e:
+        compile_program(source, ROSTER, **kw)
+    return e.value.problems
+
+
+def scene_with(steps, cast="[C000, C001]", setting="L003", ctx="context(4)"):
+    return f"scenes[4] = scene([{steps}], {setting}, {ctx}, {cast})\n"
+
+
+# ---------------------------------------------------------------- reading
+
+def test_good_program_compiles_to_steps():
+    prog = compile_good(targets=TARGETS)
+    assert [s.number for s in prog.scenes] == [4]
+    sc = prog.scenes[0]
+    assert sc.setting == "L003" and sc.cast == ["C000", "C001"]
+    assert [r.what for r in sc.context] == ["context", "facts", "canon"]
+    assert [s.kind for s in sc.steps] == ["ACTION", "INTERIORITY", "DIALOGUE",
+                                          "DIALOGUE", "DIALOGUE", "ACTION",
+                                          "INTERIORITY"]
+    assert sc.steps[2].who == "C001" and sc.steps[2].listener == "C000"
+    assert [s.ending for s in sc.steps] == [False] * 6 + [True]
+    assert prog.warnings == []
+    d = prog.to_dict()
+    assert d["scenes"][0]["steps"][0]["text"].startswith("arrives")
+
+
+def test_program_is_never_executed():
+    # a program that would have a side effect if run as Python is refused
+    # before anything is built
+    src = '__import__("os").system("echo hi")\n' + scene_with('paragraph("action", C000, "x")')
+    probs = problems_of(src)
+    assert any("Attribute is not allowed" in p for p in probs)
+
+
+@pytest.mark.parametrize("src, expect", [
+    ("import os\n", "Import is not allowed"),
+    ("x = open('f')\n", "only the story functions"),
+    ("x = C000.name\n", "Attribute is not allowed"),
+    ("for i in [1]:\n    x = i\n", "For is not allowed"),
+    ("x = lambda: 1\n", "Lambda is not allowed"),
+    ("x = 1 - 2\n", "only + is allowed"),
+    ("_x = 1\n", "names starting with _"),
+    ("x = [c for c in [C000]]\n", "ListComp is not allowed"),
+    ("def f():\n    pass\n", "FunctionDef is not allowed"),
+])
+def test_non_story_code_is_refused(src, expect):
+    assert any(expect in p for p in problems_of(src))
+
+
+def test_unreadable_and_empty_programs():
+    assert problems_of("scenes[4] = scene(") [0].startswith("line 1: the program cannot be read")
+    assert problems_of("   ") == ["the program is empty"]
+    assert "writes no scene" in problems_of("cast = [C000]\n")[0]
+
+
+@pytest.mark.parametrize("src, expect", [
+    ("paragraph = 1\n", "story word"),
+    ("C005 = 1\n", "looks like a record id"),
+    ("x = scene([paragraph('action', C000, 'x')], L003, context(4), [C000])\n",
+     "must be assigned to scenes[n]"),
+    ("scenes[4] = 3\n", "must be given a scene"),
+    ("x = paragraph('dialogue', C000, 'x')\n", "write speech with dialog"),
+    ("x = paragraph('musing', C000, 'x')\n", "unknown paragraph kind"),
+    ("x = paragraph('action', 'C000', 'x')\n", "record id written bare"),
+    ("x = paragraph('action', C000, '')\n", "text in quotes"),
+    ("x = paragraph('action', C000, 'x', mood='sad')\n", "has no 'mood'"),
+    ("x = paragraph('action', C000)\n", "needs what"),
+    ("x = paragraph('action', C000, 'x', length='huge')\n", "length must be"),
+    ("x = paragraph('action', C000, 'x', sees=[C001])\n", "sees must be context"),
+    ("x = nobody\n", "'nobody' is not defined"),
+    ("x = facts(C000)\n", "facts needs a scene"),
+    ("x = context\n", "must be called"),
+    ("x = 1.5\n", "not allowed"),
+])
+def test_language_mistakes_are_named(src, expect):
+    probs = problems_of(src)
+    assert any(expect in p for p in probs), probs
+
+
+def test_ending_cannot_go_to_the_whole_scene():
+    src = scene_with('paragraph("action", C000, "x")', ctx="context(4) + ENDING")
+    assert any("ENDING cannot be given to the whole scene" in p for p in problems_of(src))
+
+
+def test_a_scene_written_twice_is_refused():
+    one = scene_with('paragraph("action", C000, "x")')
+    assert any("written twice" in p for p in problems_of(one + one))
+
+
+# ---------------------------------------------------------------- story checks
+
+def test_unknown_ids_and_wrong_kinds():
+    src = scene_with('paragraph("action", C009, "x")', cast="[C000, C009, L003]",
+                     setting="C001", ctx="canon([L099])")
+    probs = problems_of(src)
+    assert any("C009 is not a record" in p for p in probs)
+    assert any("C001 is a character, not a location" in p for p in probs)
+    assert any("L003 is a location, not a character" in p for p in probs)
+    assert any("L099 is not a record" in p for p in probs)
+
+
+def test_dead_people_and_destroyed_places():
+    src = scene_with('dialog(C002, C000, "warn her")', cast="[C000, C002]",
+                     setting="L004")
+    probs = problems_of(src)
+    assert any("C002 is dead" in p for p in probs)
+    assert any("L004, which is destroyed" in p for p in probs)
+
+
+def test_steps_must_use_the_cast():
+    src = scene_with('paragraph("action", C003, "x"), '
+                     'dialog(C000, C003, "ask"), dialog(C000, C000, "muse")')
+    probs = problems_of(src)
+    assert any("C003 is the point of view but is not in the cast" in p for p in probs)
+    assert any("C003 is the listener but is not in the cast" in p for p in probs)
+    assert any("cannot speak to themselves" in p for p in probs)
+
+
+def test_facts_must_come_from_written_scenes():
+    src = scene_with('paragraph("action", C000, "x")',
+                     ctx="context(4) + facts(scenes[4]) + facts(scenes[2])")
+    probs = problems_of(src, known_scenes=[0, 1])
+    assert any("facts(scenes[4]) is not written before scene 4" in p for p in probs)
+    assert any("scene 2 has not been written" in p for p in probs)
+
+
+def test_mix_is_held_to_pythons_targets():
+    # the program drifts to all dialogue; Python's sampled mix wants action too
+    talk = ", ".join(f'dialog({a}, {b}, "talk")'
+                     for a, b in [("C000", "C001"), ("C001", "C000")] * 4)
+    src = scene_with(talk, ctx="context(4) + facts(scenes[3])")
+    probs = problems_of(src, targets={4: {"ACTION": 4, "DIALOGUE": 4}})
+    assert any("8 dialogue paragraphs; use 3 to 5" in p for p in probs)
+    assert any("0 action paragraphs; use 3 to 5" in p for p in probs)
+
+
+def test_good_program_passes_the_mix_check():
+    compile_good(targets=TARGETS)
+
+
+def test_word_budget():
+    with pytest.raises(ProgramError) as e:
+        compile_good(word_budgets={4: 3000})
+    assert any("budget is 3000" in p for p in e.value.problems)
+    prog = compile_good()
+    compile_good(word_budgets={4: prog.scenes[0].planned_words()})
+
+
+def test_unrecorded_names_in_step_text():
+    src = scene_with('paragraph("action", C000, "meets Yusuf at the door")')
+    probs = problems_of(src, name_check=lambda text: ["Yusuf"] if "Yusuf" in text else [])
+    assert any("'Yusuf' is named but has no record" in p for p in probs)
+
+
+def test_a_broken_name_check_never_refuses():
+    def boom(_):
+        raise RuntimeError("gauge broke")
+    compile_good(name_check=boom)
+
+
+def test_warnings_do_not_refuse():
+    src = scene_with('paragraph("action", C000, "x", sees=ENDING), '
+                     'paragraph("action", C000, "y"), paragraph("action", C000, "z")',
+                     ctx="context(3)")
+    prog = compile_program(src, ROSTER)
+    w = " | ".join(prog.warnings)
+    assert "did you mean context(4)" in w
+    assert "step 1 of 3 sees the ending" in w
+    assert "C000 was last in scene 3, but facts(scenes[3]) is not passed in" in w
+
+
+def test_no_ending_is_warned():
+    src = scene_with('paragraph("action", C000, "x")', ctx="context(4) + facts(scenes[3])")
+    assert any("no step is given ENDING" in w for w in compile_program(src, ROSTER).warnings)
+
+
+def test_length_moves_the_word_range():
+    src = scene_with('paragraph("background", C000, "x", length="short"), '
+                     'paragraph("background", C000, "y"), '
+                     'paragraph("background", C000, "z", length="long")')
+    s = compile_program(src, ROSTER).scenes[0].steps
+    (slo, shi), (lo, hi), (llo, lhi) = (x.word_range() for x in s)
+    assert slo == lo and lhi == hi and shi <= llo
+
+
+# ---------------------------------------------------------------- running
+
+class FakeRecords:
+    def name(self, i):
+        return ROSTER[i].name
+
+    def describe(self, i):
+        return f"{ROSTER[i].name} ({i})"
+
+    def settled_facts(self, ids):
+        return "\n".join(f"{ROSTER[i].name}: settled fact about {i}." for i in ids)
+
+    def context(self, n):
+        return f"SYNOPSIS before scene {n}."
+
+    def facts(self, n):
+        return f"FACTS of scene {n}."
+
+
+BRIEF = SceneBrief(rules="RULES: no dialect spellings.",
+                   loops="Who tore the page out?",
+                   ending="TURN: he is protecting his sister.")
+
+
+def test_run_writes_one_paragraph_per_step():
+    plan = compile_good().scenes[0]
+    prompts = []
+
+    def write(prompt, max_tokens):
+        prompts.append((prompt, max_tokens))
+        return f"Paragraph {len(prompts)}.\nStill the same paragraph."
+
+    text, report = run_scene(plan, FakeRecords(), BRIEF, write)
+    paras = text.split("\n\n")
+    assert len(paras) == 7 and paras[0] == "Paragraph 1. Still the same paragraph."
+    assert [s["kind"] for s in report["steps"]][2] == "DIALOGUE"
+    assert all(t > 1000 for _, t in prompts)   # room left for thinking
+    # every step sees the scene so far
+    assert "Paragraph 6." in prompts[6][0] and "Paragraph 6." not in prompts[5][0]
+
+
+def test_every_call_gets_the_minimum():
+    plan = compile_good().scenes[0]
+    seen = []
+    run_scene(plan, FakeRecords(), BRIEF, lambda p, t: seen.append(p) or "x")
+    for p in seen:
+        assert "RULES: no dialect spellings." in p
+        assert "Who tore the page out?" in p
+        assert "Petronilla Carpenter (C000)" in p and "William Somerville (C001)" in p
+        assert "the harbour office: settled fact about L003." in p
+        assert "SYNOPSIS before scene 4." in p and "FACTS of scene 3." in p
+
+
+def test_only_ending_steps_see_the_turn():
+    plan = compile_good().scenes[0]
+    seen = []
+    run_scene(plan, FakeRecords(), BRIEF, lambda p, t: seen.append(p) or "x")
+    assert ["TURN:" in p for p in seen] == [False] * 6 + [True]
+
+
+def test_dialog_prompt_names_speaker_listener_and_aim():
+    plan = compile_good().scenes[0]
+    p = step_prompt(plan, 2, FakeRecords(), BRIEF, "", "")
+    assert "one speech turn by William Somerville, spoken to Petronilla Carpenter" in p
+    assert "make her leave without asking about the ledger" in p
+    assert "Only William Somerville speaks" in p
+
+
+def test_step_sees_adds_to_the_minimum():
+    src = scene_with('paragraph("action", C000, "x", sees=canon([C003]))',
+                     ctx="context(4) + facts(scenes[3])")
+    plan = compile_program(src, ROSTER).scenes[0]
+    p = step_prompt(plan, 0, FakeRecords(), BRIEF, "", "")
+    assert "Agnes Tavistock: settled fact about C003." in p
+    assert "Petronilla Carpenter: settled fact about C000." in p  # still there
+
+
+def test_empty_reply_is_retried_once_at_double_budget():
+    plan = compile_good().scenes[0]
+    calls = []
+
+    def write(prompt, max_tokens):
+        calls.append(max_tokens)
+        return "" if len(calls) == 1 else "ok"
+
+    _, report = run_scene(plan, FakeRecords(), BRIEF, write)
+    assert calls[1] == calls[0] * 2 and report["steps"][0]["retried"]
+
+
+def test_empty_twice_raises_so_the_caller_falls_back():
+    plan = compile_good().scenes[0]
+    with pytest.raises(StoryProgramRunError):
+        run_scene(plan, FakeRecords(), BRIEF, lambda p, t: "  ")
