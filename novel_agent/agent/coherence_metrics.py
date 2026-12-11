@@ -111,6 +111,7 @@ class CoherenceMetrics:
         thread_result: Optional[Dict[str, Any]] = None,
         construction_result: Optional[Dict[str, Any]] = None,
         loop_ids_shown: Optional[List[str]] = None,
+        payoff_result: Optional[Dict[str, Any]] = None,
         names_gauge: Optional[Dict[str, Any]] = None,
         places_gauge: Optional[Dict[str, Any]] = None,
         style_check: Optional[Dict[str, Any]] = None,
@@ -322,6 +323,15 @@ class CoherenceMetrics:
             "loop_shown_oldest_age": aging.get("shown_oldest_age"),
             "loop_unshown_oldest_age": aging.get("unshown_oldest_age"),
             "loop_shown": aging.get("shown"),
+            # Payoff pressure (loop-aging Slice L2b): the overdue question(s)
+            # pushed this tick and which of them the scene answered (judged
+            # here, or already closed by the extractor's judged claim). All None
+            # when nothing was pushed (coherence.loop_payoff off, nothing
+            # overdue, or a plot-first beat tick).
+            "loop_payoff_pushed": (payoff_result or {}).get("pushed"),
+            "loop_payoff_answered": (
+                (payoff_result.get("closed") or []) + (payoff_result.get("already_closed") or [])
+                if payoff_result else None),
             # Scene-change check (agent/scene_change.py, gauge only): the
             # verdict and the changes behind it. All None when
             # coherence.scene_change_check is off or the check failed.
