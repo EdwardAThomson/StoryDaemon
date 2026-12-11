@@ -509,9 +509,16 @@ class WriterContextBuilder:
             # reach the prose as a place name.
             return "Unknown Location", "Location to be determined during scene."
         
-        # Format location details
-        details = f"**Name:** {location.name}\n"
+        # Format location details. A room or building named by its kind is
+        # shown with the place it sits in ("the harbour office in Corgate"),
+        # and the writer is told it has no proper name of its own.
+        from ..tools.place_kinds import place_label
+        label = place_label(self.memory, location)
+        details = f"**Name:** {label}\n"
         details += f"**ID:** {location.id}\n\n"
+        if (location.metadata or {}).get("named_by_kind"):
+            details += ("**Naming:** this place has no proper name of its own; "
+                        f"call it {label} or by what it is, never a made-up name.\n\n")
         
         if location.description:
             details += f"**Description:** {location.description}\n\n"
@@ -531,7 +538,7 @@ class WriterContextBuilder:
                         f"It no longer stands as described: show only what remains "
                         f"(ruins, wreckage, a sealed way in).\n\n")
         
-        return location.name, details.strip()
+        return label, details.strip()
     
     def _format_recent_context(self, full_text_count: int = 2, summary_count: int = 3) -> str:
         """Format recent context with full text for immediate scenes.

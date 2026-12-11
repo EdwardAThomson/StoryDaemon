@@ -237,6 +237,10 @@ DEFAULT_CONFIG = {
         'title_bank': 'auto',      # the rank/honorific roster offered for selection
         'register': 'auto',        # default surname register where a bank splits them
                                    # (victorian: gentry|common)
+        'places_file': None,       # the author's place list (world-building --kind place
+                                   # --write-list); when set, every place name comes from
+                                   # it and nothing else, and a used-up list fails the tick.
+                                   # Relative to the novel's folder.
     },
     'lore': {
         'contradiction_threshold': 0.5,  # Similarity threshold for the candidate pre-filter (0.0-2.0)

@@ -8,6 +8,7 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from .base import Tool
+from .place_list import ListedPlace, PlaceListError, read_place_list
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,16 @@ def bank_settings_from_config(config) -> Dict[str, Any]:
         "title_bank": config.get("names.title_bank"),
         "register": config.get("names.register"),
     }
+
+def places_file_from_config(config, project_dir: Optional[Path] = None) -> Optional[Path]:
+    """The author's place list (names.places_file), resolved against the project."""
+    value = config.get("names.places_file")
+    if not value or not str(value).strip():
+        return None
+    path = Path(str(value).strip()).expanduser()
+    if not path.is_absolute() and project_dir is not None:
+        path = Path(project_dir) / path
+    return path
 
 class NameGenerator:
     """Generate unique character names from per-genre banks."""
@@ -86,7 +97,8 @@ class NameGenerator:
                  place_bank: Optional[str] = None,
                  title_bank: Optional[str] = None,
                  register: Optional[str] = None,
-                 languages_file: Optional[Path] = None):
+                 languages_file: Optional[Path] = None,
+                 places_file: Optional[Path] = None):
         """Initialize name generator with data files.
 
         The three bank arguments are the author's settings (config, the
@@ -100,8 +112,15 @@ class NameGenerator:
         person and place names per people of the imported world. A name
         asked for with an ``affiliation`` that resolves to one of those
         peoples is drawn from its own tongue; everything else is unchanged.
+
+        ``places_file`` is the author's place list (``names.places_file``,
+        written by world-building). When it is given, every place name comes
+        from it and from nowhere else; see ``generate_place_name``.
         """
         self.data_dir = Path(data_dir)
+        self.places_file: Optional[Path] = Path(places_file) if places_file else None
+        self.place_list: Optional[List[ListedPlace]] = (
+            read_place_list(self.places_file) if self.places_file else None)
         self.language_banks: Dict[str, Dict[str, Any]] = {}
         self.languages_file: Optional[Path] = None
         if languages_file:
@@ -855,8 +874,14 @@ class NameGenerator:
         With an ``affiliation`` that resolves to a people with a language
         bank, the name is one of that people's own place names (with its
         meaning) while any remain; after that the genre bank coins one.
+
+        With an author's place list loaded, the name is one of its places and
+        nothing else: the affiliation, the language banks and the genre bank
+        are not used, and a used-up list raises.
         """
         descriptor = (descriptor or "").strip()
+        if self.place_list is not None:
+            return self._draw_listed_place(descriptor)
         people_id = self.resolve_people(affiliation)
         if people_id:
             drawn = self._draw_place_from_language(people_id, descriptor)
@@ -888,6 +913,30 @@ class NameGenerator:
             f"Could not generate unique place name after {max_attempts} attempts. "
             f"Used places: {len(self.used_places)}"
         )
+
+    def _place_taken(self, name: str) -> bool:
+        """True when a place, or a place inside it, already uses this name.
+
+        "Acford" is taken by "Acford" and by "Acford harbour office", so one
+        listed name is one town however many rooms in it get records.
+        """
+        key = name.lower()
+        return any(u.lower() == key or u.lower().startswith(key + " ")
+                   for u in self.used_places)
+
+    def _draw_listed_place(self, descriptor: str) -> Dict[str, str]:
+        """One unused place from the author's place list, or a clear failure."""
+        free = [p for p in self.place_list if not self._place_taken(p.name)]
+        if not free:
+            raise PlaceListError(
+                f"Every place on the place list {self.places_file} "
+                f"({len(self.place_list)} places) is in use. Add places to the "
+                f"list; no name is made up instead.")
+        place = random.choice(free)
+        full_name = f"{place.name} {descriptor}".strip() if descriptor else place.name
+        self.used_places.add(full_name)
+        return {"full_name": full_name, "root": place.name,
+                "source": "place_list", "about": place.about}
 
     @staticmethod
     def _repeats_a_word(name: str) -> bool:
@@ -932,12 +981,13 @@ class NameGeneratorTool(Tool):
                  place_bank: Optional[str] = None,
                  title_bank: Optional[str] = None,
                  register: Optional[str] = None,
-                 languages_file: Optional[Path] = None):
+                 languages_file: Optional[Path] = None,
+                 places_file: Optional[Path] = None):
         """Initialize name generator tool."""
         generator = NameGenerator(
             data_dir, use_drawn_banks=use_drawn_banks, person_bank=person_bank,
             place_bank=place_bank, title_bank=title_bank, register=register,
-            languages_file=languages_file,
+            languages_file=languages_file, places_file=places_file,
         )
         self.genre = genre or "scifi"
         bank = generator.resolve_person_bank(self.genre)
@@ -967,14 +1017,20 @@ class NameGeneratorTool(Tool):
 
     @classmethod
     def from_config(cls, data_dir: Path, config, genre: str,
-                    languages_file: Optional[Path] = None) -> "NameGeneratorTool":
+                    languages_file: Optional[Path] = None,
+                    project_dir: Optional[Path] = None) -> "NameGeneratorTool":
         """Build the tool from the names.* config block and the story's genre.
 
         ``languages_file`` is the project's ``memory/languages.json`` when an
         imported world brought its languages; a missing file is simply no
         language banks.
+
+        ``names.places_file`` is the author's place list, a path relative to
+        ``project_dir`` unless absolute. A set path that cannot be read raises
+        here, before a tick, since the author asked for it.
         """
         return cls(data_dir, genre=genre, languages_file=languages_file,
+                   places_file=places_file_from_config(config, project_dir),
                    **bank_settings_from_config(config))
 
     @staticmethod
