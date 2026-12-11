@@ -393,6 +393,16 @@ DEFAULT_CONFIG = {
         # Absolute floor for that threshold, so a short run does not flag every loop
         # at tick 2.
         'loop_stale_floor_ticks': 3,
+        # Payoff pressure (loop-aging Slice L2b, default off until measured): the
+        # oldest overdue ARC question is pushed into the planner (stage 1 asks for
+        # a scene that answers it, stage 3 always sees it) and the writer is told
+        # the scene takes it up. After the scene the same one-question judge as
+        # beat claims decides whether it was answered. Before the arc's peak the
+        # ask also accepts a real part of the answer; from the peak on it asks for
+        # the answer. Default-mode planning only: plot-first beats bypass stage 1.
+        'loop_payoff': False,
+        # How many overdue questions to push per scene.
+        'loop_payoff_max': 1,
         # Thread registry (Phase 3, interleaving Slice T1): ratio at or above which
         # a beat's plot_threads label maps to an existing thread instead of minting
         # a new one (difflib SequenceMatcher on normalized labels, deterministic,
