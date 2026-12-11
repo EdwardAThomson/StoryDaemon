@@ -363,3 +363,9 @@ five-scene drought. New here: questions were minted faster than one push per
 scene clears, and three pushed plans had the same "forces the captain to
 explain" shape, so a second push per scene and some variety in how the answer
 arrives are the next things to try.
+
+Two per scene with a variety line (`loop_payoff_max: 2`, same premise and
+model): 29 of 36 recorded (81%), none overdue at the last scene, and every
+pushed scene answered at least one of its two. Answers moved from confession to
+things found on the page, but five of eleven pushed plans turned on the same
+tampered chart bundle, so the sameness moved rather than vanished. One run.
