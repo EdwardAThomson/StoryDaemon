@@ -11,13 +11,17 @@ wiring into the tick: nothing in StoryDaemon calls it yet.
   story's records, and returns a plain list of steps.
 - ``run.run_scene`` writes one scene from those steps, one model call per
   step, attaching the minimum every call must see.
+- ``author.author_scene_program`` has the agent write a scene's program to
+  Python's paragraph-mix targets and word budget, checks it, and sends it
+  back once with the problems listed.
 """
 
 from .program import (Entity, Program, ProgramError, Ref, ScenePlan, Step,
                       compile_program)
+from .author import author_scene_program
 from .run import SceneBrief, StoryRecords, run_scene, step_prompt
 
 __all__ = [
     "Entity", "Program", "ProgramError", "Ref", "ScenePlan", "Step",
-    "compile_program", "SceneBrief", "StoryRecords", "run_scene", "step_prompt",
+    "compile_program", "author_scene_program", "SceneBrief", "StoryRecords", "run_scene", "step_prompt",
 ]

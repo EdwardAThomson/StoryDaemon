@@ -323,3 +323,102 @@ def test_empty_twice_raises_so_the_caller_falls_back():
     plan = compile_good().scenes[0]
     with pytest.raises(StoryProgramRunError):
         run_scene(plan, FakeRecords(), BRIEF, lambda p, t: "  ")
+
+
+# ---------------------------------------------------------------- the agent writes it
+
+from novel_agent.story_program import author  # noqa: E402
+
+DESCS = {"C000": "protagonist, female, adult", "C001": "clerk, male, old"}
+
+
+def author_args(**kw):
+    plan = compile_good().scenes[0]
+    args = dict(story_context="## Story\nA harbour town.", number=4,
+                brief="Intention: she confronts the clerk.\nKey change: he is protecting someone.",
+                roster=ROSTER, descriptions=DESCS, targets=TARGETS[4],
+                word_budget=plan.planned_words(), known_scenes=[0, 1, 2, 3])
+    args.update(kw)
+    return args
+
+
+def fenced(src):
+    return f"Here is the program.\n\n```python\n{src}\n```\nDone."
+
+
+def test_author_prompt_carries_ids_targets_and_budget():
+    a = author_args()
+    p = author.build_prompt(a["story_context"], 4, a["brief"], ROSTER, DESCS,
+                            TARGETS[4], 640, [0, 1, 2, 3])
+    assert "- C000: Petronilla Carpenter (protagonist, female, adult, last in scene 3)" in p
+    assert "- C002: Rowland Bosworth [dead]" in p
+    assert "- L004: the old granary [destroyed]" in p
+    assert "- dialog: 3 (anything from 2 to 4)" in p
+    assert "- background: at most 1" in p
+    assert "about 640 words" in p
+    assert "Key change: he is protecting someone." in p
+    assert "Earlier scenes whose facts exist: 0, 1, 2, 3" in p
+
+
+def test_extract_program_from_fence_or_bare():
+    assert author.extract_program(fenced("x = 1")) == "x = 1"
+    assert author.extract_program("```\nx = 2\n```") == "x = 2"
+    assert author.extract_program("  x = 3  ") == "x = 3"
+    assert author.extract_program("") == ""
+
+
+def test_agent_program_accepted_first_time():
+    prompts = []
+    program, report = author.author_scene_program(
+        lambda p: prompts.append(p) or fenced(GOOD), **author_args())
+    assert program is not None and report["accepted"] and report["attempts"] == 1
+    assert program.scenes[0].number == 4 and len(prompts) == 1
+
+
+def test_refused_program_goes_back_once_with_problems_then_accepted():
+    bad = GOOD.replace('dialog(C001, C000, "deflect with a half-truth")',
+                       'dialog(C002, C000, "deflect with a half-truth")')
+    replies = iter([fenced(bad), fenced(GOOD)])
+    prompts = []
+    program, report = author.author_scene_program(
+        lambda p: prompts.append(p) or next(replies), **author_args())
+    assert program is not None and report["attempts"] == 2
+    assert "Your Previous Program Was Refused" in prompts[1]
+    assert "C002 is the speaker but is not in the cast" in prompts[1]
+    assert 'dialog(C002, C000, "deflect' in prompts[1]   # its own program shown back
+
+
+def test_refused_twice_returns_none_so_today_s_path_runs():
+    program, report = author.author_scene_program(
+        lambda p: "I would rather write the scene in prose.", **author_args())
+    assert program is None and report["attempts"] == 2 and not report["accepted"]
+    assert all(report["problems"])
+
+
+def test_drifted_mix_is_sent_back():
+    # the agent ignores the targets and writes all action
+    drift = scene_with(", ".join(f'paragraph("action", C000, "step {i}")' for i in range(7)),
+                       ctx="context(4) + facts(scenes[3])")
+    replies = iter([fenced(drift), fenced(GOOD)])
+    prompts = []
+    program, _ = author.author_scene_program(
+        lambda p: prompts.append(p) or next(replies), **author_args())
+    assert program is not None
+    assert "7 action paragraphs; use 1 to 3" in prompts[1]
+
+
+def test_program_writing_another_scene_is_sent_back():
+    extra = GOOD + '\nscenes[5] = scene([paragraph("action", C000, "x")], L003, context(5), [C000])\n'
+    program, report = author.author_scene_program(lambda p: fenced(extra), **author_args())
+    assert program is None
+    assert "write only scenes[4]" in report["problems"][0][0]
+
+
+def test_unrecorded_name_in_agent_program_is_sent_back():
+    named = GOOD.replace("weighs whether he expected her", "weighs whether Yusuf warned him")
+    replies = iter([fenced(named), fenced(GOOD)])
+    program, report = author.author_scene_program(
+        lambda p: next(replies),
+        **author_args(name_check=lambda t: ["Yusuf"] if "Yusuf" in t else []))
+    assert program is not None and report["attempts"] == 2
+    assert any("'Yusuf'" in p for p in report["problems"][0])
