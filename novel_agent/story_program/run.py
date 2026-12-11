@@ -119,7 +119,7 @@ def step_prompt(plan: ScenePlan, index: int, records: StoryRecords,
     ]
     if brief.rules.strip():
         parts.append(f"## Writing Rules\n\n{brief.rules.strip()}")
-    parts.append(f"## The Cast\n\nOnly these people may be named.\n\n{cast}")
+    parts.append(f"## Cast & Naming\n\nOnly these people may be named.\n\n{cast}")
     parts.append(f"## The Setting\n\n{records.describe(plan.setting)}")
     if scene_context.strip():
         parts.append(f"## What This Scene Knows\n\n{scene_context.strip()}")

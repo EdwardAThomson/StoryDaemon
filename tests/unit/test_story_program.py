@@ -422,3 +422,85 @@ def test_unrecorded_name_in_agent_program_is_sent_back():
         **author_args(name_check=lambda t: ["Yusuf"] if "Yusuf" in t else []))
     assert program is not None and report["attempts"] == 2
     assert any("'Yusuf'" in p for p in report["problems"][0])
+
+
+# ---------------------------------------------------------------- a real novel's records
+
+def _novel(tmp_path):
+    from novel_agent.memory.entities import Character, Location, Scene
+    from novel_agent.memory.entity_status import set_status
+    from novel_agent.memory.manager import MemoryManager
+    mm = MemoryManager(tmp_path)
+    her = Character(id="C000", first_name="Petronilla", family_name="Carpenter",
+                    gender="female", age_group="adult", role="protagonist")
+    her.current_state.physical_state = "left arm in a sling"
+    him = Character(id="C001", first_name="William", family_name="Somerville",
+                    gender="male", age_group="old", role="supporting",
+                    description="the harbour clerk")
+    gone = Character(id="C002", first_name="Rowland", family_name="Bosworth",
+                     gender="male", age_group="adult", role="minor")
+    set_status(gone, "dead", 0, "S000", "he did not rise again")
+    for c in (her, him, gone):
+        mm.save_character(c)
+    mm.save_location(Location(id="L000", name="the harbour office",
+                              description="a narrow room of ledgers"))
+    mm.save_scene(Scene(id="S000", tick=0, title="The Quay", pov_character_id="C000",
+                        summary=["She found the ledger missing a page."],
+                        key_events=["Bosworth drowned at the quay."],
+                        characters_present=["C000", "C002"]))
+    return mm
+
+
+class _Cfg:
+    def get(self, key, default=None):
+        return default
+
+
+def test_roster_and_records_from_a_real_memory(tmp_path):
+    from novel_agent.story_program.records import (MemoryRecords, known_scenes,
+                                                   roster_from_memory)
+    mm = _novel(tmp_path)
+    roster = roster_from_memory(mm)
+    assert roster["C002"].status == "dead" and roster["C000"].last_scene == 0
+    assert roster["C001"].last_scene is None and roster["L000"].kind == "location"
+    assert known_scenes(mm) == [0]
+    rec = MemoryRecords(mm, _Cfg())
+    assert rec.name("C000") == "Petronilla Carpenter" or rec.name("C000").startswith("Petronilla")
+    assert "female, adult" in rec.describe("C000")
+    assert "left arm in a sling" in rec.settled_facts(["C000"])
+    assert "dead" in rec.settled_facts(["C002"])
+    assert "Bosworth drowned at the quay." in rec.facts(0)
+    assert "Bosworth drowned at the quay." in rec.context(1)
+
+
+def test_a_dead_character_is_refused_against_real_records(tmp_path):
+    from novel_agent.story_program.records import known_scenes, roster_from_memory
+    mm = _novel(tmp_path)
+    src = ('scenes[1] = scene([dialog(C002, C000, "warn her")], L000, '
+           'context(1) + facts(scenes[0]), [C000, C002])\n')
+    with pytest.raises(ProgramError) as e:
+        compile_program(src, roster_from_memory(mm), known_scenes=known_scenes(mm))
+    assert any("C002 is dead" in p for p in e.value.problems)
+
+
+def test_whole_path_on_real_records_with_a_fake_writer(tmp_path):
+    from novel_agent.story_program.records import (MemoryRecords, brief_for_scene,
+                                                   known_scenes, roster_from_memory)
+    mm = _novel(tmp_path)
+    src = ('cast = [C000, C001]\n'
+           'plan = [paragraph("action", C000, "climbs to the office"),\n'
+           '        dialog(C001, C000, "send her away"),\n'
+           '        paragraph("thoughts", C000, "sees he is protecting someone", sees=ENDING)]\n'
+           'scenes[1] = scene(plan, L000, context(1) + facts(scenes[0]), cast)\n')
+    program = compile_program(src, roster_from_memory(mm), known_scenes=known_scenes(mm))
+    plan = program.scenes[0]
+    brief = brief_for_scene(mm, _Cfg(), {}, "C000", plan.planned_words(),
+                            intention="She confronts the clerk.",
+                            key_change="He is protecting someone.")
+    seen = []
+    text, _ = run_scene(plan, MemoryRecords(mm, _Cfg()), brief,
+                        lambda p, t: seen.append(p) or "A paragraph.")
+    assert text.count("A paragraph.") == 3
+    assert all("Deep POV only" in p for p in seen)          # the craft rules, every call
+    assert all("left arm in a sling" in p for p in seen)    # her settled facts, every call
+    assert "He is protecting someone." in seen[2] and "He is protecting someone." not in seen[0]
