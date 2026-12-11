@@ -234,7 +234,8 @@ DEFAULT_CONFIG = {
         #   select_surnames: "kind=occupational"        pick surnames in
         #   query: "origin = slavic AND NOT source IN (bible, saint)"
         #                                like an SQL WHERE clause: name, gender, origin, via,
-        #                                root, meaning, source, layer; AND OR NOT ( ) = != IN
+        #                                root, meaning, source, layer, certainty (settled,
+        #                                uncertain, unknown); AND OR NOT ( ) = != IN
         #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
         #   min_pool: 6                  fewer names of a gender than this is refused

@@ -188,3 +188,20 @@ def test_a_query_in_the_novel_settings(data):
         real_names.build_real_bank("real:slavic", data, {"query": "gender = female"})
     with pytest.raises(ValueError, match="not both"):
         real_names.build_real_bank("real:slavic", data, {"query": "origin = slavic", "select": "origin=slavic"})
+
+
+def test_certainty_is_a_query_field():
+    data = real_names.load_real_names(DATA)
+    slavic = next(c for c in data["cultures"] if c["id"] == "slavic")
+
+    def pick(text):
+        q = real_names.parse_query(text, "given")
+        real_names.check_query(q, "given", slavic, data)
+        return {n["name"] for n in real_names.query_names(slavic, None, q, None)[0]}
+
+    doubted = pick("certainty IN (uncertain, unknown)")
+    assert doubted == {"Boris", "Gorislava", "Igor", "Mariya", "Yelena"}
+    settled = pick("certainty = settled")
+    assert "Vladimir" in settled and not settled & doubted
+    with pytest.raises(ValueError, match="certainty"):
+        pick("certainty = sure")

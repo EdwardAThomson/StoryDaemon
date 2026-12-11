@@ -144,9 +144,12 @@ def meets(entry: Dict[str, Any], crit: Dict[str, List[str]], family_ids: set) ->
 # carry queries with the names world-building picks, and the tests replay them.
 # ---------------------------------------------------------------------------
 
+# How sure a name's origin is, recorded by hand in world-building; an entry without one is settled.
+CERTAINTIES = ("settled", "uncertain", "unknown")
+
 QUERY_FIELDS = {
-    "given": ("name", "gender", "origin", "via", "root", "meaning", "source", "layer"),
-    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer"),
+    "given": ("name", "gender", "origin", "via", "root", "meaning", "source", "layer", "certainty"),
+    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer", "certainty"),
 }
 _KEYWORDS = {"and", "or", "not", "in"}
 _KINDS = ("patronymic", "occupational", "locative", "descriptive", "clan", "religious", "other")
@@ -288,6 +291,7 @@ def check_query(q: Dict[str, Any], scope: str, culture: Dict[str, Any], data: Di
         "source": lambda v: v in data["sourceTags"],
         "kind": lambda v: v in _KINDS,
         "layer": lambda v: v in layers,
+        "certainty": lambda v: v in CERTAINTIES,
     }[q["field"]]
     for v in q["values"]:
         if not ok(v):
@@ -305,6 +309,8 @@ def _field_has(field: str, v: str, n: Dict[str, Any]) -> bool:
         return v in (n.get("sources") or [])
     if field == "layer":
         return not n.get("layers") or v in n["layers"]
+    if field == "certainty":
+        return (n.get("certainty") or "settled") == v
     if field == "origin":
         return v in n["origins"] or v in n["originFamilies"]
     if field == "via":
@@ -542,9 +548,11 @@ def allow_list_yaml(data: Dict[str, Any], culture_id: str, layer: Optional[str],
     for n in given:
         src = n.get("sources") or []
         out.append(line(n["name"], f"{shown(n['name'])}{n['gender']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
-                        + (f" · {', '.join(src)}" if src else "")))
+                        + (f" · {', '.join(src)}" if src else "")
+                        + (f" · origin {n['certainty']}" if n.get("certainty") else "")))
     if c["surnameList"]:
         out.append("      surnames:")
         for n in surnames:
-            out.append(line(n["name"], f"{shown(n['name'])}{n['kind']} · {n['from']} {n['roots']}, \"{n['meaning']}\""))
+            out.append(line(n["name"], f"{shown(n['name'])}{n['kind']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
+                            + (f" · origin {n['certainty']}" if n.get("certainty") else "")))
     return "\n".join(out) + "\n"

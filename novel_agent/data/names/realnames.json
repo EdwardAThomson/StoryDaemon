@@ -1083,6 +1083,7 @@
      "from": "Old English",
      "roots": "ēan (sense uncertain) + flǣd 'beauty'",
      "meaning": "uncertain; second element 'beauty'",
+     "certainty": "unknown",
      "note": "queen of Northumbria (b. 626); the first element is disputed",
      "layers": [
       "old"
@@ -1344,6 +1345,7 @@
      "from": "Latin (via Old French)",
      "roots": "Caecilia, from the Roman family name Caecilius",
      "meaning": "of the Caecilii",
+     "certainty": "uncertain",
      "note": "traditionally linked with caecus 'blind'; St Cecilia",
      "layers": [
       "middle"
@@ -1372,6 +1374,7 @@
      "from": "Latin (via Old French)",
      "roots": "Beatrix, associated with beatus 'blessed'",
      "meaning": "blessed",
+     "certainty": "uncertain",
      "note": "perhaps first Viatrix 'traveller', reshaped by beatus",
      "layers": [
       "middle"
@@ -1428,6 +1431,7 @@
      "from": "Germanic (via Norman French)",
      "roots": "uncertain",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "a Norman name whose origin is disputed",
      "layers": [
       "middle"
@@ -1454,6 +1458,7 @@
      "from": "Occitan (via Old French)",
      "roots": "Aliénor, origin uncertain",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Eleanor of Aquitaine (d. 1204); meaning disputed",
      "layers": [
       "middle"
@@ -1508,6 +1513,7 @@
      "from": "Greek (via Latin and Old French)",
      "roots": "Aikaterinē, origin unknown",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "later linked with katharos 'pure'; St Katherine of Alexandria",
      "layers": [
       "middle"
@@ -1686,6 +1692,7 @@
      "from": "Germanic (via Norman French)",
      "roots": "perhaps īd- 'work, labour'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "a Norman name; the root is disputed",
      "layers": [
       "middle"
@@ -2267,6 +2274,7 @@
      "from": "Germanic (via Norman French)",
      "roots": "first element uncertain + fridu 'peace'",
      "meaning": "uncertain; second element 'peace'",
+     "certainty": "unknown",
      "note": "meaning disputed; the first element may be gawia 'territory', walah 'stranger' or gisil 'pledge'",
      "layers": [
       "middle"
@@ -2837,6 +2845,7 @@
      "from": "Old English",
      "roots": "dunn 'dark' (or dūn 'hill') + stān 'stone'",
      "meaning": "dark stone",
+     "certainty": "uncertain",
      "note": "St Dunstan, archbishop of Canterbury (d. 988); the first element is disputed",
      "layers": [
       "old"
@@ -3455,6 +3464,7 @@
      "from": "Breton (via Norman French)",
      "roots": "uncertain",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "brought by the Bretons who came with William; meaning disputed",
      "layers": [
       "middle"
@@ -4583,6 +4593,7 @@
      "from": "Old Norse",
      "roots": "steinn 'stone' + unnr 'wave' (or unna 'to love')",
      "meaning": "stone-wave",
+     "certainty": "uncertain",
      "patronymStem": "Steinunnar",
      "note": "second element disputed: unnr 'wave' or unna 'to love'",
      "plain": "Steinunn",
@@ -4890,6 +4901,7 @@
      "from": "Old Norse",
      "roots": "jór 'horse' + unnr 'wave' (or unna 'to love')",
      "meaning": "horse-wave",
+     "certainty": "uncertain",
      "patronymStem": "Jórunnar",
      "note": "second element disputed, as in Steinunn",
      "plain": "Jorunn",
@@ -4990,6 +5002,7 @@
      "from": "Old Norse",
      "roots": "uncertain",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "patronymStem": "Gyðu",
      "note": "Gyða Þorkelsdóttir, wife of Earl Godwine of Wessex; origin disputed",
      "plain": "Gyda",
@@ -5263,6 +5276,7 @@
      "from": "Old Norse",
      "roots": "Ingi (the god Yngvi-Freyr) + unnr 'wave' (or unna 'to love')",
      "meaning": "Ing's wave",
+     "certainty": "uncertain",
      "patronymStem": "Ingunnar",
      "plain": "Ingunn",
      "plainPatronymStem": "Ingunnar",
@@ -5485,6 +5499,7 @@
      "from": "Old Norse",
      "roots": "rann 'house' + veig 'strength' (or 'drink')",
      "meaning": "house-strength",
+     "certainty": "uncertain",
      "patronymStem": "Rannveigar",
      "note": "second element disputed",
      "plain": "Rannveig",
@@ -5553,6 +5568,7 @@
      "from": "Old Norse",
      "roots": "Þórr (the god) + unnr 'wave' (or unna 'to love')",
      "meaning": "Thor's wave",
+     "certainty": "uncertain",
      "patronymStem": "Þórunnar",
      "plain": "Thorunn",
      "plainPatronymStem": "Thorunnar",
@@ -5676,6 +5692,7 @@
      "from": "Old Norse",
      "roots": "áss 'god' + laug 'betrothed woman' (sense disputed)",
      "meaning": "god-betrothed",
+     "certainty": "uncertain",
      "patronymStem": "Áslaugar",
      "note": "wife of Ragnarr loðbrók in legend; second element disputed",
      "plain": "Aslaug",
@@ -6080,6 +6097,7 @@
      "from": "Old Norse",
      "roots": "ei- 'ever, always' (or einn 'one, alone') + ríkr 'ruler'",
      "meaning": "ever-ruler",
+     "certainty": "uncertain",
      "patronymStem": "Eiríks",
      "note": "first element disputed; Eiríkr inn rauði, who settled Greenland",
      "plain": "Eirikr",
@@ -6261,6 +6279,7 @@
      "from": "Old Norse",
      "roots": "uncertain; perhaps agi 'awe, terror'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "patronymStem": "Egils",
      "note": "Egill Skalla-Grímsson, the poet; meaning disputed",
      "plain": "Egill",
@@ -6288,6 +6307,7 @@
      "from": "Old Norse (from Irish)",
      "roots": "Irish Niall, of uncertain meaning",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "patronymStem": "Njáls",
      "note": "Njáll Þorgeirsson of Njáls saga",
      "plain": "Njall",
@@ -6313,6 +6333,7 @@
      "from": "Old Norse",
      "roots": "kári 'gust of wind' (or kárr 'curly')",
      "meaning": "gust",
+     "certainty": "uncertain",
      "patronymStem": "Kára",
      "note": "Kári Sǫlmundarson of Njáls saga; sense disputed",
      "plain": "Kari",
@@ -6468,6 +6489,7 @@
      "from": "Old Norse",
      "roots": "kol 'coal' + bein 'bone, leg'",
      "meaning": "coal-leg",
+     "certainty": "uncertain",
      "patronymStem": "Kolbeins",
      "note": "the sense of the compound is uncertain",
      "plain": "Kolbeinn",
@@ -6588,6 +6610,7 @@
      "from": "Old Norse",
      "roots": "uncertain; perhaps gretta 'to grimace'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "patronymStem": "Grettis",
      "note": "Grettir Ásmundarson, the outlaw; meaning disputed",
      "plain": "Grettir",
@@ -6615,6 +6638,7 @@
      "from": "Old Norse",
      "roots": "snerra 'onslaught' (or snerrinn 'sharp')",
      "meaning": "onslaught",
+     "certainty": "uncertain",
      "patronymStem": "Snorra",
      "note": "Snorri goði (d. 1031); sense disputed",
      "plain": "Snorri",
@@ -6886,6 +6910,7 @@
      "from": "Old Norse",
      "roots": "gísl 'hostage, pledge' (or gísli 'ray, beam')",
      "meaning": "hostage",
+     "certainty": "uncertain",
      "patronymStem": "Gísla",
      "note": "Gísli Súrsson of Gísla saga; sense disputed",
      "plain": "Gisli",
@@ -6918,6 +6943,7 @@
      "from": "Old Norse",
      "roots": "bǫð 'battle' + friðr 'peace' (contracted)",
      "meaning": "battle-peace",
+     "certainty": "uncertain",
      "patronymStem": "Bárðar",
      "note": "Bárðr Snæfellsáss; the analysis is not certain",
      "plain": "Bardr",
@@ -7070,6 +7096,7 @@
      "from": "Old Norse",
      "roots": "hjalt 'hilt' (or Hjaltland 'Shetland')",
      "meaning": "hilt",
+     "certainty": "uncertain",
      "patronymStem": "Hjalta",
      "note": "Hjalti Skeggjason, who brought Christianity to the Althing",
      "plain": "Hjalti",
@@ -7128,6 +7155,7 @@
      "from": "Old Norse",
      "roots": "ey 'island' (or 'luck') + vindr 'wind' (or Vindr 'Wend')",
      "meaning": "island-wind",
+     "certainty": "uncertain",
      "patronymStem": "Eyvindar",
      "note": "Eyvindr skáldaspillir, poet; both elements disputed",
      "plain": "Eyvindr",
@@ -7229,6 +7257,7 @@
      "from": "Old Norse",
      "roots": "uncertain",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "patronymStem": "Gizurar",
      "note": "Gizurr Ísleifsson, bishop of Iceland (d. 1118)",
      "plain": "Gizurr",
@@ -7571,6 +7600,7 @@
      "from": "Irish",
      "roots": "der 'daughter' + Forgall (a personal name)",
      "meaning": "daughter of Forgall",
+     "certainty": "uncertain",
      "note": "interpretation of the second element disputed; Derbforgaill, whose abduction in 1152 is blamed for the Norman invasion; anglicised Dervla, Dervorgilla",
      "plain": "Dearbhfhorghaill",
      "origins": [
@@ -7646,6 +7676,7 @@
      "from": "Irish",
      "roots": "eithne 'kernel'",
      "meaning": "kernel",
+     "certainty": "uncertain",
      "note": "meaning disputed; anglicised Ena, Annie",
      "plain": "Eithne",
      "origins": [
@@ -7735,6 +7766,7 @@
      "from": "Irish",
      "roots": "possibly grán 'grain'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed (perhaps grán 'grain' or gráin 'terror'); Gráinne Ní Mháille, the 16th-century sea captain; anglicised Grace",
      "plain": "Grainne",
      "origins": [
@@ -7931,6 +7963,7 @@
      "from": "Irish",
      "roots": "possibly Celtic *brig- 'high, noble'",
      "meaning": "perhaps 'high, noble'",
+     "certainty": "uncertain",
      "note": "meaning disputed; Brian Bóruma, high king (d. 1014)",
      "plain": "Brian",
      "origins": [
@@ -7986,6 +8019,7 @@
      "from": "Irish",
      "roots": "possibly nél 'cloud' or a word for 'champion'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; Niall Noígíallach (of the Nine Hostages); anglicised Neil",
      "plain": "Niall",
      "origins": [
@@ -8043,6 +8077,7 @@
      "from": "Irish",
      "roots": "cú (genitive con) 'hound, wolf' + cobar 'desire'",
      "meaning": "lover of hounds",
+     "certainty": "uncertain",
      "note": "meaning disputed; Conchobar mac Nessa of the Ulster Cycle; anglicised Connor",
      "plain": "Conchobhar",
      "origins": [
@@ -8070,6 +8105,7 @@
      "from": "Irish",
      "roots": "possibly corb 'chariot' + mac 'son'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; Cormac mac Airt, legendary high king",
      "plain": "Cormac",
      "origins": [
@@ -8102,6 +8138,7 @@
      "from": "Irish",
      "roots": "possibly dí- 'without' + format 'envy'",
      "meaning": "perhaps 'without envy'",
+     "certainty": "uncertain",
      "note": "meaning disputed; Old Irish Diarmait; anglicised Dermot",
      "plain": "Diarmaid",
      "origins": [
@@ -8166,6 +8203,7 @@
      "from": "Irish",
      "roots": "donn 'brown; noble' + cath 'battle'",
      "meaning": "brown battle, or noble battle",
+     "certainty": "uncertain",
      "note": "Old Irish Donnchad; anglicised Donough, Denis",
      "plain": "Donnchadh",
      "origins": [
@@ -8196,6 +8234,7 @@
      "from": "Irish",
      "roots": "possibly eó 'yew' + -gan 'born'",
      "meaning": "perhaps 'yew-born'",
+     "certainty": "uncertain",
      "note": "meaning disputed; perhaps instead from Latin Eugenius; anglicised Owen, Eugene",
      "plain": "Eoghan",
      "origins": [
@@ -8226,6 +8265,7 @@
      "from": "Irish",
      "roots": "rúad 'red' + rí 'king'",
      "meaning": "red king",
+     "certainty": "uncertain",
      "note": "some derive it instead from Old Norse Hrœrekr; Ruaidrí Ua Conchobair, last high king (d. 1198); anglicised Rory",
      "plain": "Ruaidhri",
      "origins": [
@@ -8547,6 +8587,7 @@
      "from": "Irish",
      "roots": "ó 'descendant' + Ceallaigh, genitive of Ceallach",
      "meaning": "descendant of Cellach",
+     "certainty": "uncertain",
      "note": "the meaning of Cellach is disputed ('bright-headed', 'strife' or 'frequenting churches'); lords of Uí Maine; anglicised O'Kelly",
      "plain": "O Ceallaigh",
      "plainForms": {
@@ -8577,6 +8618,7 @@
      "from": "Irish",
      "roots": "ó 'descendant' + Súilleabháin, genitive of Súilleabhán (from súil 'eye')",
      "meaning": "descendant of Súilleabhán",
+     "certainty": "uncertain",
      "note": "the second element is disputed: 'dark-eyed', 'one-eyed' or 'hawk-eyed'; anglicised O'Sullivan",
      "plain": "O Suilleabhain",
      "plainForms": {
@@ -8887,6 +8929,7 @@
      "from": "Irish",
      "roots": "ó 'descendant' + Cearbhaill, genitive of Cearbhall",
      "meaning": "descendant of Cerball",
+     "certainty": "uncertain",
      "note": "the meaning of Cerball is disputed, perhaps 'hacking (with a sword)'; anglicised O'Carroll",
      "plain": "O Cearbhaill",
      "plainForms": {
@@ -9231,6 +9274,7 @@
      "from": "Welsh",
      "roots": "possibly gwlad 'country, realm'",
      "meaning": "perhaps 'ruler of the land'",
+     "certainty": "uncertain",
      "note": "meaning disputed; some derive it from Latin Claudia; anglicised Gladys",
      "plain": "Gwladus",
      "origins": [
@@ -9375,6 +9419,7 @@
      "from": "Welsh",
      "roots": "usually taken as the Welsh form of Greek Helenē",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; perhaps instead a native Welsh name; Elen Luyddog of the Mabinogion",
      "plain": "Elen",
      "origins": [
@@ -9458,6 +9503,7 @@
      "from": "Welsh (from Greek)",
      "roots": "a Welsh form of Katherine, from Greek Aikaterinē",
      "meaning": "uncertain; long linked to katharos 'pure'",
+     "certainty": "unknown",
      "note": "the Greek name's origin is unknown",
      "plain": "Catrin",
      "origins": [
@@ -9516,6 +9562,7 @@
      "from": "Welsh",
      "roots": "gwen 'white, fair' + sebara 'phantom, magical being'",
      "meaning": "white phantom",
+     "certainty": "uncertain",
      "note": "meaning disputed; cognate with Irish Findabair; Arthur's queen, Guinevere",
      "plain": "Gwenhwyfar",
      "origins": [
@@ -9608,6 +9655,7 @@
      "from": "Welsh",
      "roots": "possibly llyw 'leader' + eilun 'likeness'",
      "meaning": "perhaps 'like a leader'",
+     "certainty": "uncertain",
      "note": "meaning disputed; perhaps from Celtic *Lugubelinos; Llywelyn ap Gruffudd, the last native prince (d. 1282)",
      "plain": "Llywelyn",
      "origins": [
@@ -9638,6 +9686,7 @@
      "from": "Welsh",
      "roots": "Old Welsh Grippiud: uncertain first element (perhaps cryf 'strong') + udd 'lord'",
      "meaning": "perhaps 'strong lord'",
+     "certainty": "uncertain",
      "note": "first element disputed; Gruffudd ap Cynan, king of Gwynedd; anglicised Griffith",
      "plain": "Gruffudd",
      "origins": [
@@ -9693,6 +9742,7 @@
      "from": "Welsh",
      "roots": "possibly Latin Eugenius, from Greek eugenēs 'well-born'",
      "meaning": "perhaps 'well-born'",
+     "certainty": "uncertain",
      "note": "origin disputed; a native Celtic derivation has also been proposed; Owain Glyndŵr",
      "plain": "Owain",
      "origins": [
@@ -9866,6 +9916,7 @@
      "from": "Welsh",
      "roots": "possibly mawr 'great' + udd 'lord'",
      "meaning": "perhaps 'great lord'",
+     "certainty": "uncertain",
      "note": "meaning disputed; the source of Meredith",
      "plain": "Maredudd",
      "origins": [
@@ -9951,6 +10002,7 @@
      "from": "Welsh",
      "roots": "Old Welsh Morcant: possibly môr 'sea' or mawr 'great' + cant 'circle' or 'bright'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed",
      "plain": "Morgan",
      "origins": [
@@ -10094,6 +10146,7 @@
      "from": "Latin",
      "roots": "Iulius (clan name), perhaps from *Iovilios 'of Jove'",
      "meaning": "of the Julian clan",
+     "certainty": "uncertain",
      "note": "meaning disputed; the link to Jove is a common but uncertain suggestion",
      "plain": "Julia",
      "origins": [
@@ -10119,6 +10172,7 @@
      "from": "Latin",
      "roots": "Cornelius (clan name), perhaps from cornu 'horn'",
      "meaning": "of the Cornelian clan",
+     "certainty": "uncertain",
      "note": "meaning disputed; Cornelia, mother of the Gracchi",
      "plain": "Cornelia",
      "origins": [
@@ -10144,6 +10198,7 @@
      "from": "Latin",
      "roots": "Claudius (clan name), from claudus 'lame'",
      "meaning": "of the Claudian clan",
+     "certainty": "uncertain",
      "note": "the derivation from claudus is traditional",
      "plain": "Claudia",
      "origins": [
@@ -10169,6 +10224,7 @@
      "from": "Latin",
      "roots": "Aemilius (clan name), from aemulus 'rival'",
      "meaning": "of the Aemilian clan",
+     "certainty": "uncertain",
      "note": "derivation from aemulus is traditional but uncertain",
      "plain": "Aemilia",
      "origins": [
@@ -10242,6 +10298,7 @@
      "from": "Latin",
      "roots": "Livius (clan name), perhaps from lividus 'bluish, envious'",
      "meaning": "of the Livian clan",
+     "certainty": "uncertain",
      "note": "meaning disputed; perhaps Etruscan. Livia Drusilla, wife of Augustus",
      "plain": "Livia",
      "origins": [
@@ -10316,6 +10373,7 @@
      "from": "Latin",
      "roots": "Iunius (clan name), probably from Iuno 'Juno'",
      "meaning": "of the Junian clan",
+     "certainty": "uncertain",
      "plain": "Junia",
      "origins": [
       "latin"
@@ -10456,6 +10514,7 @@
      "from": "Latin",
      "roots": "Licinius (clan name), from licinus 'with upturned (hair or horns)'",
      "meaning": "of the Licinian clan",
+     "certainty": "uncertain",
      "note": "derivation from licinus is traditional but uncertain",
      "plain": "Licinia",
      "origins": [
@@ -10481,6 +10540,7 @@
      "from": "Latin",
      "roots": "perhaps gaudere 'to rejoice'",
      "meaning": "perhaps 'glad'",
+     "certainty": "uncertain",
      "note": "meaning disputed; perhaps Etruscan. Gaius Julius Caesar",
      "plain": "Gaius",
      "origins": [
@@ -10506,6 +10566,7 @@
      "from": "Latin",
      "roots": "Mars (god of war)",
      "meaning": "of Mars",
+     "certainty": "uncertain",
      "note": "probably from Mars; Marcus Tullius Cicero",
      "plain": "Marcus",
      "origins": [
@@ -10552,6 +10613,7 @@
      "from": "Latin",
      "roots": "perhaps poplus, populus 'people'",
      "meaning": "perhaps 'of the people'",
+     "certainty": "uncertain",
      "note": "meaning disputed",
      "plain": "Publius",
      "origins": [
@@ -10673,6 +10735,7 @@
      "from": "Latin",
      "roots": "unknown",
      "meaning": "unknown",
+     "certainty": "unknown",
      "note": "meaning unknown, perhaps Sabine; Titus Livius (Livy)",
      "plain": "Titus",
      "origins": [
@@ -10692,6 +10755,7 @@
      "from": "Latin",
      "roots": "perhaps naevus 'birthmark'",
      "meaning": "perhaps 'marked with a birthmark'",
+     "certainty": "uncertain",
      "note": "meaning disputed; Gnaeus Pompeius Magnus",
      "plain": "Gnaeus",
      "origins": [
@@ -10717,6 +10781,7 @@
      "from": "Latin",
      "roots": "mane 'morning'",
      "meaning": "born in the morning",
+     "certainty": "uncertain",
      "note": "ancient explanation (Varro); disputed",
      "plain": "Manius",
      "origins": [
@@ -10742,6 +10807,7 @@
      "from": "Latin",
      "roots": "perhaps servare 'to preserve' or servus 'slave'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; Servius Tullius, sixth king of Rome",
      "plain": "Servius",
      "origins": [
@@ -10772,6 +10838,7 @@
      "from": "Latin",
      "roots": "perhaps spurius 'illegitimate'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; probably Etruscan in origin",
      "plain": "Spurius",
      "origins": [
@@ -10821,6 +10888,7 @@
      "from": "Latin",
      "roots": "perhaps numerus 'number' or Numeria (goddess of childbirth)",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; rare outside a few families",
      "plain": "Numerius",
      "origins": [
@@ -10897,6 +10965,7 @@
      "from": "Latin",
      "roots": "perhaps caesaries 'head of hair', caesius 'blue-grey', or caedere 'to cut'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; ancient writers gave all of these",
      "plain": "Caesar",
      "origins": [
@@ -12331,6 +12400,7 @@
      "from": "Hebrew",
      "roots": "miryam, perhaps Egyptian mry 'beloved' or Hebrew mry 'rebellious'",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "meaning disputed; sister of Moses. Mary is the Greek form",
      "plain": "Miriam",
      "origins": [
@@ -12386,6 +12456,7 @@
      "from": "Hebrew",
      "roots": "rivqah, perhaps from a root 'to tie, bind'",
      "meaning": "perhaps 'snare' or 'tied'",
+     "certainty": "uncertain",
      "note": "meaning disputed",
      "plain": "Rebekah",
      "origins": [
@@ -12435,6 +12506,7 @@
      "from": "Hebrew",
      "roots": "le'ah, perhaps 'weary', or Akkadian littu 'cow'",
      "meaning": "perhaps 'weary'",
+     "certainty": "uncertain",
      "note": "meaning disputed",
      "plain": "Leah",
      "origins": [
@@ -12849,6 +12921,7 @@
      "from": "Hebrew",
      "roots": "shemu'el: shem 'name' + el 'God', or shama 'heard' + el 'God'",
      "meaning": "name of God, or God has heard",
+     "certainty": "uncertain",
      "note": "meaning disputed",
      "plain": "Samuel",
      "origins": [
@@ -12995,6 +13068,7 @@
      "from": "Hebrew",
      "roots": "ya'aqov, linked with 'aqev 'heel'",
      "meaning": "heel-holder, supplanter",
+     "certainty": "uncertain",
      "note": "meaning disputed; perhaps 'may God protect'",
      "plain": "Jacob",
      "origins": [
@@ -13401,6 +13475,7 @@
      "from": "Old High German",
      "roots": "gīsal 'pledge, hostage'",
      "meaning": "pledge",
+     "certainty": "uncertain",
      "note": "Charlemagne's sister; meaning sometimes given as 'offshoot', disputed",
      "plain": "Gisela",
      "origins": [
@@ -14531,6 +14606,7 @@
      "from": "Slavic",
      "roots": "goreti 'to burn' (or gore 'grief') + slava 'glory'",
      "meaning": "burning glory",
+     "certainty": "uncertain",
      "note": "The chronicle's byname for Rogneda; first element disputed.",
      "layers": [
       "native"
@@ -14666,6 +14742,7 @@
      "from": "Greek",
      "roots": "Helene, of uncertain origin; perhaps helene 'torch' or linked to selene 'moon'",
      "meaning": "uncertain; perhaps torch",
+     "certainty": "unknown",
      "note": "Meaning disputed. Olga of Kiev's baptismal name.",
      "layers": [
       "baptismal"
@@ -14701,6 +14778,7 @@
      "from": "Hebrew",
      "roots": "Maryam, of uncertain origin",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Meaning disputed; suggestions include 'sea of bitterness', 'rebelliousness', 'wished-for child' and an Egyptian word for 'beloved'.",
      "layers": [
       "baptismal"
@@ -15264,6 +15342,7 @@
      "from": "Old Norse",
      "roots": "Ingvarr: Ing (a god) + a second element of disputed sense, perhaps 'warrior'",
      "meaning": "Ing's warrior",
+     "certainty": "uncertain",
      "note": "Second element disputed. Igor of Kiev; Igor Svyatoslavich of the Lay of Igor's Campaign.",
      "patronymStem": "Igorev",
      "layers": [
@@ -15332,6 +15411,7 @@
      "from": "Bulgar Turkic",
      "roots": "Bogoris, of uncertain origin",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Meaning disputed; perhaps Turkic for 'wolf' or 'small', and later linked by folk etymology to Slavic borisu 'fight'. St Boris, martyred 1015.",
      "patronymStem": "Borisov",
      "layers": [
@@ -16429,6 +16509,7 @@
      "from": "Arabic",
      "roots": "of uncertain origin",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Meaning disputed; perhaps a fragrant plant, perhaps from z-y-n 'to adorn', perhaps related to Zenobia.",
      "plain": "Zaynab",
      "origins": [
@@ -16450,6 +16531,7 @@
      "from": "Hebrew",
      "roots": "Maryam, of uncertain origin",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Meaning disputed. The mother of Jesus, honoured in the Qur'an.",
      "plain": "Maryam",
      "origins": [
@@ -16472,6 +16554,7 @@
      "from": "Arabic",
      "roots": "r-q-y 'to rise, ascend'",
      "meaning": "ascent",
+     "certainty": "uncertain",
      "note": "Meaning not certain; perhaps 'rise, ascent'. A daughter of the Prophet.",
      "plain": "Ruqayya",
      "origins": [
@@ -16499,6 +16582,7 @@
      "from": "Arabic",
      "roots": "s-m-w 'to be high'",
      "meaning": "lofty, eminent",
+     "certainty": "uncertain",
      "note": "Also read as asmāʾ 'names'. Asma bint Abi Bakr.",
      "plain": "Asma",
      "origins": [
@@ -16526,6 +16610,7 @@
      "from": "Arabic",
      "roots": "ḥafṣ 'young lion'",
      "meaning": "young lioness",
+     "certainty": "uncertain",
      "note": "Meaning not certain. Hafsa bint Umar, wife of the Prophet.",
      "plain": "Hafsa",
      "origins": [
@@ -17139,6 +17224,7 @@
      "from": "Hebrew",
      "roots": "Avraham, explained in Genesis as 'father of many'",
      "meaning": "father of many",
+     "certainty": "uncertain",
      "note": "The older form Avram probably meant 'the father is exalted'.",
      "plain": "Ibrahim",
      "origins": [
@@ -17167,6 +17253,7 @@
      "from": "Hebrew",
      "roots": "Aharon, of uncertain origin",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Meaning disputed, perhaps Egyptian. Harun al-Rashid, Abbasid caliph.",
      "plain": "Harun",
      "origins": [
@@ -17915,6 +18002,7 @@
      "from": "Middle Persian",
      "roots": "Humag, from Old Iranian *Humaya-, from hu- 'good' + a disputed second element",
      "meaning": "fortunate",
+     "certainty": "uncertain",
      "note": "Meaning disputed: Benveniste read it 'fortunate', Schmitt 'possessing good thought', Mayrhofer 'with good skills'. Homay Chehrzad, queen in the Shahnameh.",
      "plain": "Homay",
      "origins": [
@@ -18036,6 +18124,7 @@
      "from": "Middle Persian",
      "roots": "rod 'river' (or 'growth', or 'child') + ab 'water, lustre'",
      "meaning": "she of the river water",
+     "certainty": "uncertain",
      "note": "Meaning disputed: Skjærvø 'she of the river water', Davidson 'brightness of stream', or from Avestan raodha 'growth'. Mother of Rostam.",
      "plain": "Rudabeh",
      "origins": [
@@ -18222,6 +18311,7 @@
      "from": "Old Persian",
      "roots": "Kurush, of uncertain origin",
      "meaning": "uncertain",
+     "certainty": "unknown",
      "note": "Meaning disputed; perhaps Elamite rather than Iranian. Cyrus the Great.",
      "plain": "Kurosh",
      "origins": [
@@ -18479,6 +18569,7 @@
      "from": "Middle Persian",
      "roots": "Rodastahm: rod 'growth' + tahm 'strong, brave'",
      "meaning": "grown strong",
+     "certainty": "uncertain",
      "note": "Meaning disputed. The great hero of the Shahnameh.",
      "plain": "Rostam",
      "origins": [
@@ -19499,6 +19590,7 @@
      "from": "Yoruba",
      "roots": "of uncertain analysis",
      "meaning": "born after twins",
+     "certainty": "uncertain",
      "note": "The name of the child born after twins; how the word breaks down is disputed.",
      "plain": "Idowu",
      "origins": [
@@ -20379,6 +20471,7 @@
      "from": "Yoruba",
      "roots": "of uncertain analysis",
      "meaning": "child born face upward",
+     "certainty": "uncertain",
      "note": "A name 'brought from heaven' by the manner of birth. Samuel Ajayi Crowther, first African Anglican bishop.",
      "plain": "Ajayi",
      "origins": [
@@ -25150,6 +25243,88 @@
     "Harun"
    ],
    "surnames": []
+  },
+  {
+   "culture": "irish",
+   "select": {
+    "query": {
+     "given": "certainty = settled",
+     "surnames": "certainty != settled"
+    }
+   },
+   "given": [
+    "Brighid",
+    "Órlaith",
+    "Gormlaith",
+    "Sadhbh",
+    "Mór",
+    "Muirgheal",
+    "Fionnghuala",
+    "Caintighearn",
+    "Béibhinn",
+    "Lasairfhíona",
+    "Meadhbh",
+    "Sorcha",
+    "Bláthnaid",
+    "Domhnall",
+    "Aodh",
+    "Fearghus",
+    "Tadhg",
+    "Colmán",
+    "Cathal",
+    "Lorcán",
+    "Conall"
+   ],
+   "surnames": [
+    "Ó Ceallaigh",
+    "Ó Súilleabháin",
+    "Ó Cearbhaill"
+   ]
+  },
+  {
+   "culture": "latin",
+   "select": {
+    "query": {
+     "given": "certainty = unknown OR certainty = uncertain AND gender = female"
+    }
+   },
+   "given": [
+    "Julia",
+    "Cornelia",
+    "Claudia",
+    "Aemilia",
+    "Livia",
+    "Junia",
+    "Licinia",
+    "Titus",
+    "Servius",
+    "Spurius",
+    "Numerius"
+   ],
+   "surnames": [
+    "Cicero",
+    "Caesar",
+    "Agricola",
+    "Pictor",
+    "Figulus",
+    "Bubulcus",
+    "Rufus",
+    "Brutus",
+    "Cato",
+    "Naso",
+    "Crassus",
+    "Varus",
+    "Balbus",
+    "Calvus",
+    "Longus",
+    "Scaevola",
+    "Strabo",
+    "Lepidus",
+    "Felix",
+    "Severus",
+    "Pulcher",
+    "Flaccus"
+   ]
   }
  ]
 }
