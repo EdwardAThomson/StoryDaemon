@@ -38,7 +38,11 @@ def set_dotted(cfg, key, value):
     node = cfg
     parts = key.split(".")
     for p in parts[:-1]:
-        node = node.setdefault(p, {}) or {}
+        # An empty section ("coherence: {}") is falsy, so "setdefault(...) or {}"
+        # used to swap it for a detached dict and drop the value silently.
+        if not isinstance(node.get(p), dict):
+            node[p] = {}
+        node = node[p]
     node[parts[-1]] = value
 
 

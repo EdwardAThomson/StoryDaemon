@@ -124,6 +124,15 @@ def cast_roster(memory) -> str:
     return "\n".join(lines)
 
 
+def _place_label(memory, location) -> str:
+    """"the harbour office in Corgate" for a place named by its kind; else its name."""
+    try:
+        from ..tools.place_kinds import place_label
+        return place_label(memory, location)
+    except Exception:
+        return getattr(location, "name", "") or ""
+
+
 def location_roster(memory) -> str:
     """Every location as ``L000: Name``, with any terminal status."""
     lines = []
@@ -137,7 +146,7 @@ def location_roster(memory) -> str:
         except Exception:
             loc = None
         if loc:
-            lines.append(f"- {loc.id}: {loc.name}{_status_note(loc)}")
+            lines.append(f"- {loc.id}: {_place_label(memory, loc)}{_status_note(loc)}")
     return "\n".join(lines)
 
 
@@ -152,5 +161,8 @@ def entity_name(memory, entity_id: Optional[str], kind: str) -> str:
         entity = None
     if not entity:
         return str(entity_id)
-    name = getattr(entity, "display_name", None) or getattr(entity, "name", "") or entity_id
+    if kind == "character":
+        name = getattr(entity, "display_name", None) or getattr(entity, "name", "") or entity_id
+    else:
+        name = _place_label(memory, entity) or entity_id
     return f"{name} ({entity_id})"

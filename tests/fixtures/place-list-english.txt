@@ -1,0 +1,12 @@
+# Place allow list for real:english
+# 7 places (cut from 689 for this test). Delete a line to take a place off the list; a place not on it is never drawn.
+# Pass it back with --allow and the same settings; places are matched by any spelling.
+
+[places]
+Acborough       # founded as Ācbyrig, "oak-tree stronghold"
+Acbridge        # founded as Ācbrycg, "oak-tree bridge"
+Acbury          # founded as Ācbyrig, "oak-tree stronghold"
+Acdean          # founded as Ācdenu, "oak-tree valley"
+Acden           # founded as Ācdenu, "oak-tree valley"
+Acdon           # founded as Ācdūn, "oak-tree hill"
+Acey            # founded as Ācēg, "oak-tree island"

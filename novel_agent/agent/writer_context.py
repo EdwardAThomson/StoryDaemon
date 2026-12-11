@@ -7,6 +7,7 @@ from pathlib import Path
 from ..tools.name_generator import NameGenerator
 from ..tools.language_tools import native_speech_from_results, native_speech_section
 from .arc_pressure import arc_pressure_guidance_for_writer, beat_target_is_stale
+from .loop_aging import payoff_writer_lines
 from .language_situation import language_situation, people_of_character, people_of_location
 from ..memory.entity_status import is_unavailable, status_note, status_record
 
@@ -508,9 +509,16 @@ class WriterContextBuilder:
             # reach the prose as a place name.
             return "Unknown Location", "Location to be determined during scene."
         
-        # Format location details
-        details = f"**Name:** {location.name}\n"
+        # Format location details. A room or building named by its kind is
+        # shown with the place it sits in ("the harbour office in Corgate"),
+        # and the writer is told it has no proper name of its own.
+        from ..tools.place_kinds import place_label
+        label = place_label(self.memory, location)
+        details = f"**Name:** {label}\n"
         details += f"**ID:** {location.id}\n\n"
+        if (location.metadata or {}).get("named_by_kind"):
+            details += ("**Naming:** this place has no proper name of its own; "
+                        f"call it {label} or by what it is, never a made-up name.\n\n")
         
         if location.description:
             details += f"**Description:** {location.description}\n\n"
@@ -530,7 +538,7 @@ class WriterContextBuilder:
                         f"It no longer stands as described: show only what remains "
                         f"(ruins, wreckage, a sealed way in).\n\n")
         
-        return location.name, details.strip()
+        return label, details.strip()
     
     def _format_recent_context(self, full_text_count: int = 2, summary_count: int = 3) -> str:
         """Format recent context with full text for immediate scenes.
@@ -668,7 +676,11 @@ class WriterContextBuilder:
             if lore:
                 lines.append("**Facts of the world:**")
                 lines.extend(f"- [{l.lore_type or 'fact'}] {l.content}" for l in lore)
-            loops = self._canon_loops(query, plan)
+            payoff = self._payoff_loops(plan)
+            if payoff:
+                lines.extend(payoff_writer_lines(payoff, plan.get("payoff_phase")))
+            payoff_ids = {l.id for l in payoff}
+            loops = [l for l in self._canon_loops(query, plan) if l.id not in payoff_ids]
             if loops:
                 lines.append("**Unresolved threads this scene may touch** "
                              "(do not resolve one unless this scene's plan resolves it):")
@@ -711,6 +723,18 @@ class WriterContextBuilder:
             picked = _keyword_rank(query, list(active.values()),
                                    lambda l: f"{l.category} {l.content}")[:limit]
         return picked
+
+    def _payoff_loops(self, plan: Dict[str, Any]) -> list:
+        """The open loops the planner pushed as overdue (loop-aging Slice L2b)."""
+        ids = plan.get("payoff_loops") or []
+        if not ids:
+            return []
+        try:
+            by_id = {l.id: l for l in self.memory.load_open_loops()
+                     if getattr(l, "status", "open") == "open"}
+        except Exception:
+            return []
+        return [by_id[i] for i in ids if i in by_id]
 
     def _canon_loops(self, query: str, plan: Dict[str, Any]) -> list:
         limit = self.config.get('generation.writer_canon_loops', 4) or 0
