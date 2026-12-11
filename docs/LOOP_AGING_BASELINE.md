@@ -354,3 +354,12 @@ answer lands in the scene it is pushed in, rather than piling up at the end) plu
 direct judging of the loop it pushed. One run each, one mystery premise, a
 lenient judge; it stays off until an Opus run and a non-mystery premise have
 been read.
+
+Second premise (the 1871 survey brig, same setup): off recorded 7 of 35 (20%)
+with 20 overdue at the last scene; on recorded 21 of 37 (57%) with 7 overdue,
+and 10 of 11 pushes were answered. The re-check again found the unpushed story
+answering its overdue questions late, five of them in one scene after a
+five-scene drought. New here: questions were minted faster than one push per
+scene clears, and three pushed plans had the same "forces the captain to
+explain" shape, so a second push per scene and some variety in how the answer
+arrives are the next things to try.
