@@ -11,6 +11,7 @@ from ..memory.entities import (
     PhysicalTraits, Personality, CurrentState
 )
 from .base import Tool
+from .place_kinds import kind_name, named_by_kind, place_label, within_of
 
 
 class MemorySearchTool(Tool):
@@ -531,11 +532,32 @@ class LocationGenerateTool(Tool):
     def __init__(self, memory_manager: MemoryManager, vector_store: VectorStore, name_generator=None, genre: str = "scifi"):
         super().__init__(
             name="location.generate",
-            description="Create a new location. The canonical proper name is system-generated; supply an optional 'descriptor' common noun (e.g. 'town hall', 'spaceport') plus a description.",
+            description=(
+                "Create a new location. A town, village, ship or other whole place "
+                "gets a system-generated proper name; supply an optional 'descriptor' "
+                "common noun (e.g. 'town', 'spaceport') plus a description. A room or "
+                "building inside a place gives 'within' (that place's id) and a "
+                "'descriptor', and is called by what it is ('the harbour office in "
+                "Corgate'), never given a proper name."
+            ),
             parameters={
                 "descriptor": {
                     "type": "string",
-                    "description": "Optional common-noun type for the place (e.g. 'town hall', 'tavern', 'spaceport'). The proper name is generated.",
+                    "description": (
+                        "Optional common-noun type for the place (e.g. 'town', "
+                        "'tavern', 'harbour office'). Needed with 'within'. A room "
+                        "or office is always named by this, not given a proper name."
+                    ),
+                    "optional": True
+                },
+                "within": {
+                    "type": "string",
+                    "description": (
+                        "Optional exact id (e.g. L003) of an existing location this "
+                        "one is inside: the town a building stands in, the building "
+                        "a room is in. The new location is then named by its "
+                        "descriptor."
+                    ),
                     "optional": True
                 },
                 "description": {
@@ -584,8 +606,14 @@ class LocationGenerateTool(Tool):
                 name: Optional[str] = None,
                 atmosphere: Optional[str] = None,
                 features: Optional[List[str]] = None,
-                affiliation: Optional[str] = None) -> Dict[str, Any]:
+                affiliation: Optional[str] = None,
+                within: Optional[str] = None) -> Dict[str, Any]:
         """Create a new location.
+
+        A location ``within`` another one, or whose descriptor is a part of a
+        building (an office, a room, a cellar), is named by its descriptor and
+        takes no proper name (``tools/place_kinds.py``). A ``within`` id with no
+        record is refused and nothing is saved.
 
         The canonical proper name is system-generated from an optional
         ``descriptor`` common noun. Any ``name`` passed by the LLM is ignored
@@ -599,7 +627,19 @@ class LocationGenerateTool(Tool):
         affiliation = (affiliation or "").strip()
         if affiliation:
             metadata["affiliation"] = affiliation
-        if self.name_generator:
+        within = (within or "").strip()
+        if within:
+            if not self.memory_manager.load_location(within):
+                return {"success": False,
+                        "error": f"within: no location {within!r}; give the exact id of an existing location"}
+            if not kind_name(descriptor):
+                return {"success": False,
+                        "error": "within needs a descriptor, the kind of place it is (e.g. 'harbour office')"}
+            metadata["within"] = within
+        if named_by_kind(descriptor, within):
+            loc_name = kind_name(descriptor)
+            metadata["named_by_kind"] = True
+        elif self.name_generator:
             extra = {"affiliation": affiliation} if affiliation else {}
             place = self.name_generator.generate_place_name(
                 descriptor=descriptor, genre=self.genre, **extra)
@@ -615,10 +655,13 @@ class LocationGenerateTool(Tool):
         else:
             loc_name = (name or descriptor or "Unnamed Location").strip()
 
-        # Dedup against existing locations (case-insensitive)
+        # Dedup against existing locations (case-insensitive). A place named by
+        # its kind is the same place only inside the same place: every town
+        # may have its own harbour office.
         for lid in self.memory_manager.list_locations():
             existing = self.memory_manager.load_location(lid)
-            if existing and (existing.name or "").strip().lower() == loc_name.lower():
+            if (existing and (existing.name or "").strip().lower() == loc_name.lower()
+                    and (not metadata.get("named_by_kind") or within_of(existing) == (within or None))):
                 return {
                     "success": True,
                     "location_id": lid,
@@ -639,11 +682,14 @@ class LocationGenerateTool(Tool):
         self.memory_manager.save_location(location)
         self.vector_store.index_location(location)
 
-        return {
+        result = {
             "success": True,
             "location_id": location_id,
             "name": loc_name
         }
+        if metadata.get("named_by_kind"):
+            result["shown_as"] = place_label(self.memory_manager, location)
+        return result
 
 
 class RelationshipCreateTool(Tool):

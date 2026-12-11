@@ -155,3 +155,83 @@ def test_novel_new_copies_the_list_and_sets_it():
         assert result.exit_code == 1
         assert "no [places] section" in result.output
         assert not list(Path(tmpdir).glob("bad-novel_*"))
+
+
+# ============================================================================
+# Rooms and buildings are called by what they are (2026-12-11)
+# ============================================================================
+
+def _location_tool(tmp, gen):
+    pytest.importorskip("chromadb")
+    from novel_agent.memory.manager import MemoryManager
+    from novel_agent.tools.memory_tools import LocationGenerateTool
+
+    class Vec:
+        def index_location(self, location):
+            pass
+
+    memory = MemoryManager(tmp)
+    return memory, LocationGenerateTool(memory, Vec(), gen, genre="historical")
+
+
+def test_a_room_within_a_town_is_named_by_what_it_is(tmp):
+    from novel_agent.agent.story_context import entity_name, location_roster
+    memory, tool = _location_tool(tmp, NameGenerator(DATA_DIR, places_file=PLACE_LIST))
+    town = tool.execute(description="a port town", descriptor="town")
+    office = tool.execute(description="upstairs over the quay", descriptor="Harbour Office",
+                          within=town["location_id"])
+    assert office["success"] and office["name"] == "harbour office"
+    town_name = memory.load_location(town["location_id"]).name
+    assert office["shown_as"] == f"the harbour office in {town_name}"
+    record = memory.load_location(office["location_id"])
+    assert record.metadata["within"] == town["location_id"]
+    assert record.metadata["named_by_kind"] is True
+    assert f"{office['location_id']}: the harbour office in {town_name}" in location_roster(memory)
+    assert entity_name(memory, office["location_id"], "location").startswith("the harbour office in ")
+    # the room used up no name from the place list: six of seven are still free
+    free = [p for p in LISTED if not tool.name_generator._place_taken(p)]
+    assert len(free) == len(LISTED) - 1
+
+
+def test_every_town_has_its_own_harbour_office(tmp):
+    memory, tool = _location_tool(tmp, NameGenerator(DATA_DIR))
+    a = tool.execute(description="a town", descriptor="town")["location_id"]
+    b = tool.execute(description="another town", descriptor="town")["location_id"]
+    first = tool.execute(description="an office", descriptor="harbour office", within=a)
+    again = tool.execute(description="the same office", descriptor="harbour office", within=a)
+    other = tool.execute(description="an office", descriptor="harbour office", within=b)
+    assert again["duplicate"] and again["location_id"] == first["location_id"]
+    assert other["location_id"] != first["location_id"]
+
+
+def test_a_room_word_never_takes_a_town_name_even_without_within(tmp):
+    memory, tool = _location_tool(tmp, NameGenerator(DATA_DIR))
+    result = tool.execute(description="a back room", descriptor="counting room")
+    assert result["name"] == "counting room"
+    assert result["shown_as"] == "the counting room"
+    # a whole place still gets a proper name
+    town = tool.execute(description="a town", descriptor="town")
+    assert town["name"] != "town" and "shown_as" not in town
+
+
+def test_within_must_be_a_real_location_and_needs_a_descriptor(tmp):
+    memory, tool = _location_tool(tmp, NameGenerator(DATA_DIR))
+    missing = tool.execute(description="an office", descriptor="office", within="L099")
+    assert not missing["success"] and "no location 'L099'" in missing["error"]
+    town = tool.execute(description="a town", descriptor="town")["location_id"]
+    bare = tool.execute(description="somewhere", within=town)
+    assert not bare["success"] and "needs a descriptor" in bare["error"]
+    assert memory.list_locations() == [town]
+
+
+def test_the_writer_is_told_where_the_room_is(tmp):
+    from novel_agent.agent.writer_context import WriterContextBuilder
+    memory, tool = _location_tool(tmp, NameGenerator(DATA_DIR))
+    town = tool.execute(description="a port", descriptor="town")
+    office = tool.execute(description="an office", descriptor="harbour office",
+                          within=town["location_id"])
+    builder = WriterContextBuilder.__new__(WriterContextBuilder)
+    builder.memory = memory
+    label, details = builder._get_location_details(office["location_id"])
+    assert label == f"the harbour office in {town['name']}"
+    assert "**Naming:** this place has no proper name of its own" in details
