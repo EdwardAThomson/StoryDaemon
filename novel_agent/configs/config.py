@@ -237,8 +237,14 @@ DEFAULT_CONFIG = {
         #                                root, meaning, source, layer, certainty (settled,
         #                                uncertain, unknown), parts (pieces it is built from),
         #                                shared (yes/no: another culture has the same name),
-        #                                same (that name's id), starts, ends, length;
-        #                                AND OR NOT ( ) = != IN, and < <= > >= on parts, length
+        #                                same (that name's id), starts, ends, length, and
+        #                                five hand labels: theme (war, rule, faith, nature,
+        #                                animal, kin, virtue, love, wealth, fame, craft, place,
+        #                                body, birth), rank (ruler, noble, common), century
+        #                                (-4 is the 4th century BC), common (common,
+        #                                occasional, rare), today (yes, changed, no);
+        #                                AND OR NOT ( ) = != IN, and < <= > >= on parts,
+        #                                length, century
         #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
         #   min_pool: 6                  fewer names of a gender than this is refused

@@ -149,10 +149,18 @@ CERTAINTIES = ("settled", "uncertain", "unknown")
 
 QUERY_FIELDS = {
     "given": ("name", "gender", "origin", "via", "root", "meaning", "source", "layer", "certainty",
-              "parts", "shared", "same", "starts", "ends", "length"),
-    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer", "certainty", "parts", "starts", "ends", "length"),
+              "parts", "shared", "same", "starts", "ends", "length",
+              "theme", "rank", "century", "common", "today"),
+    "surnames": ("name", "kind", "origin", "via", "root", "meaning", "layer", "certainty", "parts", "starts", "ends", "length",
+                 "theme", "rank", "century", "common", "today"),
 }
-_NUMBER_FIELDS = ("parts", "length")
+# The hand labels' vocabularies, as world-building's types.ts fixes them.
+THEMES = ("war", "rule", "faith", "nature", "animal", "kin", "virtue", "love", "wealth", "fame", "craft",
+          "place", "body", "birth")
+RANKS = ("ruler", "noble", "common")
+COMMONNESS = ("common", "occasional", "rare")
+TODAY = ("yes", "changed", "no")
+_NUMBER_FIELDS = ("parts", "length", "century")
 _COMPARISONS = ("<", "<=", ">", ">=")
 _KEYWORDS = {"and", "or", "not", "in"}
 _KINDS = ("patronymic", "occupational", "locative", "descriptive", "clan", "religious", "other")
@@ -257,7 +265,7 @@ def parse_query(text: str, scope: str) -> Dict[str, Any]:
         if any(sym(c) for c in _COMPARISONS):
             cmp = at()[1]
             if field not in _NUMBER_FIELDS:
-                raise ValueError(f'{cmp} works only on {" and ".join(_NUMBER_FIELDS)}, not on "{t[1]}"')
+                raise ValueError(f'{cmp} works only on {", ".join(_NUMBER_FIELDS)}, not on "{t[1]}"')
             pos[0] += 1
             return {"op": "is", "field": field, "values": [value()], "negated": False, "cmp": cmp}
         negated = False
@@ -306,6 +314,11 @@ def check_query(q: Dict[str, Any], scope: str, culture: Dict[str, Any], data: Di
         "certainty": lambda v: v in CERTAINTIES,
         "parts": lambda v: bool(re.fullmatch(r"\d{1,2}", v)),
         "length": lambda v: bool(re.fullmatch(r"\d{1,2}", v)),
+        "century": lambda v: bool(re.fullmatch(r"-?\d{1,2}", v)) and int(v) != 0,
+        "theme": lambda v: v in THEMES,
+        "rank": lambda v: v in RANKS,
+        "common": lambda v: v in COMMONNESS,
+        "today": lambda v: v in TODAY,
         "shared": lambda v: v in ("yes", "no"),
         "same": lambda v: any(g["id"] == v and any(m["culture"] == culture["id"] for m in g["members"])
                               for g in data.get("sameNames") or []),
@@ -322,13 +335,21 @@ def _letters(s: str) -> str:
     return "".join(ch for ch in s.lower() if ch.isalpha())
 
 
-def _number_of(field: str, n: Dict[str, Any]) -> int:
+def _number_of(field: str, n: Dict[str, Any]) -> Optional[int]:
+    if field == "century":
+        return n.get("century")  # None when none is recorded: it answers no comparison
     return n["partCount"] if field == "parts" else len(_letters(n["plain"]))
 
 
 def _field_has(field: str, v: str, n: Dict[str, Any]) -> bool:
     if field in _NUMBER_FIELDS:
         return _number_of(field, n) == int(v)
+    if field == "theme":
+        return v in (n.get("themes") or [])
+    if field == "rank":
+        return v in (n.get("ranks") or [])
+    if field in ("common", "today"):
+        return n.get(field) == v
     if field == "shared":
         return bool(n.get("same")) == (v == "yes")
     if field == "same":
@@ -373,6 +394,8 @@ def matches_query(q: Dict[str, Any], n: Dict[str, Any]) -> bool:
         return not matches_query(q["arg"], n)
     if q.get("cmp"):
         have, want = _number_of(q["field"], n), int(q["values"][0])
+        if have is None:
+            return False
         return {"<": have < want, "<=": have <= want, ">": have > want, ">=": have >= want}[q["cmp"]]
     hit = any(_field_has(q["field"], v, n) for v in q["values"])
     return not hit if q["negated"] else hit
@@ -558,6 +581,15 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
     }
 
 
+def _label_text(n: Dict[str, Any]) -> str:
+    """An entry's hand labels as a comment, e.g. " · war, rule · ruler · 7 c. · rare · not in use today"."""
+    c = n.get("century")
+    century = "" if c is None else (f"{-c} c. BC" if c < 0 else f"{c} c.")
+    today = {"yes": "in use today", "changed": "in use today in a changed form", "no": "not in use today"}.get(n.get("today"), "")
+    bits = [", ".join(n.get("themes") or []), ", ".join(n.get("ranks") or []), century, n.get("common") or "", today]
+    return "".join(f" · {b}" for b in bits if b)
+
+
 def allow_list_yaml(data: Dict[str, Any], culture_id: str, layer: Optional[str], given, surnames,
                     region: Optional[str] = None) -> str:
     """A ``names.real.allow`` block for config.yaml, each name with its etymology as a comment.
@@ -590,10 +622,10 @@ def allow_list_yaml(data: Dict[str, Any], culture_id: str, layer: Optional[str],
         src = n.get("sources") or []
         out.append(line(n["name"], f"{shown(n['name'])}{n['gender']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
                         + (f" · {', '.join(src)}" if src else "")
-                        + (f" · origin {n['certainty']}" if n.get("certainty") else "")))
+                        + (f" · origin {n['certainty']}" if n.get("certainty") else "") + _label_text(n)))
     if c["surnameList"]:
         out.append("      surnames:")
         for n in surnames:
             out.append(line(n["name"], f"{shown(n['name'])}{n['kind']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
-                            + (f" · origin {n['certainty']}" if n.get("certainty") else "")))
+                            + (f" · origin {n['certainty']}" if n.get("certainty") else "") + _label_text(n)))
     return "\n".join(out) + "\n"

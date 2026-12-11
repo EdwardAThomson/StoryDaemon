@@ -220,8 +220,28 @@ def test_derived_query_fields():
     assert pick("same = mary") == ["Mariya"]
     assert "Yaroslav" in pick("ends = slav AND parts = 2") and "Yaroslava" not in pick("ends = slav")
     assert "Yaroslav" in pick("shared = no") and "Ivan" in pick("shared = yes")
-    with pytest.raises(ValueError, match="works only on parts and length"):
+    with pytest.raises(ValueError, match="works only on parts, length, century"):
         pick("origin < slavic")
     for bad in ("parts = two", "shared = maybe", "same = arthur"):
+        with pytest.raises(ValueError):
+            pick(bad)
+
+
+def test_hand_label_query_fields():
+    data = real_names.load_real_names(DATA)
+    english = next(c for c in data["cultures"] if c["id"] == "english")
+
+    def pick(text, layer=None):
+        q = real_names.parse_query(text, "given")
+        real_names.check_query(q, "given", english, data)
+        return [n["name"] for n in real_names.query_names(english, layer, q, None)[0]]
+
+    assert {"Wulfhere", "Sigeberht"} <= set(pick("theme = war AND rank = ruler AND century <= 7", "old"))
+    assert "Æthelthryth" in pick("today = changed")
+    assert "Wulfrun" in pick("common = rare", "old")
+    yoruba = next(c for c in data["cultures"] if c["id"] == "yoruba")
+    q = real_names.parse_query("century < 19 OR century >= 19", "given")
+    assert len(real_names.query_names(yoruba, None, q, None)[0]) < len(yoruba["given"])
+    for bad in ("theme = battle", "century = 0", "rank = king"):
         with pytest.raises(ValueError):
             pick(bad)
