@@ -30,6 +30,8 @@ def choices(data, culture, layer):
     """What each field can pick, with how many women's, men's and surnames each leaves."""
     given, surnames = real_names.select_names(culture, layer, None, None, set())
     print(f"{culture['name']}{', layer ' + layer if layer else ''}.")
+    for r in culture.get("regions") or []:
+        print(f"  --region {r['id']:<12} {r['name']}")
     for field, key in (("origin", "originFamilies"), ("origin", "origins"), ("via", "viaFamilies"), ("via", "via")):
         tally = Counter()
         for n in given:
@@ -60,6 +62,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--culture", required=True)
     ap.add_argument("--layer")
+    ap.add_argument("--region", help="a region's spelling, e.g. turkey for --culture arabic (see --choices)")
     ap.add_argument("--select", help='given names, e.g. "origin=germanic;source=saint"')
     ap.add_argument("--select-surnames", help='surnames, e.g. "kind=occupational,locative"')
     ap.add_argument("--choices", action="store_true", help="list what each field can pick, then stop")
@@ -74,6 +77,9 @@ def main():
     layers = [l["id"] for l in culture.get("layers") or []]
     if args.layer and args.layer not in layers:
         sys.exit(f"{args.culture} has {'layers ' + ', '.join(layers) if layers else 'no layers'}")
+    regions = [r["id"] for r in culture.get("regions") or []]
+    if args.region and args.region not in regions:
+        sys.exit(f"{args.culture} has {'regions ' + ', '.join(regions) if regions else 'no regional spellings recorded'}")
     if args.choices:
         choices(data, culture, args.layer)
         return
@@ -84,11 +90,12 @@ def main():
         sys.exit(str(e))
     families = {f["id"] for f in data["families"]}
     given, surnames = real_names.select_names(culture, args.layer, gc, sc, families)
-    text = real_names.allow_list_yaml(data, args.culture, args.layer, given, surnames)
+    text = real_names.allow_list_yaml(data, args.culture, args.layer, given, surnames, args.region)
     # Check the list now, so a choice too narrow to name a cast is found before a novel uses it.
     try:
         real_names.build_real_bank(f"real:{args.culture}", data, {
             **({"layer": args.layer} if args.layer else {}),
+            **({"region": args.region} if args.region else {}),
             "allow": {"given": [n["name"] for n in given], "surnames": [n["name"] for n in surnames]},
         })
     except ValueError as e:

@@ -149,7 +149,7 @@ def select_names(culture: Dict[str, Any], layer: Optional[str], given: Optional[
 
 
 def real_settings_from_config(config) -> Dict[str, Any]:
-    """The ``names.real`` block: layer, spelling, select, select_surnames, allow, min_pool."""
+    """The ``names.real`` block: layer, spelling, region, select, select_surnames, allow, min_pool."""
     block = config.get("names.real") or {}
     return dict(block) if isinstance(block, dict) else {}
 
@@ -176,6 +176,12 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
     spelling = settings.get("spelling") or "original"
     if spelling not in ("original", "plain"):
         raise ValueError(f"names.real.spelling is {spelling!r}; expected original or plain.")
+    region_id = settings.get("region") or None
+    regions = {r["id"]: r for r in c.get("regions") or []}
+    if region_id is not None and region_id not in regions:
+        raise ValueError(f"names.real.region is {region_id!r}; {culture_id} has "
+                         f"{'regions ' + ', '.join(regions) if regions else 'no regional spellings recorded'}.")
+    region = regions.get(region_id) if region_id else None
     min_pool = settings.get("min_pool", DEFAULT_MIN_POOL)
     if not isinstance(min_pool, int) or isinstance(min_pool, bool) or min_pool < 1:
         raise ValueError(f"names.real.min_pool is {min_pool!r}; expected a whole number from 1.")
@@ -214,7 +220,15 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
 
     custom = (layers.get(layer) or {}).get("surnames") or c["surnames"] if layer else c["surnames"]
     plain = spelling == "plain"
-    spell = (lambda e: e["plain"]) if plain else (lambda e: e["name"])
+    # A region respells every name after the choice (world-building's test checks it spells all of
+    # them); plain letters, when asked, apply after the region. It is the same people either way.
+    if region:
+        table = region["plainSpellings"] if plain else region["spellings"]
+        spell = lambda e: table[e["name"]]  # noqa: E731
+        respell = lambda x: table.get(x, x)  # noqa: E731
+    else:
+        spell = (lambda e: e["plain"]) if plain else (lambda e: e["name"])  # noqa: E731
+        respell = None
 
     firsts: Dict[str, List[str]] = {"male": [], "female": []}
     for n in given:
@@ -238,7 +252,23 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
     surname_forms = []
     for s in surnames:
         forms = (s.get("plainForms") if plain else s.get("forms")) or {}
+        if respell:
+            forms = {g: respell(f) for g, f in forms.items()}
         surname_forms.append({"name": spell(s), "female": forms.get("female"), "male": forms.get("male")})
+    # Every patronymic whole, a man's and a woman's, by father: a region's own forms where it
+    # writes them whole (cultures built on a stem), else its affixes or the culture's on the father.
+    patronyms = []
+    if custom == "patronymic" and c.get("patronymic"):
+        affixes = (c.get("plainPatronymic") if plain else None) or c["patronymic"]
+        if region and region.get("patronymic"):
+            affixes = (region.get("plainPatronymic") if plain else None) or region["patronymic"]
+        whole = (region.get("plainPatronymics") if plain else region.get("patronymics")) if region else None
+        for n in fathers:
+            if whole:
+                patronyms.append(dict(whole[n["name"]]))
+                continue
+            stem = spell(n) if region else ((n.get("plainPatronymStem") if plain else n.get("patronymStem")) or spell(n))
+            patronyms.append({g: f"{affixes[g].get('prefix', '')}{stem}{affixes[g].get('suffix', '')}" for g in ("male", "female")})
     return {
         "mode": "drawn",
         "_key": f"{REAL_PREFIX}{culture_id}",
@@ -250,44 +280,50 @@ def build_real_bank(bank_key: str, data: Dict[str, Any], settings: Optional[Dict
             "name": c["name"],
             "layer": layer,
             "spelling": spelling,
+            "region": region_id,
             "order": c["order"],
             "custom": custom,
-            "patronymic": (c.get("plainPatronymic") if plain else None) or c.get("patronymic"),
-            "fathers": [
-                ((n.get("plainPatronymStem") if plain else n.get("patronymStem")) or spell(n)) for n in fathers
-            ],
+            "patronyms": patronyms,
             "surnames": surname_forms,
             "given_count": len(given),
         },
     }
 
 
-def allow_list_yaml(data: Dict[str, Any], culture_id: str, layer: Optional[str], given, surnames) -> str:
+def allow_list_yaml(data: Dict[str, Any], culture_id: str, layer: Optional[str], given, surnames,
+                    region: Optional[str] = None) -> str:
     """A ``names.real.allow`` block for config.yaml, each name with its etymology as a comment.
 
-    Delete a line to take a name off the list; a name not on it is never drawn.
+    Delete a line to take a name off the list; a name not on it is never drawn. With a region,
+    the list keeps each name's list spelling (that is what ``allow`` matches) and the comment
+    starts with how the region writes it.
     """
     c = next(c for c in data["cultures"] if c["id"] == culture_id)
+    table = next((r["spellings"] for r in c.get("regions") or [] if r["id"] == region), None) if region else None
+    shown = (lambda n: f"written {table[n]} · " if table and table.get(n, n) != n else "")  # noqa: E731
     width = max([12] + [len(n["name"]) + 6 for n in list(given) + list(surnames)])
 
     def line(name: str, about: str) -> str:
         return f"      - {json.dumps(name, ensure_ascii=False):<{width}}# {about}"
 
     out = [
-        f"# {c['name']}{', layer ' + layer if layer else ''}. Delete a line to take a name off the list.",
+        f"# {c['name']}{', layer ' + layer if layer else ''}{', spelt as in region ' + region if region else ''}."
+        " Delete a line to take a name off the list.",
         "names:",
         f"  person_bank: real:{culture_id}",
         "  real:",
     ]
     if layer:
         out.append(f"    layer: {layer}")
+    if region:
+        out.append(f"    region: {region}")
     out += ["    allow:", "      given:"]
     for n in given:
         src = n.get("sources") or []
-        out.append(line(n["name"], f"{n['gender']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
+        out.append(line(n["name"], f"{shown(n['name'])}{n['gender']} · {n['from']} {n['roots']}, \"{n['meaning']}\""
                         + (f" · {', '.join(src)}" if src else "")))
     if c["surnameList"]:
         out.append("      surnames:")
         for n in surnames:
-            out.append(line(n["name"], f"{n['kind']} · {n['from']} {n['roots']}, \"{n['meaning']}\""))
+            out.append(line(n["name"], f"{shown(n['name'])}{n['kind']} · {n['from']} {n['roots']}, \"{n['meaning']}\""))
     return "\n".join(out) + "\n"

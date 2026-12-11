@@ -228,6 +228,8 @@ DEFAULT_CONFIG = {
         # lists from the world-building repo, data/names/realnames.json). Keys:
         #   layer: old | middle ...      one period of the culture's names
         #   spelling: original | plain   plain writes Aethelflaed for Æthelflæd
+        #   region: turkey | ukraine ... how one place writes the names today
+        #                                (arabic, hebrew, slavic; same people, other letters)
         #   select: "origin=germanic;source=saint"      pick given names in
         #   select_surnames: "kind=occupational"        pick surnames in
         #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it

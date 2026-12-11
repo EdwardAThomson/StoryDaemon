@@ -501,7 +501,7 @@ class NameGenerator:
 
         A surname comes from the list (in a woman's or a man's form where the
         culture has one), a patronymic from a father's name with the
-        culture's affix, and a culture of single names gives no second name.
+        culture's (or the region's) form, and a culture of single names gives no second name.
         """
         firsts = self._firsts(bank, gender)
         if not firsts:
@@ -510,10 +510,8 @@ class NameGenerator:
         first = random.choice(unused or firsts)
         real = bank["real"]
         custom = real["custom"]
-        if custom == "patronymic" and real.get("patronymic") and real.get("fathers"):
-            affix = real["patronymic"]["female" if gender == "female" else "male"]
-            stem = random.choice(real["fathers"])
-            return first, f"{affix.get('prefix', '')}{stem}{affix.get('suffix', '')}"
+        if custom == "patronymic" and real.get("patronyms"):
+            return first, random.choice(real["patronyms"])["female" if gender == "female" else "male"]
         if custom == "list" and real.get("surnames"):
             s = random.choice(real["surnames"])
             return first, s.get(gender) or s["name"]

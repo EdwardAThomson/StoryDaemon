@@ -4158,7 +4158,8 @@
       }
      ]
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "norse",
@@ -7464,7 +7465,8 @@
       }
      ]
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "irish",
@@ -9111,7 +9113,8 @@
       }
      ]
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "welsh",
@@ -10073,7 +10076,8 @@
      "sources": []
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": []
   },
   {
    "id": "latin",
@@ -11392,7 +11396,8 @@
       }
      ]
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "greek",
@@ -12291,7 +12296,8 @@
      ]
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": []
   },
   {
    "id": "hebrew",
@@ -13177,7 +13183,82 @@
      "sources": []
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": [
+    {
+     "id": "israel",
+     "name": "Israel",
+     "about": "Modern Hebrew forms in the English letters Israelis use (Rivka for Rebekah, Yitzhak for Isaac); the list's own spellings are the English Bible's.",
+     "spellings": {
+      "Miriam": "Miriam",
+      "Sarah": "Sara",
+      "Rebekah": "Rivka",
+      "Rachel": "Rachel",
+      "Leah": "Lea",
+      "Hannah": "Hana",
+      "Deborah": "Dvora",
+      "Tamar": "Tamar",
+      "Abigail": "Avigail",
+      "Judith": "Yehudit",
+      "Hadassah": "Hadassa",
+      "Elisheba": "Elisheva",
+      "Naomi": "Naomi",
+      "Zipporah": "Tzipora",
+      "Susanna": "Shoshana",
+      "Salome": "Shlomit",
+      "David": "David",
+      "Solomon": "Shlomo",
+      "Jonathan": "Yonatan",
+      "Nathan": "Natan",
+      "Samuel": "Shmuel",
+      "Joseph": "Yosef",
+      "Benjamin": "Binyamin",
+      "Daniel": "Daniel",
+      "Isaac": "Yitzhak",
+      "Jacob": "Yaakov",
+      "Eleazar": "Elazar",
+      "Judah": "Yehuda",
+      "Simeon": "Shimon",
+      "Mattathias": "Matityahu",
+      "Joshua": "Yehoshua",
+      "Elijah": "Eliyahu"
+     },
+     "plainSpellings": {
+      "Miriam": "Miriam",
+      "Sarah": "Sara",
+      "Rebekah": "Rivka",
+      "Rachel": "Rachel",
+      "Leah": "Lea",
+      "Hannah": "Hana",
+      "Deborah": "Dvora",
+      "Tamar": "Tamar",
+      "Abigail": "Avigail",
+      "Judith": "Yehudit",
+      "Hadassah": "Hadassa",
+      "Elisheba": "Elisheva",
+      "Naomi": "Naomi",
+      "Zipporah": "Tzipora",
+      "Susanna": "Shoshana",
+      "Salome": "Shlomit",
+      "David": "David",
+      "Solomon": "Shlomo",
+      "Jonathan": "Yonatan",
+      "Nathan": "Natan",
+      "Samuel": "Shmuel",
+      "Joseph": "Yosef",
+      "Benjamin": "Binyamin",
+      "Daniel": "Daniel",
+      "Isaac": "Yitzhak",
+      "Jacob": "Yaakov",
+      "Eleazar": "Elazar",
+      "Judah": "Yehuda",
+      "Simeon": "Shimon",
+      "Mattathias": "Matityahu",
+      "Joshua": "Yehoshua",
+      "Elijah": "Eliyahu"
+     }
+    }
+   ]
   },
   {
    "id": "germanic",
@@ -14139,7 +14220,8 @@
      "sources": []
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": []
   },
   {
    "id": "slavic",
@@ -15660,7 +15742,579 @@
      ]
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": [
+    {
+     "id": "ukraine",
+     "name": "Ukraine",
+     "about": "Ukrainian forms in Ukraine's official Latin letters (Volodymyr, Olha, Hanna for Anna), with Ukrainian patronymics (Ivanovych, Ivanivna); the list's own spellings are Russian.",
+     "spellings": {
+      "Olga": "Olha",
+      "Lyudmila": "Liudmyla",
+      "Yaroslava": "Yaroslava",
+      "Predslava": "Peredslava",
+      "Vysheslava": "Vysheslava",
+      "Verkhuslava": "Verkhuslava",
+      "Rostislava": "Rostyslava",
+      "Dobronega": "Dobroneha",
+      "Gorislava": "Horyslava",
+      "Dobrodeya": "Dobrodiia",
+      "Rogneda": "Rohnida",
+      "Anna": "Hanna",
+      "Yelena": "Olena",
+      "Mariya": "Mariia",
+      "Marfa": "Marta",
+      "Yevpraksiya": "Yevpraksiia",
+      "Yefrosinya": "Yefrosyniia",
+      "Yevdokiya": "Yevdokiia",
+      "Irina": "Iryna",
+      "Agafya": "Ahafiia",
+      "Feodosiya": "Feodosiia",
+      "Vladimir": "Volodymyr",
+      "Yaroslav": "Yaroslav",
+      "Svyatoslav": "Sviatoslav",
+      "Mstislav": "Mstyslav",
+      "Vsevolod": "Vsevolod",
+      "Yaropolk": "Yaropolk",
+      "Izyaslav": "Iziaslav",
+      "Rostislav": "Rostyslav",
+      "Oleg": "Oleh",
+      "Igor": "Ihor",
+      "Gleb": "Hlib",
+      "Boris": "Borys",
+      "Ivan": "Ivan",
+      "Vasiliy": "Vasyl",
+      "Dmitriy": "Dmytro",
+      "Andrey": "Andrii",
+      "Fyodor": "Fedir",
+      "Yuriy": "Yurii",
+      "Daniil": "Danylo",
+      "Mikhail": "Mykhailo",
+      "Pyotr": "Petro",
+      "Konstantin": "Kostiantyn",
+      "Grigoriy": "Hryhorii"
+     },
+     "patronymics": {
+      "Vladimir": {
+       "male": "Volodymyrovych",
+       "female": "Volodymyrivna"
+      },
+      "Yaroslav": {
+       "male": "Yaroslavovych",
+       "female": "Yaroslavivna"
+      },
+      "Svyatoslav": {
+       "male": "Sviatoslavovych",
+       "female": "Sviatoslavivna"
+      },
+      "Mstislav": {
+       "male": "Mstyslavovych",
+       "female": "Mstyslavivna"
+      },
+      "Vsevolod": {
+       "male": "Vsevolodovych",
+       "female": "Vsevolodivna"
+      },
+      "Yaropolk": {
+       "male": "Yaropolkovych",
+       "female": "Yaropolkivna"
+      },
+      "Izyaslav": {
+       "male": "Iziaslavovych",
+       "female": "Iziaslavivna"
+      },
+      "Rostislav": {
+       "male": "Rostyslavovych",
+       "female": "Rostyslavivna"
+      },
+      "Oleg": {
+       "male": "Olehovych",
+       "female": "Olehivna"
+      },
+      "Igor": {
+       "male": "Ihorovych",
+       "female": "Ihorivna"
+      },
+      "Gleb": {
+       "male": "Hlibovych",
+       "female": "Hlibivna"
+      },
+      "Boris": {
+       "male": "Borysovych",
+       "female": "Borysivna"
+      },
+      "Ivan": {
+       "male": "Ivanovych",
+       "female": "Ivanivna"
+      },
+      "Vasiliy": {
+       "male": "Vasylovych",
+       "female": "Vasylivna"
+      },
+      "Dmitriy": {
+       "male": "Dmytrovych",
+       "female": "Dmytrivna"
+      },
+      "Andrey": {
+       "male": "Andriiovych",
+       "female": "Andriivna"
+      },
+      "Fyodor": {
+       "male": "Fedorovych",
+       "female": "Fedorivna"
+      },
+      "Yuriy": {
+       "male": "Yuriiovych",
+       "female": "Yuriivna"
+      },
+      "Daniil": {
+       "male": "Danylovych",
+       "female": "Danylivna"
+      },
+      "Mikhail": {
+       "male": "Mykhailovych",
+       "female": "Mykhailivna"
+      },
+      "Pyotr": {
+       "male": "Petrovych",
+       "female": "Petrivna"
+      },
+      "Konstantin": {
+       "male": "Kostiantynovych",
+       "female": "Kostiantynivna"
+      },
+      "Grigoriy": {
+       "male": "Hryhorovych",
+       "female": "Hryhorivna"
+      }
+     },
+     "plainSpellings": {
+      "Olga": "Olha",
+      "Lyudmila": "Liudmyla",
+      "Yaroslava": "Yaroslava",
+      "Predslava": "Peredslava",
+      "Vysheslava": "Vysheslava",
+      "Verkhuslava": "Verkhuslava",
+      "Rostislava": "Rostyslava",
+      "Dobronega": "Dobroneha",
+      "Gorislava": "Horyslava",
+      "Dobrodeya": "Dobrodiia",
+      "Rogneda": "Rohnida",
+      "Anna": "Hanna",
+      "Yelena": "Olena",
+      "Mariya": "Mariia",
+      "Marfa": "Marta",
+      "Yevpraksiya": "Yevpraksiia",
+      "Yefrosinya": "Yefrosyniia",
+      "Yevdokiya": "Yevdokiia",
+      "Irina": "Iryna",
+      "Agafya": "Ahafiia",
+      "Feodosiya": "Feodosiia",
+      "Vladimir": "Volodymyr",
+      "Yaroslav": "Yaroslav",
+      "Svyatoslav": "Sviatoslav",
+      "Mstislav": "Mstyslav",
+      "Vsevolod": "Vsevolod",
+      "Yaropolk": "Yaropolk",
+      "Izyaslav": "Iziaslav",
+      "Rostislav": "Rostyslav",
+      "Oleg": "Oleh",
+      "Igor": "Ihor",
+      "Gleb": "Hlib",
+      "Boris": "Borys",
+      "Ivan": "Ivan",
+      "Vasiliy": "Vasyl",
+      "Dmitriy": "Dmytro",
+      "Andrey": "Andrii",
+      "Fyodor": "Fedir",
+      "Yuriy": "Yurii",
+      "Daniil": "Danylo",
+      "Mikhail": "Mykhailo",
+      "Pyotr": "Petro",
+      "Konstantin": "Kostiantyn",
+      "Grigoriy": "Hryhorii"
+     },
+     "plainPatronymics": {
+      "Vladimir": {
+       "male": "Volodymyrovych",
+       "female": "Volodymyrivna"
+      },
+      "Yaroslav": {
+       "male": "Yaroslavovych",
+       "female": "Yaroslavivna"
+      },
+      "Svyatoslav": {
+       "male": "Sviatoslavovych",
+       "female": "Sviatoslavivna"
+      },
+      "Mstislav": {
+       "male": "Mstyslavovych",
+       "female": "Mstyslavivna"
+      },
+      "Vsevolod": {
+       "male": "Vsevolodovych",
+       "female": "Vsevolodivna"
+      },
+      "Yaropolk": {
+       "male": "Yaropolkovych",
+       "female": "Yaropolkivna"
+      },
+      "Izyaslav": {
+       "male": "Iziaslavovych",
+       "female": "Iziaslavivna"
+      },
+      "Rostislav": {
+       "male": "Rostyslavovych",
+       "female": "Rostyslavivna"
+      },
+      "Oleg": {
+       "male": "Olehovych",
+       "female": "Olehivna"
+      },
+      "Igor": {
+       "male": "Ihorovych",
+       "female": "Ihorivna"
+      },
+      "Gleb": {
+       "male": "Hlibovych",
+       "female": "Hlibivna"
+      },
+      "Boris": {
+       "male": "Borysovych",
+       "female": "Borysivna"
+      },
+      "Ivan": {
+       "male": "Ivanovych",
+       "female": "Ivanivna"
+      },
+      "Vasiliy": {
+       "male": "Vasylovych",
+       "female": "Vasylivna"
+      },
+      "Dmitriy": {
+       "male": "Dmytrovych",
+       "female": "Dmytrivna"
+      },
+      "Andrey": {
+       "male": "Andriiovych",
+       "female": "Andriivna"
+      },
+      "Fyodor": {
+       "male": "Fedorovych",
+       "female": "Fedorivna"
+      },
+      "Yuriy": {
+       "male": "Yuriiovych",
+       "female": "Yuriivna"
+      },
+      "Daniil": {
+       "male": "Danylovych",
+       "female": "Danylivna"
+      },
+      "Mikhail": {
+       "male": "Mykhailovych",
+       "female": "Mykhailivna"
+      },
+      "Pyotr": {
+       "male": "Petrovych",
+       "female": "Petrivna"
+      },
+      "Konstantin": {
+       "male": "Kostiantynovych",
+       "female": "Kostiantynivna"
+      },
+      "Grigoriy": {
+       "male": "Hryhorovych",
+       "female": "Hryhorivna"
+      }
+     }
+    },
+    {
+     "id": "poland",
+     "name": "Poland",
+     "about": "Polish forms (Włodzimierz, Jan for Ivan, Jerzy for Yuriy), with the old Polish -owicz for a son and -ówna for a daughter, which survive as surnames; the forms for the old princely names, and Jurewicz and Bazylewicz, are mine and need a check.",
+     "spellings": {
+      "Olga": "Olga",
+      "Lyudmila": "Ludmiła",
+      "Yaroslava": "Jarosława",
+      "Predslava": "Przedsława",
+      "Vysheslava": "Wyszesława",
+      "Verkhuslava": "Wierzchosława",
+      "Rostislava": "Rościsława",
+      "Dobronega": "Dobroniega",
+      "Gorislava": "Gorzysława",
+      "Dobrodeya": "Dobrodzieja",
+      "Rogneda": "Rogneda",
+      "Anna": "Anna",
+      "Yelena": "Helena",
+      "Mariya": "Maria",
+      "Marfa": "Marta",
+      "Yevpraksiya": "Eupraksja",
+      "Yefrosinya": "Eufrozyna",
+      "Yevdokiya": "Eudoksja",
+      "Irina": "Irena",
+      "Agafya": "Agata",
+      "Feodosiya": "Teodozja",
+      "Vladimir": "Włodzimierz",
+      "Yaroslav": "Jarosław",
+      "Svyatoslav": "Świętosław",
+      "Mstislav": "Mścisław",
+      "Vsevolod": "Wszewłod",
+      "Yaropolk": "Jaropełk",
+      "Izyaslav": "Izjasław",
+      "Rostislav": "Rościsław",
+      "Oleg": "Oleg",
+      "Igor": "Igor",
+      "Gleb": "Gleb",
+      "Boris": "Borys",
+      "Ivan": "Jan",
+      "Vasiliy": "Bazyli",
+      "Dmitriy": "Dymitr",
+      "Andrey": "Andrzej",
+      "Fyodor": "Teodor",
+      "Yuriy": "Jerzy",
+      "Daniil": "Daniel",
+      "Mikhail": "Michał",
+      "Pyotr": "Piotr",
+      "Konstantin": "Konstanty",
+      "Grigoriy": "Grzegorz"
+     },
+     "patronymics": {
+      "Vladimir": {
+       "male": "Włodzimierzowicz",
+       "female": "Włodzimierzówna"
+      },
+      "Yaroslav": {
+       "male": "Jarosławowicz",
+       "female": "Jarosławówna"
+      },
+      "Svyatoslav": {
+       "male": "Świętosławowicz",
+       "female": "Świętosławówna"
+      },
+      "Mstislav": {
+       "male": "Mścisławowicz",
+       "female": "Mścisławówna"
+      },
+      "Vsevolod": {
+       "male": "Wszewłodowicz",
+       "female": "Wszewłodówna"
+      },
+      "Yaropolk": {
+       "male": "Jaropełkowicz",
+       "female": "Jaropełkówna"
+      },
+      "Izyaslav": {
+       "male": "Izjasławowicz",
+       "female": "Izjasławówna"
+      },
+      "Rostislav": {
+       "male": "Rościsławowicz",
+       "female": "Rościsławówna"
+      },
+      "Oleg": {
+       "male": "Olegowicz",
+       "female": "Olegówna"
+      },
+      "Igor": {
+       "male": "Igorowicz",
+       "female": "Igorówna"
+      },
+      "Gleb": {
+       "male": "Glebowicz",
+       "female": "Glebówna"
+      },
+      "Boris": {
+       "male": "Borysowicz",
+       "female": "Borysówna"
+      },
+      "Ivan": {
+       "male": "Janowicz",
+       "female": "Janówna"
+      },
+      "Vasiliy": {
+       "male": "Bazylewicz",
+       "female": "Bazylówna"
+      },
+      "Dmitriy": {
+       "male": "Dymitrowicz",
+       "female": "Dymitrówna"
+      },
+      "Andrey": {
+       "male": "Andrzejewicz",
+       "female": "Andrzejówna"
+      },
+      "Fyodor": {
+       "male": "Teodorowicz",
+       "female": "Teodorówna"
+      },
+      "Yuriy": {
+       "male": "Jurewicz",
+       "female": "Jurówna"
+      },
+      "Daniil": {
+       "male": "Danielewicz",
+       "female": "Danielówna"
+      },
+      "Mikhail": {
+       "male": "Michałowicz",
+       "female": "Michałówna"
+      },
+      "Pyotr": {
+       "male": "Piotrowicz",
+       "female": "Piotrówna"
+      },
+      "Konstantin": {
+       "male": "Konstantynowicz",
+       "female": "Konstantynówna"
+      },
+      "Grigoriy": {
+       "male": "Grzegorzewicz",
+       "female": "Grzegorzówna"
+      }
+     },
+     "plainSpellings": {
+      "Olga": "Olga",
+      "Lyudmila": "Ludmila",
+      "Yaroslava": "Jaroslawa",
+      "Predslava": "Przedslawa",
+      "Vysheslava": "Wyszeslawa",
+      "Verkhuslava": "Wierzchoslawa",
+      "Rostislava": "Roscislawa",
+      "Dobronega": "Dobroniega",
+      "Gorislava": "Gorzyslawa",
+      "Dobrodeya": "Dobrodzieja",
+      "Rogneda": "Rogneda",
+      "Anna": "Anna",
+      "Yelena": "Helena",
+      "Mariya": "Maria",
+      "Marfa": "Marta",
+      "Yevpraksiya": "Eupraksja",
+      "Yefrosinya": "Eufrozyna",
+      "Yevdokiya": "Eudoksja",
+      "Irina": "Irena",
+      "Agafya": "Agata",
+      "Feodosiya": "Teodozja",
+      "Vladimir": "Wlodzimierz",
+      "Yaroslav": "Jaroslaw",
+      "Svyatoslav": "Swietoslaw",
+      "Mstislav": "Mscislaw",
+      "Vsevolod": "Wszewlod",
+      "Yaropolk": "Jaropelk",
+      "Izyaslav": "Izjaslaw",
+      "Rostislav": "Roscislaw",
+      "Oleg": "Oleg",
+      "Igor": "Igor",
+      "Gleb": "Gleb",
+      "Boris": "Borys",
+      "Ivan": "Jan",
+      "Vasiliy": "Bazyli",
+      "Dmitriy": "Dymitr",
+      "Andrey": "Andrzej",
+      "Fyodor": "Teodor",
+      "Yuriy": "Jerzy",
+      "Daniil": "Daniel",
+      "Mikhail": "Michal",
+      "Pyotr": "Piotr",
+      "Konstantin": "Konstanty",
+      "Grigoriy": "Grzegorz"
+     },
+     "plainPatronymics": {
+      "Vladimir": {
+       "male": "Wlodzimierzowicz",
+       "female": "Wlodzimierzowna"
+      },
+      "Yaroslav": {
+       "male": "Jaroslawowicz",
+       "female": "Jaroslawowna"
+      },
+      "Svyatoslav": {
+       "male": "Swietoslawowicz",
+       "female": "Swietoslawowna"
+      },
+      "Mstislav": {
+       "male": "Mscislawowicz",
+       "female": "Mscislawowna"
+      },
+      "Vsevolod": {
+       "male": "Wszewlodowicz",
+       "female": "Wszewlodowna"
+      },
+      "Yaropolk": {
+       "male": "Jaropelkowicz",
+       "female": "Jaropelkowna"
+      },
+      "Izyaslav": {
+       "male": "Izjaslawowicz",
+       "female": "Izjaslawowna"
+      },
+      "Rostislav": {
+       "male": "Roscislawowicz",
+       "female": "Roscislawowna"
+      },
+      "Oleg": {
+       "male": "Olegowicz",
+       "female": "Olegowna"
+      },
+      "Igor": {
+       "male": "Igorowicz",
+       "female": "Igorowna"
+      },
+      "Gleb": {
+       "male": "Glebowicz",
+       "female": "Glebowna"
+      },
+      "Boris": {
+       "male": "Borysowicz",
+       "female": "Borysowna"
+      },
+      "Ivan": {
+       "male": "Janowicz",
+       "female": "Janowna"
+      },
+      "Vasiliy": {
+       "male": "Bazylewicz",
+       "female": "Bazylowna"
+      },
+      "Dmitriy": {
+       "male": "Dymitrowicz",
+       "female": "Dymitrowna"
+      },
+      "Andrey": {
+       "male": "Andrzejewicz",
+       "female": "Andrzejowna"
+      },
+      "Fyodor": {
+       "male": "Teodorowicz",
+       "female": "Teodorowna"
+      },
+      "Yuriy": {
+       "male": "Jurewicz",
+       "female": "Jurowna"
+      },
+      "Daniil": {
+       "male": "Danielewicz",
+       "female": "Danielowna"
+      },
+      "Mikhail": {
+       "male": "Michalowicz",
+       "female": "Michalowna"
+      },
+      "Pyotr": {
+       "male": "Piotrowicz",
+       "female": "Piotrowna"
+      },
+      "Konstantin": {
+       "male": "Konstantynowicz",
+       "female": "Konstantynowna"
+      },
+      "Grigoriy": {
+       "male": "Grzegorzewicz",
+       "female": "Grzegorzowna"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "arabic",
@@ -16530,7 +17184,511 @@
      ]
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": [
+    {
+     "id": "turkey",
+     "name": "Turkey",
+     "about": "Modern Turkish spelling, the forms Turks bear today; the Ottoman registers wrote a father's name with bin and binti.",
+     "spellings": {
+      "Khadija": "Hatice",
+      "Fatima": "Fatma",
+      "Aisha": "Ayşe",
+      "Zaynab": "Zeynep",
+      "Maryam": "Meryem",
+      "Ruqayya": "Rukiye",
+      "Asma": "Esma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sevde",
+      "Safiyya": "Safiye",
+      "Amina": "Emine",
+      "Halima": "Halime",
+      "Rabia": "Rabia",
+      "Layla": "Leyla",
+      "Maymuna": "Meymune",
+      "Salma": "Selma",
+      "Muhammad": "Mehmet",
+      "Ahmad": "Ahmet",
+      "Ali": "Ali",
+      "Umar": "Ömer",
+      "Hasan": "Hasan",
+      "Husayn": "Hüseyin",
+      "Khalid": "Halit",
+      "Abdallah": "Abdullah",
+      "Zayd": "Zeyd",
+      "Jafar": "Cafer",
+      "Abbas": "Abbas",
+      "Tariq": "Tarık",
+      "Salim": "Selim",
+      "Yusuf": "Yusuf",
+      "Ibrahim": "İbrahim",
+      "Harun": "Harun"
+     },
+     "patronymic": {
+      "male": {
+       "prefix": "bin "
+      },
+      "female": {
+       "prefix": "binti "
+      }
+     },
+     "plainSpellings": {
+      "Khadija": "Hatice",
+      "Fatima": "Fatma",
+      "Aisha": "Ayse",
+      "Zaynab": "Zeynep",
+      "Maryam": "Meryem",
+      "Ruqayya": "Rukiye",
+      "Asma": "Esma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sevde",
+      "Safiyya": "Safiye",
+      "Amina": "Emine",
+      "Halima": "Halime",
+      "Rabia": "Rabia",
+      "Layla": "Leyla",
+      "Maymuna": "Meymune",
+      "Salma": "Selma",
+      "Muhammad": "Mehmet",
+      "Ahmad": "Ahmet",
+      "Ali": "Ali",
+      "Umar": "Omer",
+      "Hasan": "Hasan",
+      "Husayn": "Huseyin",
+      "Khalid": "Halit",
+      "Abdallah": "Abdullah",
+      "Zayd": "Zeyd",
+      "Jafar": "Cafer",
+      "Abbas": "Abbas",
+      "Tariq": "Tarik",
+      "Salim": "Selim",
+      "Yusuf": "Yusuf",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Harun"
+     },
+     "plainPatronymic": {
+      "male": {
+       "prefix": "bin "
+      },
+      "female": {
+       "prefix": "binti "
+      }
+     }
+    },
+    {
+     "id": "egypt",
+     "name": "Egypt",
+     "about": "The English-letter spellings usual in Egypt, which write g for j (Gaafar, Khadiga); a person's names are chained with no ibn or bint (Mohamed Ahmed).",
+     "spellings": {
+      "Khadija": "Khadiga",
+      "Fatima": "Fatma",
+      "Aisha": "Aisha",
+      "Zaynab": "Zeinab",
+      "Maryam": "Mariam",
+      "Ruqayya": "Roqaya",
+      "Asma": "Asmaa",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sawda",
+      "Safiyya": "Safeya",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabea",
+      "Layla": "Laila",
+      "Maymuna": "Maimouna",
+      "Salma": "Salma",
+      "Muhammad": "Mohamed",
+      "Ahmad": "Ahmed",
+      "Ali": "Aly",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hussein",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdallah",
+      "Zayd": "Zeid",
+      "Jafar": "Gaafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tarek",
+      "Salim": "Salim",
+      "Yusuf": "Youssef",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Haroun"
+     },
+     "patronymic": {
+      "male": {},
+      "female": {}
+     },
+     "plainSpellings": {
+      "Khadija": "Khadiga",
+      "Fatima": "Fatma",
+      "Aisha": "Aisha",
+      "Zaynab": "Zeinab",
+      "Maryam": "Mariam",
+      "Ruqayya": "Roqaya",
+      "Asma": "Asmaa",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sawda",
+      "Safiyya": "Safeya",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabea",
+      "Layla": "Laila",
+      "Maymuna": "Maimouna",
+      "Salma": "Salma",
+      "Muhammad": "Mohamed",
+      "Ahmad": "Ahmed",
+      "Ali": "Aly",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hussein",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdallah",
+      "Zayd": "Zeid",
+      "Jafar": "Gaafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tarek",
+      "Salim": "Salim",
+      "Yusuf": "Youssef",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Haroun"
+     },
+     "plainPatronymic": {
+      "male": {},
+      "female": {}
+     }
+    },
+    {
+     "id": "levant",
+     "name": "The Levant",
+     "about": "The English-letter spellings usual in Lebanon, Syria, Jordan and Palestine; a person's names are chained with no ibn or bint.",
+     "spellings": {
+      "Khadija": "Khadija",
+      "Fatima": "Fatima",
+      "Aisha": "Aisha",
+      "Zaynab": "Zeinab",
+      "Maryam": "Mariam",
+      "Ruqayya": "Rukayya",
+      "Asma": "Asma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sawda",
+      "Safiyya": "Safiya",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabia",
+      "Layla": "Laila",
+      "Maymuna": "Maimouna",
+      "Salma": "Salma",
+      "Muhammad": "Mohammad",
+      "Ahmad": "Ahmad",
+      "Ali": "Ali",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hussein",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdullah",
+      "Zayd": "Zaid",
+      "Jafar": "Jafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tareq",
+      "Salim": "Salim",
+      "Yusuf": "Youssef",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Haroun"
+     },
+     "patronymic": {
+      "male": {},
+      "female": {}
+     },
+     "plainSpellings": {
+      "Khadija": "Khadija",
+      "Fatima": "Fatima",
+      "Aisha": "Aisha",
+      "Zaynab": "Zeinab",
+      "Maryam": "Mariam",
+      "Ruqayya": "Rukayya",
+      "Asma": "Asma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sawda",
+      "Safiyya": "Safiya",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabia",
+      "Layla": "Laila",
+      "Maymuna": "Maimouna",
+      "Salma": "Salma",
+      "Muhammad": "Mohammad",
+      "Ahmad": "Ahmad",
+      "Ali": "Ali",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hussein",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdullah",
+      "Zayd": "Zaid",
+      "Jafar": "Jafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tareq",
+      "Salim": "Salim",
+      "Yusuf": "Youssef",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Haroun"
+     },
+     "plainPatronymic": {
+      "male": {},
+      "female": {}
+     }
+    },
+    {
+     "id": "maghreb",
+     "name": "The Maghreb",
+     "about": "The French-letter spellings of Morocco, Algeria and Tunisia (Aïcha, Meriem, Hocine; Djaafar is the Algerian form), with ben and bent for son and daughter of.",
+     "spellings": {
+      "Khadija": "Khadija",
+      "Fatima": "Fatima",
+      "Aisha": "Aïcha",
+      "Zaynab": "Zineb",
+      "Maryam": "Meriem",
+      "Ruqayya": "Rokia",
+      "Asma": "Asma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Saouda",
+      "Safiyya": "Safia",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabia",
+      "Layla": "Leïla",
+      "Maymuna": "Mimouna",
+      "Salma": "Salma",
+      "Muhammad": "Mohamed",
+      "Ahmad": "Ahmed",
+      "Ali": "Ali",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hocine",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdellah",
+      "Zayd": "Zaid",
+      "Jafar": "Djaafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tarik",
+      "Salim": "Salim",
+      "Yusuf": "Youssef",
+      "Ibrahim": "Brahim",
+      "Harun": "Haroun"
+     },
+     "patronymic": {
+      "male": {
+       "prefix": "ben "
+      },
+      "female": {
+       "prefix": "bent "
+      }
+     },
+     "plainSpellings": {
+      "Khadija": "Khadija",
+      "Fatima": "Fatima",
+      "Aisha": "Aicha",
+      "Zaynab": "Zineb",
+      "Maryam": "Meriem",
+      "Ruqayya": "Rokia",
+      "Asma": "Asma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Saouda",
+      "Safiyya": "Safia",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabia",
+      "Layla": "Leila",
+      "Maymuna": "Mimouna",
+      "Salma": "Salma",
+      "Muhammad": "Mohamed",
+      "Ahmad": "Ahmed",
+      "Ali": "Ali",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hocine",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdellah",
+      "Zayd": "Zaid",
+      "Jafar": "Djaafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tarik",
+      "Salim": "Salim",
+      "Yusuf": "Youssef",
+      "Ibrahim": "Brahim",
+      "Harun": "Haroun"
+     },
+     "plainPatronymic": {
+      "male": {
+       "prefix": "ben "
+      },
+      "female": {
+       "prefix": "bent "
+      }
+     }
+    },
+    {
+     "id": "iran",
+     "name": "Iran",
+     "about": "The English-letter spellings of Persian forms in Iran, where a final -a is often -eh (Fatemeh, Khadijeh); the Arabic ibn and bint are kept, since Iranians have borne surnames since 1925.",
+     "spellings": {
+      "Khadija": "Khadijeh",
+      "Fatima": "Fatemeh",
+      "Aisha": "Ayesheh",
+      "Zaynab": "Zeynab",
+      "Maryam": "Maryam",
+      "Ruqayya": "Roghayeh",
+      "Asma": "Asma",
+      "Hafsa": "Hafseh",
+      "Sawda": "Sowdeh",
+      "Safiyya": "Safiyeh",
+      "Amina": "Amineh",
+      "Halima": "Halimeh",
+      "Rabia": "Rabe'eh",
+      "Layla": "Leila",
+      "Maymuna": "Meymuneh",
+      "Salma": "Salma",
+      "Muhammad": "Mohammad",
+      "Ahmad": "Ahmad",
+      "Ali": "Ali",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hossein",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdollah",
+      "Zayd": "Zeyd",
+      "Jafar": "Jafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tareq",
+      "Salim": "Salim",
+      "Yusuf": "Yousef",
+      "Ibrahim": "Ebrahim",
+      "Harun": "Harun"
+     },
+     "plainSpellings": {
+      "Khadija": "Khadijeh",
+      "Fatima": "Fatemeh",
+      "Aisha": "Ayesheh",
+      "Zaynab": "Zeynab",
+      "Maryam": "Maryam",
+      "Ruqayya": "Roghayeh",
+      "Asma": "Asma",
+      "Hafsa": "Hafseh",
+      "Sawda": "Sowdeh",
+      "Safiyya": "Safiyeh",
+      "Amina": "Amineh",
+      "Halima": "Halimeh",
+      "Rabia": "Rabe'eh",
+      "Layla": "Leila",
+      "Maymuna": "Meymuneh",
+      "Salma": "Salma",
+      "Muhammad": "Mohammad",
+      "Ahmad": "Ahmad",
+      "Ali": "Ali",
+      "Umar": "Omar",
+      "Hasan": "Hassan",
+      "Husayn": "Hossein",
+      "Khalid": "Khaled",
+      "Abdallah": "Abdollah",
+      "Zayd": "Zeyd",
+      "Jafar": "Jafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tareq",
+      "Salim": "Salim",
+      "Yusuf": "Yousef",
+      "Ibrahim": "Ebrahim",
+      "Harun": "Harun"
+     }
+    },
+    {
+     "id": "south-asia",
+     "name": "Pakistan, India and Bangladesh",
+     "about": "The English-letter spellings usual among South Asian Muslims (Ayesha, Hussain, Saleem), with bin and binte for son and daughter of.",
+     "spellings": {
+      "Khadija": "Khadija",
+      "Fatima": "Fatima",
+      "Aisha": "Ayesha",
+      "Zaynab": "Zainab",
+      "Maryam": "Maryam",
+      "Ruqayya": "Ruqayya",
+      "Asma": "Asma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sauda",
+      "Safiyya": "Safia",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabia",
+      "Layla": "Laila",
+      "Maymuna": "Maimoona",
+      "Salma": "Salma",
+      "Muhammad": "Muhammad",
+      "Ahmad": "Ahmed",
+      "Ali": "Ali",
+      "Umar": "Umar",
+      "Hasan": "Hassan",
+      "Husayn": "Hussain",
+      "Khalid": "Khalid",
+      "Abdallah": "Abdullah",
+      "Zayd": "Zaid",
+      "Jafar": "Jafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tariq",
+      "Salim": "Saleem",
+      "Yusuf": "Yousuf",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Haroon"
+     },
+     "patronymic": {
+      "male": {
+       "prefix": "bin "
+      },
+      "female": {
+       "prefix": "binte "
+      }
+     },
+     "plainSpellings": {
+      "Khadija": "Khadija",
+      "Fatima": "Fatima",
+      "Aisha": "Ayesha",
+      "Zaynab": "Zainab",
+      "Maryam": "Maryam",
+      "Ruqayya": "Ruqayya",
+      "Asma": "Asma",
+      "Hafsa": "Hafsa",
+      "Sawda": "Sauda",
+      "Safiyya": "Safia",
+      "Amina": "Amina",
+      "Halima": "Halima",
+      "Rabia": "Rabia",
+      "Layla": "Laila",
+      "Maymuna": "Maimoona",
+      "Salma": "Salma",
+      "Muhammad": "Muhammad",
+      "Ahmad": "Ahmed",
+      "Ali": "Ali",
+      "Umar": "Umar",
+      "Hasan": "Hassan",
+      "Husayn": "Hussain",
+      "Khalid": "Khalid",
+      "Abdallah": "Abdullah",
+      "Zayd": "Zaid",
+      "Jafar": "Jafar",
+      "Abbas": "Abbas",
+      "Tariq": "Tariq",
+      "Salim": "Saleem",
+      "Yusuf": "Yousuf",
+      "Ibrahim": "Ibrahim",
+      "Harun": "Haroon"
+     },
+     "plainPatronymic": {
+      "male": {
+       "prefix": "bin "
+      },
+      "female": {
+       "prefix": "binte "
+      }
+     }
+    }
+   ]
   },
   {
    "id": "persian",
@@ -17493,7 +18651,8 @@
      ]
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": []
   },
   {
    "id": "yoruba",
@@ -19232,7 +20391,8 @@
      "viaFamilies": [],
      "parts": []
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "japanese",
@@ -20759,7 +21919,8 @@
       }
      ]
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "chinese",
@@ -22158,7 +23319,8 @@
       }
      ]
     }
-   ]
+   ],
+   "regions": []
   },
   {
    "id": "sanskrit",
@@ -23050,7 +24212,407 @@
      "sources": []
     }
    ],
-   "surnameList": []
+   "surnameList": [],
+   "regions": []
+  }
+ ],
+ "sameNames": [
+  {
+   "id": "mary",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "Miriam"
+    },
+    {
+     "culture": "slavic",
+     "name": "Mariya"
+    },
+    {
+     "culture": "arabic",
+     "name": "Maryam"
+    }
+   ],
+   "note": "Mary is the Greek and Latin form; it is not on the English list."
+  },
+  {
+   "id": "hannah",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "Hannah"
+    },
+    {
+     "culture": "slavic",
+     "name": "Anna"
+    }
+   ]
+  },
+  {
+   "id": "elizabeth",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "Elisheba"
+    },
+    {
+     "culture": "english",
+     "name": "Isabel"
+    }
+   ],
+   "note": "Isabel came through Occitan and Old French."
+  },
+  {
+   "id": "john",
+   "members": [
+    {
+     "culture": "english",
+     "name": "John"
+    },
+    {
+     "culture": "welsh",
+     "name": "Ieuan"
+    },
+    {
+     "culture": "slavic",
+     "name": "Ivan"
+    }
+   ]
+  },
+  {
+   "id": "joan",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Joan"
+    },
+    {
+     "culture": "welsh",
+     "name": "Siwan"
+    }
+   ],
+   "note": "The feminine of John."
+  },
+  {
+   "id": "joseph",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "Joseph"
+    },
+    {
+     "culture": "arabic",
+     "name": "Yusuf"
+    }
+   ]
+  },
+  {
+   "id": "david",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "David"
+    },
+    {
+     "culture": "welsh",
+     "name": "Dafydd"
+    }
+   ]
+  },
+  {
+   "id": "daniel",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "Daniel"
+    },
+    {
+     "culture": "slavic",
+     "name": "Daniil"
+    }
+   ]
+  },
+  {
+   "id": "simon",
+   "members": [
+    {
+     "culture": "hebrew",
+     "name": "Simeon"
+    },
+    {
+     "culture": "english",
+     "name": "Simon"
+    }
+   ],
+   "note": "Simon is the Greek form of Simeon."
+  },
+  {
+   "id": "margaret",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Margaret"
+    },
+    {
+     "culture": "welsh",
+     "name": "Marged"
+    }
+   ]
+  },
+  {
+   "id": "katherine",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Katherine"
+    },
+    {
+     "culture": "welsh",
+     "name": "Catrin"
+    }
+   ]
+  },
+  {
+   "id": "philip",
+   "members": [
+    {
+     "culture": "greek",
+     "name": "Philippos"
+    },
+    {
+     "culture": "english",
+     "name": "Philip"
+    }
+   ]
+  },
+  {
+   "id": "theodore",
+   "members": [
+    {
+     "culture": "greek",
+     "name": "Theodoros"
+    },
+    {
+     "culture": "slavic",
+     "name": "Fyodor"
+    }
+   ]
+  },
+  {
+   "id": "peter",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Peter"
+    },
+    {
+     "culture": "slavic",
+     "name": "Pyotr"
+    }
+   ]
+  },
+  {
+   "id": "cecily",
+   "members": [
+    {
+     "culture": "latin",
+     "name": "Caecilia"
+    },
+    {
+     "culture": "english",
+     "name": "Cecily"
+    }
+   ]
+  },
+  {
+   "id": "mabel",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Mabel"
+    },
+    {
+     "culture": "welsh",
+     "name": "Mabli"
+    }
+   ]
+  },
+  {
+   "id": "william",
+   "members": [
+    {
+     "culture": "germanic",
+     "name": "Willahelm"
+    },
+    {
+     "culture": "english",
+     "name": "William"
+    },
+    {
+     "culture": "welsh",
+     "name": "Gwilym"
+    }
+   ]
+  },
+  {
+   "id": "matilda",
+   "members": [
+    {
+     "culture": "germanic",
+     "name": "Mahthild"
+    },
+    {
+     "culture": "english",
+     "name": "Matilda"
+    },
+    {
+     "culture": "welsh",
+     "name": "Mallt"
+    }
+   ]
+  },
+  {
+   "id": "alice",
+   "members": [
+    {
+     "culture": "germanic",
+     "name": "Adalheid"
+    },
+    {
+     "culture": "english",
+     "name": "Alice"
+    }
+   ]
+  },
+  {
+   "id": "robert",
+   "members": [
+    {
+     "culture": "germanic",
+     "name": "Hrodberht"
+    },
+    {
+     "culture": "english",
+     "name": "Robert"
+    }
+   ]
+  },
+  {
+   "id": "henry",
+   "members": [
+    {
+     "culture": "germanic",
+     "name": "Heimirich"
+    },
+    {
+     "culture": "english",
+     "name": "Henry"
+    }
+   ]
+  },
+  {
+   "id": "brunhild",
+   "members": [
+    {
+     "culture": "germanic",
+     "name": "Brunhild"
+    },
+    {
+     "culture": "norse",
+     "name": "Brynhildr"
+    }
+   ]
+  },
+  {
+   "id": "hild",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Hild"
+    },
+    {
+     "culture": "norse",
+     "name": "Hildr"
+    }
+   ]
+  },
+  {
+   "id": "helga",
+   "members": [
+    {
+     "culture": "norse",
+     "name": "Helga"
+    },
+    {
+     "culture": "slavic",
+     "name": "Olga"
+    }
+   ]
+  },
+  {
+   "id": "ragnheid",
+   "members": [
+    {
+     "culture": "norse",
+     "name": "Ragnheiðr"
+    },
+    {
+     "culture": "slavic",
+     "name": "Rogneda"
+    }
+   ]
+  },
+  {
+   "id": "niall",
+   "members": [
+    {
+     "culture": "irish",
+     "name": "Niall"
+    },
+    {
+     "culture": "norse",
+     "name": "Njáll"
+    }
+   ]
+  },
+  {
+   "id": "edith",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Eadgyth"
+    },
+    {
+     "culture": "english",
+     "name": "Edith"
+    }
+   ]
+  },
+  {
+   "id": "edward",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Eadweard"
+    },
+    {
+     "culture": "english",
+     "name": "Edward"
+    }
+   ]
+  },
+  {
+   "id": "edmund",
+   "members": [
+    {
+     "culture": "english",
+     "name": "Eadmund"
+    },
+    {
+     "culture": "english",
+     "name": "Edmund"
+    }
+   ]
   }
  ],
  "checks": [

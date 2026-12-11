@@ -125,3 +125,44 @@ def test_the_list_file_reads_back_into_the_same_bank(data):
     block = yaml.safe_load(cut)["names"]
     g = NameGenerator(DATA, person_bank=block["person_bank"], real=block["real"])
     assert "Alice" not in g.banks["real:english"]["first_name"]["female"]
+
+
+def test_a_region_respells_the_same_people(data):
+    """Arabic in Turkey: the same allowed names, in the letters Turks use, with bin and binti."""
+    random.seed(4)
+    g = gen(bank="real:arabic", region="turkey")
+    bank = g._bank_for_genre("x")
+    assert "Meryem" in bank["first_name"]["female"] and "Maryam" not in bank["first_name"]["female"]
+    assert "Mehmet" in bank["first_name"]["male"]
+    for _ in range(20):
+        first, family = g._draw_real(bank, "female")
+        assert family.startswith("binti ")
+
+
+def test_a_region_writes_whole_patronymics_where_the_culture_builds_on_a_stem(data):
+    bank = gen(bank="real:slavic", region="ukraine")._bank_for_genre("x")
+    assert {"male": "Ivanovych", "female": "Ivanivna"} in bank["real"]["patronyms"]
+    assert "Olha" in bank["first_name"]["female"]
+    plain = gen(bank="real:slavic", region="poland", spelling="plain")._bank_for_genre("x")
+    assert "Wlodzimierz" in plain["first_name"]["male"]
+    assert {"male": "Janowicz", "female": "Janowna"} in plain["real"]["patronyms"]
+
+
+def test_without_a_region_patronymics_are_unchanged(data):
+    bank = gen(bank="real:slavic")._bank_for_genre("x")
+    assert {"male": "Ivanovich", "female": "Ivanovna"} in bank["real"]["patronyms"]
+    arabic = gen(bank="real:arabic")._bank_for_genre("x")
+    assert {"male": "ibn Yusuf", "female": "bint Yusuf"} in arabic["real"]["patronyms"]
+
+
+def test_an_unknown_region_raises(data):
+    with pytest.raises(ValueError, match="regions turkey"):
+        real_names.build_real_bank("real:arabic", data, {"region": "wales"})
+    with pytest.raises(ValueError, match="no regional spellings"):
+        real_names.build_real_bank("real:norse", data, {"region": "turkey"})
+
+
+def test_regions_spell_every_name(data):
+    for c in data["cultures"]:
+        for r in c.get("regions") or []:
+            assert set(r["spellings"]) == {n["name"] for n in c["given"] + c["surnameList"]}, (c["id"], r["id"])
