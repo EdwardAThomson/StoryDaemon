@@ -547,3 +547,27 @@ def test_relationship_validation_character_missing(entity_updater, mock_memory):
     assert result is False
     mock_memory.add_relationship.assert_not_called()
     mock_memory.update_relationship.assert_not_called()
+
+
+def test_second_relationship_change_saves_values_and_history(tmp_path):
+    """A second change to a relationship saved {"old", "new"} dicts as its
+    status and strength and dropped the scene's history line (2026-12-11)."""
+    from novel_agent.configs.config import Config
+    from novel_agent.memory.manager import MemoryManager
+    memory = MemoryManager(tmp_path)
+    for cid in ("C000", "C001"):
+        memory.save_character(Character(id=cid, first_name=cid, gender="male"))
+    updater = EntityUpdater(memory, Config())
+    for tick, status, strength in ((1, "wary", 6), (2, "hostile", 9)):
+        assert updater._update_relationship(
+            {"character_a": "C000", "character_b": "C001",
+             "changes": {"status": status, "intensity": strength}},
+            tick=tick, scene_id=f"S00{tick}")
+
+    relationships = memory.load_relationships()
+    assert len(relationships) == 1
+    rel = relationships[0]
+    assert rel.status == "hostile"
+    assert rel.intensity == 9
+    assert [(h.scene_id, h.status_change) for h in rel.history] == [
+        ("S001", "wary"), ("S002", "hostile")]

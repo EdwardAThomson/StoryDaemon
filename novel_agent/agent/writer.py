@@ -3,6 +3,7 @@
 import logging
 import re
 from typing import Dict, Any, List, Optional, Tuple
+from .llm_budget import reasoning_headroom
 
 from .segments import (
     continuation_token_budget,
@@ -154,14 +155,23 @@ class SceneWriter:
             # writer with neither would be blind.
             hide_ending = bool(planned and self.config.get(
                 'generation.subblock_hide_ending', True))
+            # Repeated parts first, marked for caching (prompts.py,
+            # SCENE_SECTION_CACHED_TEMPLATE); the whole plan rides along.
+            cache_layout = bool(self.config.get(
+                'generation.subblock_cache_layout', True))
+            whole_plan = (skeleton_lines(
+                skeleton, 1, len(skeleton),
+                notes=writer_context.get("paragraph_notes"))
+                if cache_layout else "")
             parts, text = [], ""
             sections_trimmed = 0
             for i, (first, last) in enumerate(bounds):
                 words = section_word_target(skeleton, first, last, mode_words)
                 rules = plan_rules(sectioned=True)
+                section_rules = ""
                 if writer_context.get("style_profile"):
                     from .style_profile import style_targets_section
-                    rules += style_targets_section(
+                    section_rules = style_targets_section(
                         writer_context["style_profile"], words)
                 prompt = format_scene_section_prompt(
                     writer_context,
@@ -169,6 +179,9 @@ class SceneWriter:
                         skeleton, first, last,
                         notes=writer_context.get("paragraph_notes")),
                     plan_rules=rules,
+                    section_rules=section_rules,
+                    cache_layout=cache_layout,
+                    whole_plan=whole_plan,
                     item_count=last - first + 1,
                     section_words=words,
                     first=first, last=last,
@@ -181,7 +194,11 @@ class SceneWriter:
                     event_rules=bool(planned and self.config.get(
                         'generation.subblock_event_rules', True)),
                 )
-                budget = token_budget_for(words, self.config)
+                # Sized from the section's words plus room for a reasoning
+                # model's thinking: a one-block section sized from its words
+                # alone (the 256-token floor) was cut off 34 times in 73 on
+                # Opus 5.5 (2026-11-08), and the cut-off was then trimmed away.
+                budget = token_budget_for(words, self.config) + reasoning_headroom(self.config)
                 part, finish = self._generate_segment(prompt, budget)
                 part = self._strip_llm_header((part or "").strip())
                 if not part:

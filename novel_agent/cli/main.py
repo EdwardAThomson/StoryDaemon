@@ -1429,6 +1429,54 @@ def threads(
 
 
 @app.command()
+def changes(
+    project: Optional[str] = typer.Option(
+        None,
+        "--project",
+        "-p",
+        help="Path to novel project"
+    ),
+    verbose: bool = typer.Option(
+        False,
+        "--verbose",
+        "-v",
+        help="List the changes behind each verdict"
+    ),
+    json_output: bool = typer.Option(
+        False,
+        "--json",
+        help="Output as JSON"
+    )
+):
+    """Did each scene change the story? (free check, no model calls)
+
+    One line per scene: moved (a judge agreed something changed), maybe (only
+    the extractor says so) or STILL (nothing but mood or description). Read-only.
+
+    Example:
+        novel changes
+        novel changes -v
+    """
+    from .commands.changes import get_changes_info, display_changes, display_changes_json
+
+    try:
+        project_dir = Path(find_project_dir(project))
+        config = Config(str(project_dir / "config.yaml"))
+        info = get_changes_info(
+            project_dir,
+            closures_judged=bool(config.get('coherence.loop_closure', True)))
+
+        if json_output:
+            display_changes_json(info)
+        else:
+            display_changes(info, verbose=verbose)
+
+    except ValueError as e:
+        typer.echo(f"❌ Error: {e}", err=True)
+        raise typer.Exit(1)
+
+
+@app.command()
 def loops(
     project: Optional[str] = typer.Option(
         None,

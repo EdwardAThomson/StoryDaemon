@@ -6,6 +6,8 @@
 # Once the repo is pushed to GitHub and tagged, replace the editable install
 # with the pinned git-URL form (uncomment the line below):
 #     llm-backends @ git+https://github.com/EdwardAThomson/llm-backends@v0.2.0
+# 0.3.0 adds the CACHE_BREAK cache points that sectioned writing marks its
+# prompts with; on 0.2.0 sectioned writing still works, without them.
 # Not yet listed in setup.py install_requires because the repo may not be
 # public; add it there in the same git-URL form when it is.
 

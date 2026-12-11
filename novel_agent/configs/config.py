@@ -28,7 +28,12 @@ DEFAULT_CONFIG = {
                                     # request from generation.scene_word_targets (word target
                                     # x tokens_per_word x scene_budget_multiplier). Kept so
                                     # old project configs load cleanly; nothing reads it.
-        'extractor_max_tokens': 2000,
+        'extractor_max_tokens': 2000,  # Fact extractor's answer budget (lore: lore_extractor_max_tokens, 1500).
+        'reasoning_headroom': 1000,  # Added to the extractors' and each sectioned-writing call's budget
+                                     # for a reasoning model's hidden thinking, which spends the same
+                                     # max_tokens: Opus 5.5 thought for 600-775 tokens on the extractors
+                                     # (2026-11-08) and cut their replies off. A JSON reply cut off anyway
+                                     # is retried once at double (agent/llm_budget.py). 0 turns it off.
         'timeout': 300,  # Per-call timeout (seconds), applied on every backend: the CLI
                          # backends' subprocess timeout (claude -p is a full agent, slower
                          # than a completion API) and, since 2026-07-12, the api backend's
@@ -156,6 +161,14 @@ DEFAULT_CONFIG = {
         # said once. Aimed at the subtext and pace gap of the 2026-11-01
         # retest. Section-only; the single-shot prompt is untouched.
         'subblock_event_rules': True,
+        # Lay each section request out for prompt caching: the brief, the
+        # rules and the whole paragraph plan first, then the prose so far,
+        # then the section's own slice, job and task, with llm-backends'
+        # CACHE_BREAK between them (Anthropic caches there; other providers
+        # cache the repeated prefix themselves). Per-paragraph writing on Opus
+        # 5.5 cost about 8x one call without caching, about 2x with it
+        # (2026-11-08 A/B). False restores the old layout byte for byte.
+        'subblock_cache_layout': True,
 
         # Scene skeletons (Slice 4 of the block DSL, experimental). When on, a
         # typed paragraph plan sampled from the masters' block grammar
@@ -339,6 +352,11 @@ DEFAULT_CONFIG = {
         # 0 parse failures, zero tick impact). The same gate covers the judged
         # extractor-resolution path and the finale loop expiry (Phase 3, Slice 0
         # follow-ups), so False restores the pre-Slice-0 behavior exactly for A/B.
+        # Prose name hold (2026-12-11, agent/prose_names.py): a person or place
+        # the written scene names with no record gets one targeted rewrite of
+        # its paragraphs; any left fails the tick and nothing is saved. False
+        # goes back to counting them only (the names and places gauges).
+        'prose_name_hold': True,
         'loop_closure': True,
         'loop_closure_max_tokens': 200,   # Token budget per judge call (verdict JSON only)
         # Scene-prose cap per judge call: generous, because the resolving moment is
@@ -394,6 +412,13 @@ DEFAULT_CONFIG = {
         # on; False drops the metrics payload and restores pre-L1 records exactly.
         # The pressure it exists to inform is not built yet (see ROADMAP.md).
         'loop_aging': True,
+        # Scene-change check (agent/scene_change.py, gauge only, 2026-12-11): did
+        # the scene change anything the records hold? "moved" (a judge agreed:
+        # a death or loss, a question closed, a beat's checks passed), "maybe"
+        # (only the extractor says so: a new goal, belief, item, relationship
+        # status or question), "still" (nothing but mood or description).
+        # Recorded per tick in metrics; nothing reads it. False drops the fields.
+        'scene_change_check': True,
         # Age at which an ARC loop is overdue, as a fraction of
         # coherence.target_story_length rather than an absolute tick count: 8 ticks
         # is half a 16-tick book and a fifth of a 40-tick one. 0.3 sits between what

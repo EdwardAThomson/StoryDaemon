@@ -443,6 +443,9 @@ class StoryAgent:
                 scene_data, tension_result, tick, writer_context, finale_info
             )
 
+            # Step 7.7: hold the prose to the records (repair once, then fail).
+            self._hold_prose_names(scene_data)
+
             print("   8. Committing scene...")
             scene_id = self.committer.commit_scene(scene_data, tick, plan)
 
@@ -809,6 +812,9 @@ class StoryAgent:
 
             # Fail only on critical issues
             self._gate_on_evaluation(eval_result)
+
+            # Same as step 7.7 of a normal tick: hold the prose to the records.
+            self._hold_prose_names(scene_data)
 
             print("   10. Committing scene...")
             scene_id = self.committer.commit_scene(scene_data, tick, plan)
@@ -1907,6 +1913,7 @@ class StoryAgent:
                 names_gauge=scene_data.get("names_gauge"),
                 places_gauge=scene_data.get("places_gauge"),
                 style_check=scene_data.get("style_check"),
+                name_hold=scene_data.get("name_hold"),
             )
         except Exception as e:
             logging.getLogger(__name__).warning(f"Coherence metrics failed (tick {tick}): {e}")
@@ -2069,6 +2076,81 @@ class StoryAgent:
             logging.getLogger(__name__).warning(
                 f"Paragraph plan failed; using the sampled plan: {e}")
         return writer_context
+
+    def _hold_prose_names(self, scene_data):
+        """Hold the scene's prose to the records before it is saved
+        (``agent/prose_names.py``; Ed's choice 2026-12-11: repair once, then
+        fail). A person or place the prose names with no record gets one
+        targeted rewrite of the paragraphs that hold it, to the recorded name
+        it means or to no name; any stray name left raises, so nothing is
+        saved and the run loop's retry writes the scene again. Gated by
+        ``coherence.prose_name_hold`` (default True). A detector failure is
+        logged and skips the hold (an instrument must not invent a crash);
+        the refusal itself always raises."""
+        if not self.config.get('coherence.prose_name_hold', True):
+            return None
+        from . import prose_names as pn
+        text = scene_data.get("text", "") or ""
+        try:
+            strays = self._prose_strays(text)
+        except Exception as e:  # noqa: BLE001
+            logging.getLogger(__name__).warning("Prose name hold skipped: %s", e)
+            return None
+        report = {"found": strays, "repaired": [], "refused": [], "left": {"people": [], "places": []}}
+        if not pn.any_strays(strays):
+            scene_data["name_hold"] = report
+            return report
+        print(f"        Names with no record in the prose: {pn.describe(strays)}. Repairing...")
+        paragraphs, seps = pn.split_paragraphs(text)
+        indices = pn.paragraphs_naming(paragraphs, strays["people"] + strays["places"])
+        cast, places = self._prose_name_lists()
+        response = None
+        try:
+            from .llm_budget import reasoning_headroom
+            prompt = pn.repair_prompt(paragraphs, indices, strays, cast, places)
+            response = self.llm.generate(
+                prompt, max_tokens=pn.repair_budget(paragraphs, indices, reasoning_headroom(self.config)))
+        except Exception as e:  # noqa: BLE001
+            logging.getLogger(__name__).warning("Prose name repair call failed: %s", e)
+        new_paragraphs, applied, refused = pn.apply_repair(paragraphs, indices, response)
+        new_text = pn.join_paragraphs(new_paragraphs, seps)
+        left = self._prose_strays(new_text)
+        report.update({"repaired": applied, "refused": refused, "left": left})
+        scene_data["name_hold"] = report
+        if pn.any_strays(left):
+            raise ValueError(
+                f"The scene names people or places with no record, and one repair did not remove "
+                f"them: {pn.describe(left)}. Every name comes from the generator; nothing was saved.")
+        scene_data["text"] = new_text
+        print(f"        Repaired {len(applied)} paragraph(s); no unrecorded names left.")
+        return report
+
+    def _prose_strays(self, text):
+        """People and places ``text`` names with no record."""
+        from .prose_names import stray_names
+        roster, claimed, ignore = self._known_names()
+        return stray_names(text, list(roster) + list(claimed), ignore,
+                           self.state.get("story_foundation") or {}, self._places_gauge(text))
+
+    def _prose_name_lists(self):
+        """(cast, places) as the repair prompt shows them: every recorded
+        person with any nicknames, and every location and faction name."""
+        cast, places = [], []
+        for cid in self.memory.list_characters():
+            c = self.memory.load_character(cid)
+            if c:
+                nick = f" (also {', '.join(c.nicknames)})" if c.nicknames else ""
+                role = f", {c.role}" if getattr(c, "role", None) else ""
+                cast.append(f"{c.full_name}{nick}{role}")
+        for lid in self.memory.list_locations():
+            loc = self.memory.load_location(lid)
+            if loc and getattr(loc, "name", ""):
+                places.append(loc.name)
+        for fid in self.memory.list_factions():
+            fac = self.memory.load_faction(fid)
+            if fac and getattr(fac, "name", ""):
+                places.append(fac.name)
+        return cast, places
 
     def _names_gauge(self, scene_text):
         """Per-scene names gauge (step 8.6), or None. Thin wrapped hook over the
