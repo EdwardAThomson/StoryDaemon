@@ -428,6 +428,15 @@ DEFAULT_CONFIG = {
         # status or question), "still" (nothing but mood or description).
         # Recorded per tick in metrics; nothing reads it. False drops the fields.
         'scene_change_check': True,
+        # Judged scene outcome (agent/scene_outcome.py, gauge only, 2026-12-11):
+        # one judge call per scene records what the main character wanted and
+        # whether they got it, lost it, got part of it or made no attempt, plus
+        # any reveal, each with a quote Python checks against the scene. A
+        # confirmed win, loss, part or reveal counts as a checked change in the
+        # scene-change check. Off by default because it costs a call a scene.
+        'scene_outcome': False,
+        # Answer-sized budget; llm.reasoning_headroom is added for thinking.
+        'scene_outcome_max_tokens': 300,
         # Age at which an ARC loop is overdue, as a fraction of
         # coherence.target_story_length rather than an absolute tick count: 8 ticks
         # is half a 16-tick book and a fifth of a 40-tick one. 0.3 sits between what

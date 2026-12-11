@@ -562,6 +562,9 @@ class StoryAgent:
                 print("   11. Syncing vector database...")
                 self._reindex_updated_entities(facts)
 
+            # Step 10.6: who won or lost (gauge only, coherence.scene_outcome).
+            self._judge_scene_outcome(scene_id, scene_data["text"])
+
             # Step 11.2: running story synopsis; closes an arc every
             # generation.synopsis_arc_size scenes. After step 10.5 so a death
             # or destruction in the arc's last scene is already confirmed:
@@ -860,6 +863,8 @@ class StoryAgent:
             if facts:
                 update_stats = self.entity_updater.apply_updates(facts, tick, scene_id, writer_context)
                 self._apply_status_changes(facts, tick, scene_id, scene_data["text"])
+            # Step 10.6: who won or lost (gauge only, coherence.scene_outcome).
+            self._judge_scene_outcome(scene_id, scene_data["text"])
             self._update_story_synopsis()
             
             # Step 14: Extract lore (Phase 7A.4)
@@ -1140,6 +1145,27 @@ class StoryAgent:
             except Exception:
                 return
     
+    def _judge_scene_outcome(self, scene_id, scene_text):
+        """Record what the main character wanted and whether they got it
+        (agent/scene_outcome.py). Gauge only, off by default
+        (coherence.scene_outcome); never breaks the tick."""
+        try:
+            from .scene_outcome import enabled, judge_scene_outcome, record_on_scene
+            if not enabled(self.config):
+                return None
+            scene = self.memory.load_scene(scene_id)
+            pov = self.memory.load_character(scene.pov_character_id) if scene and scene.pov_character_id else None
+            pov_name = pov.full_name if pov else ""
+            result = judge_scene_outcome(self.llm, scene_text, pov_name, self.config)
+            if result:
+                record_on_scene(self.memory, scene_id, result)
+                mark = "" if result["outcome_confirmed"] or result["outcome"] == "no_attempt" else " (quote not found)"
+                print(f"   🎯 Scene outcome: {result['outcome']}{mark}")
+            return result
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Scene outcome skipped: {e}")
+            return None
+
     def _apply_status_changes(self, facts, tick, scene_id, scene_text):
         """Judge and apply the extractor's status-change claims (deaths,
         destruction). Gated by coherence.entity_status; never breaks the tick."""

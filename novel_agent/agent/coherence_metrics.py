@@ -338,6 +338,9 @@ class CoherenceMetrics:
             "scene_change": (scene_change or {}).get("verdict"),
             "scene_changes_checked": (scene_change or {}).get("checked"),
             "scene_changes_claimed": (scene_change or {}).get("claimed"),
+            # Judged scene outcome (agent/scene_outcome.py): got / lost / part /
+            # no_attempt, None when coherence.scene_outcome is off.
+            "scene_outcome": (scene_change or {}).get("outcome"),
             "recorded_at": datetime.utcnow().isoformat() + "Z",
         }
         self._append(record)
