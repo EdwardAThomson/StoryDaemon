@@ -227,3 +227,16 @@ def test_judge_counts_an_extractor_closure_this_scene(memory):
     agent = _agent(memory, llm, loop_payoff=True)
     result = agent._judge_payoff_loops({"payoff_loops": ["OL4"]}, "S010", "x")
     assert result["already_closed"] == ["OL4"] and llm.calls == 0
+
+
+def test_two_questions_and_variety_line():
+    loops = _ledger()[:1] + _ledger()[4:5]
+    section = payoff_planner_section(loops, 10, "rising")
+    assert "## Overdue Open Questions" in section
+    assert "at least one of these questions" in section
+    assert "Answer both if the scene allows it." in section
+    assert "not only through a character explaining" in section
+    single = payoff_planner_section(loops[:1], 10, "rising")
+    assert "Answer both" not in single and "not only through" in single
+    head = payoff_writer_lines(loops, "peak")[0]
+    assert head.startswith("**Long-open questions") and "at least one" in head

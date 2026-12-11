@@ -410,6 +410,13 @@ def importance_rank(loop: Any) -> int:
 # to inform. Gated by coherence.loop_payoff (default off).
 # ---------------------------------------------------------------------------
 
+# How an answer may arrive. Without this line, pushed scenes on the survey-brig
+# premise (2026-12-11) settled into one shape, "the naturalist forces the
+# captain to explain", three times in eight scenes.
+PAYOFF_VARIETY = ("Let the answer arrive through something that happens or is found "
+                  "on the page (an object, a record, a place, an event, a choice someone "
+                  "makes), not only through a character explaining or confessing.")
+
 # Phases in which the push asks for the answer outright. Before the peak it
 # also accepts a real part of the answer, so it does not fight the rising-phase
 # mandate ("leave outcomes uncertain").
@@ -464,16 +471,22 @@ def payoff_planner_section(loops: Sequence[Any], current_tick: Any,
         age = loop_age(loop, current_tick)
         age_text = f" (open {age} scenes)" if age is not None else ""
         lines.append(f"- {_text(getattr(loop, 'description', ''))}{age_text}")
+    many = len(lines) > 1
+    target = "at least one of these questions" if many else "this question"
     if payoff_asks_for_answer(phase):
-        ask = ("Plan the next scene so that it ANSWERS this question on the page: "
+        ask = (f"Plan the next scene so that it ANSWERS {target} on the page: "
                "by the end of the scene the reader knows the answer.")
     else:
-        ask = ("Plan the next scene so that it answers this question on the page, "
+        ask = (f"Plan the next scene so that it answers {target} on the page, "
                "or at least gives the reader a real, concrete part of the answer. "
                "Answering it does not mean resolving the story's central conflict. "
                "Mentioning it, or having a character wonder about it again, does not count.")
-    word = "question has" if len(lines) == 1 else "questions have"
-    return ("\n## Overdue Open Question\n"
+    if many:
+        ask += " Answer both if the scene allows it."
+    ask += " " + PAYOFF_VARIETY
+    word = "question has" if not many else "questions have"
+    heading = "Overdue Open Question" + ("s" if many else "")
+    return (f"\n## {heading}\n"
             f"This {word} been open a long time without an answer:\n"
             + "\n".join(lines) + "\n" + ask + "\n")
 
@@ -482,10 +495,16 @@ def payoff_writer_lines(loops: Sequence[Any], phase: Optional[str]) -> List[str]
     """The writer's lines for the pushed question(s), or [] when none."""
     if not loops:
         return []
+    many = len(loops) > 1
+    what = "Long-open questions" if many else "A long-open question"
     if payoff_asks_for_answer(phase):
-        head = ("**A long-open question this scene answers** (show the answer on the "
-                "page, so the reader knows it by the end):")
+        head = (f"**{what} this scene answers** (show the answer on the page, so the "
+                f"reader knows it by the end{'; at least one of them' if many else ''}. "
+                "Let it arrive through what happens or is found, not only through "
+                "someone explaining):")
     else:
-        head = ("**A long-open question this scene takes up** (answer it on the page, "
-                "or give the reader a real part of the answer; do not just mention it):")
+        head = (f"**{what} this scene takes up** (answer "
+                f"{'at least one' if many else 'it'} on the page, or give the reader a "
+                "real part of the answer; do not just mention it. Let it arrive through "
+                "what happens or is found, not only through someone explaining):")
     return [head] + [f"- {_text(getattr(l, 'description', ''))}" for l in loops]
