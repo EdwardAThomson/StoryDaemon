@@ -27,8 +27,8 @@ from novel_agent.memory.manager import MemoryManager  # noqa: E402
 from novel_agent.story_program import ProgramError, compile_program, run_scene  # noqa: E402
 from novel_agent.story_program.records import (MemoryRecords, brief_for_scene,  # noqa: E402
                                                known_scenes, name_check_for,
-                                               prose_strays_for, roster_from_memory)
-from novel_agent.story_program.checks import make_check  # noqa: E402
+                                               roster_from_memory)
+from novel_agent.agent.paragraph_checks import make_check, stray_finder  # noqa: E402
 
 
 def main(argv=None) -> int:
@@ -90,7 +90,7 @@ def main(argv=None) -> int:
                 return llm.generate(prompt, max_tokens=max_tokens)
 
         # A dry run's placeholder paragraphs would fail every check.
-        check = None if (a.dry_run or a.no_checks) else make_check(prose_strays_for(memory, state))
+        check = None if (a.dry_run or a.no_checks) else make_check(stray_finder(memory, state))
         text, report = run_scene(plan, records, brief, write, check=check)
         (out / f"scene{plan.number}.md").write_text(text + "\n")
         (out / f"scene{plan.number}.report.json").write_text(json.dumps(report, indent=2))

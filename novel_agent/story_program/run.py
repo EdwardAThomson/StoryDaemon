@@ -25,10 +25,12 @@ and the rest re-performed it).
 The prompt is laid out with the repeated parts first (rules, cast, setting,
 scene context) so a provider can reuse them across the scene's calls.
 
-Each paragraph can be checked as it comes back (``checks.py``: unrecorded
-names, a last paragraph that sums up, length). A paragraph that fails is
-written again once with the problems named; a hard problem left after that
-stops the scene, a soft one is kept and recorded in the report.
+Checks are not part of the story language. The runner can call the general
+writing checks after each writing call (``agent/paragraph_checks.py``:
+unrecorded names, a last paragraph that sums up, length); a paragraph that
+fails is written again once with the problems named, a hard problem left
+after that stops the scene, and a soft one is kept and recorded in the
+report. The finished scene is held by the tick's own name hold (step 7.7).
 
 Pure apart from the ``write`` callable: the records and the model are passed
 in, so the tests run on fakes.
@@ -38,7 +40,7 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Protocol, Tuple
 
 from ..agent.scene_skeleton import MODE_GUIDE
-from .checks import ParagraphCheck, Verdict
+from ..agent.paragraph_checks import ParagraphCheck, Verdict
 from .program import PLAIN_KIND, Ref, ScenePlan, Step
 
 
@@ -192,14 +194,13 @@ def run_scene(plan: ScenePlan, records: StoryRecords, brief: SceneBrief,
 
     An empty reply is retried once at double the budget; a second empty
     reply raises ``StoryProgramRunError``, and the caller falls back to
-    today's writer. With ``check``, a paragraph that fails is written again
-    once with its problems named; the second try is kept unless it has
-    more hard problems than the first, and a hard problem left raises
-    ``StoryProgramRunError`` (nothing is saved).
+    today's writer. With ``check`` (``agent/paragraph_checks``), a paragraph
+    that fails is written again once with its problems named; the second
+    try is kept unless it has more hard problems than the first, and a hard
+    problem left raises ``StoryProgramRunError`` (nothing is saved).
     """
     scene_context = resolve(plan.context, records)
     paragraphs: List[str] = []
-    prompts: List[str] = []
     report: Dict[str, object] = {"scene": plan.number, "steps": []}
     for i, step in enumerate(plan.steps):
         prompt = step_prompt(plan, i, records, brief, scene_context,
@@ -211,12 +212,12 @@ def run_scene(plan: ScenePlan, records: StoryRecords, brief: SceneBrief,
                 f"scene {plan.number}, step {i + 1}: empty reply twice")
         is_last = i == len(plan.steps) - 1
         before = "\n\n".join(paragraphs)
-        first = check(step, text, is_last, before) if check else Verdict()
+        first = check(text, step.word_range(), is_last, before) if check else Verdict()
         left, rewritten, first_text = first, False, ""
         if first:
             again, _ = _write_once(write, retry_prompt(prompt, text, first), budget)
             if again:
-                second = check(step, again, is_last, before)
+                second = check(again, step.word_range(), is_last, before)
                 if len(second.hard) <= len(first.hard):
                     first_text, text, left, rewritten = text, again, second, True
         if left.hard:
@@ -224,7 +225,6 @@ def run_scene(plan: ScenePlan, records: StoryRecords, brief: SceneBrief,
                 f"scene {plan.number}, step {i + 1}: still failing after one rewrite: "
                 + " ".join(left.hard))
         paragraphs.append(text)
-        prompts.append(prompt)
         entry = {
             "step": i + 1, "kind": step.kind, "who": step.who,
             "listener": step.listener, "words": len(text.split()),
@@ -237,37 +237,5 @@ def run_scene(plan: ScenePlan, records: StoryRecords, brief: SceneBrief,
             if rewritten:
                 entry["first_try"] = first_text
         report["steps"].append(entry)
-    if check:
-        report["scene_names"] = _hold_scene_names(plan, paragraphs, prompts, write,
-                                                  tokens_for_words, check)
     return "\n\n".join(paragraphs), report
 
-
-def _hold_scene_names(plan, paragraphs, prompts, write, tokens_for_words, check) -> dict:
-    """The backstop over the whole scene: a person or place the finished
-    scene names with no record (a bare name that only recurs across
-    paragraphs) gets one rewrite of each paragraph that uses it; any still
-    there raises, so nothing is saved."""
-    from .checks import _mentions, names_problem
-    found = check.scene_strays("\n\n".join(paragraphs))
-    names = found["people"] + found["places"]
-    result = {"found": found, "rewritten": []}
-    if not names:
-        return result
-    problem = names_problem(found)
-    for i, para in enumerate(paragraphs):
-        if not any(_mentions(para, n) for n in names):
-            continue
-        step = plan.steps[i]
-        again, _ = _write_once(write, retry_prompt(prompts[i], para, Verdict(hard=[problem])),
-                               tokens_for_words(step.word_range()[1]))
-        if again:
-            paragraphs[i] = again
-            result["rewritten"].append(i + 1)
-    left = check.scene_strays("\n\n".join(paragraphs))
-    result["left"] = left
-    if left["people"] or left["places"]:
-        raise StoryProgramRunError(
-            f"scene {plan.number}: names with no record left after one rewrite: "
-            + ", ".join(left["people"] + left["places"]))
-    return result

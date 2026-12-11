@@ -19,11 +19,9 @@ wiring into the tick: nothing in StoryDaemon calls it yet.
 from .program import (Entity, Program, ProgramError, Ref, ScenePlan, Step,
                       compile_program)
 from .author import author_scene_program
-from .checks import Verdict, make_check
 from .run import SceneBrief, StoryRecords, run_scene, step_prompt
 
 __all__ = [
-    "Verdict", "make_check",
     "Entity", "Program", "ProgramError", "Ref", "ScenePlan", "Step",
     "compile_program", "author_scene_program", "SceneBrief", "StoryRecords", "run_scene", "step_prompt",
 ]

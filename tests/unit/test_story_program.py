@@ -508,9 +508,9 @@ def test_whole_path_on_real_records_with_a_fake_writer(tmp_path):
 
 # ---------------------------------------------------------------- checks on each paragraph
 
-from novel_agent.story_program.checks import (ParagraphCheck, Verdict,  # noqa: E402
-                                              length_problem, make_check,
-                                              summing_up_problem)
+from novel_agent.agent.paragraph_checks import (Verdict, length_problem,  # noqa: E402
+                                                make_check, stray_finder,
+                                                summing_up_problem)
 
 
 def _fit(step, word="word"):
@@ -528,10 +528,11 @@ def _strays_for(*names):
 def test_length_check_has_slack():
     step = compile_good().scenes[0].steps[0]
     lo, hi = step.word_range()
-    assert length_problem(step, _fit(step)) is None
-    assert length_problem(step, " ".join(["w"] * int(lo * 0.85))) is None   # inside the slack
-    assert "Write more" in length_problem(step, "Too short.")
-    assert "Cut it down" in length_problem(step, " ".join(["w"] * (hi * 2)))
+    r = step.word_range()
+    assert length_problem(r, _fit(step)) is None
+    assert length_problem(r, " ".join(["w"] * int(lo * 0.85))) is None   # inside the slack
+    assert "Write more" in length_problem(r, "Too short.")
+    assert "Cut it down" in length_problem(r, " ".join(["w"] * (hi * 2)))
 
 
 def test_summing_up_is_checked_on_the_last_paragraph_only():
@@ -549,10 +550,11 @@ def test_names_check_reads_the_paragraph_with_the_scene_so_far():
 
     check = make_check(recurring)
     para = _fit(step) + " Martha waved."
-    assert not check(step, para, False, before="")                      # once: not yet a name
-    v = check(step, para, False, before="Martha sat by the fire.")      # recurs: this paragraph's problem
+    r = step.word_range()
+    assert not check(para, r, False, before="")                         # once: not yet a name
+    v = check(para, r, False, before="Martha sat by the fire.")         # recurs: this paragraph's problem
     assert v.hard and "Martha" in v.hard[0]
-    v = check(step, _fit(step), False, before="Martha sat. Martha rose.")
+    v = check(_fit(step), r, False, before="Martha sat. Martha rose.")
     assert not v.hard                                                   # not this paragraph's name
 
 
@@ -618,38 +620,7 @@ def test_unrecorded_name_repaired_by_the_rewrite():
                              check=make_check(_strays_for("Martha Greaves"), lengths=False))
     assert "Martha Greaves" not in text and "A carter nodded." in text
     assert report["steps"][0]["problems_first"]["hard"]
-    assert report["scene_names"]["found"] == {"people": [], "places": []}
-
-
-def test_scene_backstop_rewrites_paragraphs_naming_a_stray_the_loop_missed():
-    plan = compile_good().scenes[0]
-
-    def whole_scene_only(text):   # a detector quirk: fires only on the whole scene
-        whole = text.count("\n\n") >= len(plan.steps) - 1
-        return {"people": ["Martha"] if whole and "Martha" in text else [], "places": []}
-
-    def write(prompt, max_tokens):
-        if "Your First Try" in prompt:
-            return "A woman nodded."
-        return "Martha nodded." if any(f"({k} of" in prompt for k in (1, 3)) else "He waited."
-
-    text, report = run_scene(plan, FakeRecords(), BRIEF, write,
-                             check=make_check(whole_scene_only, lengths=False))
-    assert "Martha" not in text
-    assert report["scene_names"]["rewritten"] == [1, 3]
-    assert not any(s["rewritten"] for s in report["steps"])
-
-
-def test_scene_backstop_raises_when_the_rewrite_does_not_remove_it():
-    plan = compile_good().scenes[0]
-
-    def whole_scene_only(text):
-        whole = text.count("\n\n") >= len(plan.steps) - 1
-        return {"people": ["Martha"] if whole and "Martha" in text else [], "places": []}
-
-    with pytest.raises(StoryProgramRunError, match="Martha"):
-        run_scene(plan, FakeRecords(), BRIEF, lambda p, t: "Martha nodded.",
-                  check=make_check(whole_scene_only, lengths=False))
+    assert "scene_names" not in report      # the finished scene is held by the tick (step 7.7)
 
 
 def test_no_check_means_no_rewrites():
@@ -667,8 +638,7 @@ def test_guide_example_ends_on_something_seen_done_or_said():
 
 def test_real_prose_name_detectors_hold_each_paragraph(tmp_path):
     from novel_agent.story_program.records import (MemoryRecords, brief_for_scene,
-                                                   known_scenes, prose_strays_for,
-                                                   roster_from_memory)
+                                                   known_scenes, roster_from_memory)
     mm = _novel(tmp_path)
     src = ('cast = [C000, C001]\n'
            'plan = [paragraph("action", C000, "climbs to the office"),\n'
@@ -676,7 +646,7 @@ def test_real_prose_name_detectors_hold_each_paragraph(tmp_path):
            'scenes[1] = scene(plan, L000, context(1), cast)\n')
     plan = compile_program(src, roster_from_memory(mm), known_scenes=known_scenes(mm)).scenes[0]
     brief = brief_for_scene(mm, _Cfg(), {}, "C000", plan.planned_words())
-    check = make_check(prose_strays_for(mm, {}), lengths=False)
+    check = make_check(stray_finder(mm, {}), lengths=False)
 
     def write(prompt, max_tokens):
         if "Your First Try" in prompt:
@@ -688,3 +658,12 @@ def test_real_prose_name_detectors_hold_each_paragraph(tmp_path):
     text, report = run_scene(plan, MemoryRecords(mm, _Cfg()), brief, write, check=check)
     assert "Martha" not in text
     assert "Martha Greaves" in report["steps"][0]["problems_first"]["hard"][0]
+
+
+def test_checks_are_not_part_of_the_story_language():
+    import novel_agent.story_program as sp
+    from novel_agent.story_program import program
+    assert not hasattr(sp, "make_check")
+    assert "check" not in program.FUNCTIONS
+    import importlib.util
+    assert importlib.util.find_spec("novel_agent.story_program.checks") is None

@@ -1,9 +1,10 @@
-"""Free checks on each paragraph as the runner writes it (2026-12-11).
+"""Free checks on a paragraph just written (2026-12-11).
 
-The program checker reads the program before any prose exists, so it cannot
-see what the writer does with a step. These checks read each paragraph the
-moment it comes back, so a fault costs one paragraph's rewrite rather than a
-scene's. Three checks, all pure, no model calls:
+General writing checks, kept out of any one way of writing: the story
+program runner calls them after each writing call, and sectioned writing
+could call them the same way. They read a paragraph the moment it comes
+back, so a fault costs one paragraph's rewrite rather than a scene's.
+Three checks, all pure, no model calls:
 
 - **names** (hard): the paragraph names a person or place with no record.
   The same detectors that hold a whole scene since 2026-12-11
@@ -17,15 +18,14 @@ scene's. Three checks, all pure, no model calls:
   range, with ``LENGTH_SLACK`` either side, since the writer lands near the
   edges and a rewrite for two words is money for nothing.
 
-The runner writes a paragraph that fails again once, with the problems named.
+A caller writes a paragraph that fails again once, with the problems named.
 A hard problem still there after that stops the scene (Ed's rule for names:
-repair once, then fail); a soft one is kept and recorded in the report.
+repair once, then fail); a soft one is kept and recorded. The whole finished
+scene is held separately by the tick's own name hold (step 7.7).
 """
 
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Optional
-
-from .program import Step
+from typing import Callable, Dict, List, Optional, Tuple
 
 LENGTH_SLACK = 0.2
 
@@ -48,8 +48,8 @@ class Verdict:
 Strays = Callable[[str], Dict[str, List[str]]]
 
 
-def length_problem(step: Step, text: str) -> Optional[str]:
-    lo, hi = step.word_range()
+def length_problem(word_range: Tuple[int, int], text: str) -> Optional[str]:
+    lo, hi = word_range
     n = len(text.split())
     if n < int(lo * (1 - LENGTH_SLACK)):
         return f"It is {n} words; this paragraph must be about {lo}-{hi} words. Write more."
@@ -90,16 +90,14 @@ def _mentions(text: str, name: str) -> bool:
 
 
 class ParagraphCheck:
-    """The checks the runner uses. ``strays(text)`` returns
-    ``{"people": [...], "places": [...]}`` that a text names with no record;
-    without it the names check is skipped (the tests on fakes, or a caller
-    with no records).
+    """``check(text, word_range, is_last, before)`` -> Verdict.
 
-    The names detectors count a bare first name only when it recurs, so a
-    paragraph is read together with the scene so far, and only the names
-    this paragraph itself uses are its problem. ``scene_strays`` reads the
-    whole finished scene, the backstop for a name that only recurs across
-    paragraphs that each passed alone."""
+    ``strays(text)`` returns ``{"people": [...], "places": [...]}`` that a
+    text names with no record (``stray_finder`` builds it from a novel's
+    records); without it the names check is skipped. The names detectors
+    count a bare first name only when it recurs, so a paragraph is read
+    together with the scene so far (``before``), and only the names this
+    paragraph itself uses are its problem."""
 
     def __init__(self, strays: Optional[Strays] = None,
                  lengths: bool = True, summing_up: bool = True):
@@ -107,18 +105,13 @@ class ParagraphCheck:
         self.lengths = lengths
         self.summing_up = summing_up
 
-    def scene_strays(self, text: str) -> Dict[str, List[str]]:
-        if self.strays is None:
-            return {"people": [], "places": []}
-        found = self.strays(text)
-        return {"people": list(found.get("people") or []),
-                "places": list(found.get("places") or [])}
-
-    def __call__(self, step: Step, text: str, is_last: bool, before: str = "") -> Verdict:
+    def __call__(self, text: str, word_range: Optional[Tuple[int, int]] = None,
+                 is_last: bool = False, before: str = "") -> Verdict:
         v = Verdict()
         if self.strays is not None:
-            found = self.scene_strays((before + "\n\n" + text) if before else text)
-            mine = {k: [n for n in names if _mentions(text, n)] for k, names in found.items()}
+            found = self.strays((before + "\n\n" + text) if before else text)
+            mine = {k: [n for n in (found.get(k) or []) if _mentions(text, n)]
+                    for k in ("people", "places")}
             p = names_problem(mine)
             if p:
                 v.hard.append(p)
@@ -126,8 +119,8 @@ class ParagraphCheck:
             p = summing_up_problem(text, is_last)
             if p:
                 v.soft.append(p)
-        if self.lengths:
-            p = length_problem(step, text)
+        if self.lengths and word_range:
+            p = length_problem(word_range, text)
             if p:
                 v.soft.append(p)
         return v
@@ -136,3 +129,45 @@ class ParagraphCheck:
 def make_check(strays: Optional[Strays] = None, lengths: bool = True,
                summing_up: bool = True) -> ParagraphCheck:
     return ParagraphCheck(strays, lengths=lengths, summing_up=summing_up)
+
+
+def stray_finder(memory, state: dict) -> Strays:
+    """The prose name hold's detectors over a novel's records: a function
+    returning ``{"people": [...], "places": [...]}`` that a text names with
+    no record (``prose_names.stray_names`` with the inputs
+    ``StoryAgent._prose_strays`` gives it: every name, nickname and claimed
+    name a record answers to, the location and faction names, and the
+    imported world's lore)."""
+    from ..world_import import WORLDGEN_TAG
+    from .name_hygiene import world_words
+    from .place_names import place_gauge
+    from .prose_names import stray_names
+    known, people, ignore, places = [], [], set(), []
+    for cid in memory.list_characters():
+        c = memory.load_character(cid)
+        if not c:
+            continue
+        people.append(c.full_name)
+        known.append(c.full_name)
+        known.extend(c.nicknames or [])
+        meta = c.metadata or {}
+        known.extend(list(meta.get("replaced_names") or [])
+                     + list(meta.get("unminted_names_in_description") or []))
+    foundation = (state or {}).get("story_foundation") or {}
+    ignore |= world_words(" ".join(str(foundation.get(k) or "") for k in ("premise", "setting")))
+    for loader, lister in ((memory.load_location, memory.list_locations),
+                           (memory.load_faction, memory.list_factions)):
+        for i in lister():
+            e = loader(i)
+            if e and getattr(e, "name", ""):
+                places.append(e.name)
+                ignore.add(e.name)
+                ignore.update(e.name.split())
+    for item in memory.load_all_lore():
+        if WORLDGEN_TAG in (item.tags or []):
+            places.append(item.content)
+
+    def strays(text: str) -> Dict[str, List[str]]:
+        return stray_names(text, known, ignore, foundation,
+                           place_gauge(text, places, people, foundation))
+    return strays
