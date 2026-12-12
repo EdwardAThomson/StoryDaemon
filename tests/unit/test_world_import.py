@@ -571,6 +571,7 @@ def test_novel_new_with_user_genre_and_setting_keeps_them():
             "--genre", "grimdark fantasy", "--setting", "The border marches.",
             "--premise", "p", "--protagonist", "a", "--tone", "t",
             "--protagonist-gender", "male", "--protagonist-age", "adult",
+            "--protagonist-people", "R0",
         ])
         assert result.exit_code == 0, result.output
         project = next(Path(tmpdir).glob("world-novel_*"))
