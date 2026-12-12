@@ -272,6 +272,14 @@ def test_ordinary_word_opening_a_sentence_is_not_an_appositive_name():
     assert "Forward" in candidate_names("She called to Forward. Forward, the bosun, came.")
 
 
+def test_question_words_and_pronouns_are_never_names():
+    # 2026-12-12 rehearsal: "What" was held as a person in a scene.
+    text = "He said What three times: What, What, What. Her eyes. His hands. Her hands."
+    assert foreign_names(text, ["Sylora Myroel"], frequent_min=3) == []
+    # a real repeated name is still found
+    assert foreign_names("Yusuf said. Then Yusuf went. And Yusuf slept.", [],
+                            frequent_min=3) == ["Yusuf"]
+
 def test_hyphenated_ordinary_word_opening_a_sentence_is_not_a_name():
     # Every plan of the 2026-12-12 rehearsal opened a sentence this way, and
     # the plan name hold failed the finale twice on it.

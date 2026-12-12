@@ -52,6 +52,16 @@ NOT_NAMES = {
     'Fourteen', 'Fifteen', 'Twenty', 'Thirty', 'Hundred', 'Thousand',
     'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Last', 'Next', 'Finally',
     'Meanwhile', 'Later', 'Earlier', 'Also', 'However', 'Overall',
+    # Question words, pronouns, helping verbs and interjections: capitalised
+    # only by where they stand (speech, a thought, a line after a dash). A
+    # 2026-12-12 rehearsal scene's "What" was held as a person and sent to
+    # repair. "Will" is left out: it is a name too.
+    'What', 'Why', 'How', 'Where', 'Which', 'Whose', 'Whenever', 'Wherever',
+    'Me', 'Him', 'Her', 'Us', 'Them', 'My', 'His', 'Its', 'Our', 'Your', 'Their',
+    'Is', 'Are', 'Was', 'Were', 'Do', 'Does', 'Did', 'Can', 'Could', 'Would',
+    'Should', 'Must', 'Shall', 'Might', 'Has', 'Have', 'Had', 'Been',
+    'Oh', 'Ah', 'Well', 'Okay', 'Please', 'Sorry', 'Thanks', 'Wait', 'Stop',
+    'Again', 'Just', 'Maybe', 'Never', 'Always', 'Every', 'All', 'Some', 'Any',
 }
 
 def _letters(test) -> str:
