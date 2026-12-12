@@ -53,7 +53,8 @@ def test_mood_only_scene_is_still(novel):
             "description": "dusty", "atmosphere": "quiet", "features": ["a loft"]}}],
     }, 1, "S001")
     result = scene_change(project, "S001")
-    assert result == {"verdict": STILL, "checked": [], "claimed": [], "outcome": None}
+    assert result == {"verdict": STILL, "checked": [], "claimed": [], "outcome": None,
+                      "want": None, "want_run": None, "beat_event": None}
 
 
 def test_goal_belief_item_and_relationship_are_claimed(novel):

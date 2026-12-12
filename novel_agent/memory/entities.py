@@ -675,6 +675,10 @@ class PlotBeat:
     preconditions: List[Dict[str, Any]] = field(default_factory=list)
     postconditions: List[Dict[str, Any]] = field(default_factory=list)
     contract_results: Dict[str, Any] = field(default_factory=dict)
+    # Did the beat's event happen on the page? (agent/beat_event.py, gauge only,
+    # coherence.beat_event_check): {happened: yes|partly|no, quote, missing,
+    # confirmed}. Recorded beside status; read by nothing that decides.
+    event_check: Dict[str, Any] = field(default_factory=dict)
 
     # Metadata for validation / analysis
     advances_character_arcs: List[str] = field(default_factory=list)

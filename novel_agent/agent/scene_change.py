@@ -6,14 +6,17 @@ relationship shifts, beat checks. Until this module nothing read those records
 together, so "a scene that changed nothing" could not be seen. This module
 reads them for one scene and sorts what it finds into three groups:
 
-- **checked**: a change a judge agreed with: a judged scene outcome (a win,
-  loss or part, or a reveal, with its quote found on the page; only when
-  ``coherence.scene_outcome`` is on, see ``scene_outcome.py``), a character
+- **checked**: a change a judge agreed with: a judged scene outcome that was
+  decided (a win or a loss, with its quote found on the page; only when
+  ``coherence.scene_outcome`` is on, see ``scene_outcome.py``), a beat's
+  planned event found on the page (``beat_event.py``, when
+  ``coherence.beat_event_check`` is on), a character
   dead, missing or back, a place destroyed, cut off or restored (``agent/consequences.py``), a
   question closed (``agent/loop_closure.py``, when ``coherence.loop_closure``
   is on), every one of a beat's checks passing (contracts, off by default).
 - **claimed**: a change only the fact extractor reports, which nothing checked:
-  a new goal, belief or item, a relationship's status, a new open question.
+  a new goal, belief or item, a relationship's status, a new open question,
+  and a judged outcome that was only partly won or a reveal on its own.
 - **ignored**: mood, physical state, a place's description, atmosphere or
   features. The extractor fills these in nearly every scene, so counting them
   would make every scene a change. They are not listed.
@@ -175,18 +178,42 @@ def changes_in_scene(records: Dict[str, Any], scene_id: str,
             checked.append({"kind": "beat_checks", "id": beat.get("id", ""),
                             "detail": f"{result['checked']} beat check(s) passed"})
 
+    # Beat event (agent/beat_event.py, coherence.beat_event_check): a judge
+    # found the beat's planned event on the page, quote checked.
+    for beat in records.get("beats", []):
+        if beat.get("executed_in_scene") != scene_id:
+            continue
+        check = beat.get("event_check") or {}
+        if check.get("happened") == "yes" and check.get("confirmed"):
+            checked.append({"kind": "beat_event", "id": beat.get("id", ""),
+                            "detail": beat.get("description", "")})
+
     # Judged scene outcome (agent/scene_outcome.py, coherence.scene_outcome):
-    # a win, loss or part, or a reveal, counts only when its quote was found
-    # in the scene. no_attempt and unconfirmed answers add nothing.
+    # only a decided win or loss with its quote on the page is checked. A
+    # "part" or a reveal on its own is claimed: in the 2026-12-12 rehearsal
+    # every scene had one or the other, so counting them made all 12 "moved".
     outcome = scene_outcome(records, scene_id)
     if outcome:
-        if outcome.get("outcome") in ("got", "lost", "part") and outcome.get("outcome_confirmed"):
-            checked.append({"kind": f"outcome_{outcome['outcome']}", "id": scene_id,
-                            "detail": outcome.get("want", "")})
+        kind = outcome.get("outcome")
+        if kind in ("got", "lost", "part") and outcome.get("outcome_confirmed"):
+            (checked if kind in ("got", "lost") else claimed).append(
+                {"kind": f"outcome_{kind}", "id": scene_id, "detail": outcome.get("want", "")})
         if outcome.get("reveal") and outcome.get("reveal_confirmed"):
-            checked.append({"kind": "reveal", "id": scene_id, "detail": outcome["reveal"]})
+            claimed.append({"kind": "reveal", "id": scene_id, "detail": outcome["reveal"]})
 
     return {"checked": checked, "claimed": claimed}
+
+
+def beat_event_at(records: Dict[str, Any], scene_id: str) -> Optional[str]:
+    """The judged answer for the beat this scene carried out ("yes",
+    "partly", "no"; "yes?"/"partly?" when the quote was not found), or None."""
+    for beat in records.get("beats", []):
+        if beat.get("executed_in_scene") != scene_id:
+            continue
+        check = beat.get("event_check") or {}
+        if check.get("happened"):
+            return check["happened"] + ("" if check.get("confirmed") else "?")
+    return None
 
 
 def scene_outcome(records: Dict[str, Any], scene_id: str) -> Optional[Dict[str, Any]]:
@@ -194,6 +221,77 @@ def scene_outcome(records: Dict[str, Any], scene_id: str) -> Optional[Dict[str, 
     scene = (records.get("scenes") or {}).get(scene_id) or {}
     outcome = (scene.get("metadata") or {}).get("outcome")
     return outcome if isinstance(outcome, dict) else None
+
+
+_WANT_STOP = set("""a an the to of and or but in on at by for from with into onto over under
+about as is was be been being it its this that these those his her their them him she he they
+what who whom whose which why how when where whether if then than so not no any some all more
+most less own other such only just still yet before after while until again also very can could
+would should will shall may might must do does did done got made out see know
+learn try tried trying mr mrs miss sir lady lord""".split())
+
+
+def _want_words(want: str) -> set:
+    words = set()
+    for raw in (want or "").lower().replace("\u2019", "'").split():
+        word = "".join(ch for ch in raw if ch.isalpha() or ch == "'").strip("'")
+        if word.endswith("'s"):
+            word = word[:-2]
+        if len(word) < 3 or word in _WANT_STOP:
+            continue
+        if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        words.add(word)
+    return words
+
+
+def same_want(a: str, b: str) -> bool:
+    """Two scenes' wants are about the same thing when they share at least two
+    content words and those make up at least a third of the shorter want's
+    content words. Word overlap, no model: crude, and meant to be read
+    against the wants it prints."""
+    wa, wb = _want_words(a), _want_words(b)
+    if not wa or not wb:
+        return False
+    shared = len(wa & wb)
+    return shared >= 2 and shared / min(len(wa), len(wb)) >= 1 / 3
+
+
+def want_runs(wants: List[Optional[str]]) -> List[int]:
+    """For wants in scene order, how many scenes in a row (ending at each one)
+    have wanted the same thing: 1 for a new want, 2 when it repeats the
+    previous scene's, and so on. 0 where a scene has no judged want."""
+    runs: List[int] = []
+    previous: Optional[str] = None
+    for want in wants:
+        if not want:
+            runs.append(0)
+            previous = None
+            continue
+        runs.append(runs[-1] + 1 if previous and runs and runs[-1] and same_want(previous, want) else 1)
+        previous = want
+    return runs
+
+
+def _scenes_in_order(records: Dict[str, Any]) -> List[Dict[str, Any]]:
+    scenes = list((records.get("scenes") or {}).values())
+    scenes.sort(key=lambda r: (r.get("tick") if isinstance(r.get("tick"), int) else 10**9,
+                               r.get("id", "")))
+    return scenes
+
+
+def want_run_at(records: Dict[str, Any], scene_id: str) -> Optional[int]:
+    """The same-want run length ending at this scene, or None when the scene
+    has no judged want."""
+    ordered = _scenes_in_order(records)
+    ids = [s.get("id") for s in ordered]
+    if scene_id not in ids:
+        return None
+    wants = [((s.get("metadata") or {}).get("outcome") or {}).get("want")
+             if isinstance((s.get("metadata") or {}).get("outcome"), dict) else None
+             for s in ordered]
+    run = want_runs(wants)[ids.index(scene_id)]
+    return run or None
 
 
 def verdict(changes: Dict[str, List[Dict[str, str]]]) -> str:
@@ -214,7 +312,10 @@ def scene_change(project_dir, scene_id: str, closures_judged: bool = True,
         changes = changes_in_scene(records, scene_id, closures_judged)
         outcome = scene_outcome(records, scene_id)
         return {"verdict": verdict(changes), **changes,
-                "outcome": outcome.get("outcome") if outcome else None}
+                "outcome": outcome.get("outcome") if outcome else None,
+                "want": outcome.get("want") if outcome else None,
+                "want_run": want_run_at(records, scene_id),
+                "beat_event": beat_event_at(records, scene_id)}
     except Exception:
         return None
 
@@ -229,7 +330,8 @@ def novel_changes(project_dir, closures_judged: bool = True) -> List[Dict[str, A
         if not scene_id:
             continue
         result = scene_change(project_dir, scene_id, closures_judged, records) or {
-            "verdict": None, "checked": [], "claimed": [], "outcome": None}
+            "verdict": None, "checked": [], "claimed": [], "outcome": None,
+            "want": None, "want_run": None, "beat_event": None}
         rows.append({"scene_id": scene_id, "tick": scene.get("tick"),
                      "title": scene.get("title", ""), **result})
     rows.sort(key=lambda r: (r["tick"] if isinstance(r["tick"], int) else 10**9, r["scene_id"]))
