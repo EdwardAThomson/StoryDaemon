@@ -388,6 +388,59 @@ def _import_languages_into_project(project_dir: str, languages_path: Path,
     return created
 
 
+def _resolve_protagonist_people(language_entities: Optional[LanguageEntities],
+                                people: Optional[str]) -> Optional[str]:
+    """The people id the author chose for the protagonist, checked before
+    anything is created. Exact match only (id, people name or language name):
+    this is the author's choice, so nothing is guessed. With imported
+    languages a choice is required; without them one is refused."""
+    given = (people or "").strip()
+    if language_entities is None:
+        if given:
+            raise ValueError("--protagonist-people needs the world's languages "
+                             "(--languages, or <world>-languages.json beside it).")
+        return None
+    peoples = [n for n in language_entities.languages if n.in_world]
+    if not peoples:
+        return None
+    choices = ", ".join(f"{n.people} ({n.people_name}, {n.name})" for n in peoples)
+    if not given:
+        raise ValueError(
+            "The world's languages are imported, so the protagonist is named in "
+            "one people's tongue: pass --protagonist-people with one of "
+            f"{choices}.")
+    key = given.lower()
+    for n in peoples:
+        if key in {n.people.lower(), (n.people_name or "").lower(), (n.name or "").lower()}:
+            return n.people
+    raise ValueError(f"--protagonist-people {given!r} is none of this world's peoples: {choices}.")
+
+
+def _name_protagonist_from_people(project_dir: str, people_id: str) -> str:
+    """Redraw the protagonist's name from one people's bank, once the banks are
+    on disk (they are written after the project, and its protagonist, exist).
+    The 2026-12-12 rehearsal's protagonist was Idris Roseheart, from the
+    fantasy bank, among walk-ons all named in the river people's tongue."""
+    from ..tools.name_generator import NameGenerator
+    state = load_project_state(project_dir)
+    memory = MemoryManager(Path(project_dir))
+    hero = memory.load_character(state.get("active_character") or "")
+    if hero is None or (hero.metadata or {}).get("minted") != "generated":
+        return ""  # the author named the protagonist; their name stands
+    data_dir = Path(__file__).resolve().parent.parent / "data" / "names"
+    gen = NameGenerator(data_dir, languages_file=_languages_file_for(project_dir))
+    drawn = gen.generate_name(gender=hero.gender, affiliation=people_id)
+    if drawn.get("people") != people_id:
+        raise ValueError(f"No name could be drawn from {people_id}'s bank.")
+    hero.first_name = drawn["first_name"]
+    hero.family_name = drawn.get("last_name", "")
+    hero.metadata = dict(hero.metadata or {}, worldgen={
+        "people": people_id, "language": drawn.get("language", ""),
+        "name_meaning": drawn.get("meaning", "")})
+    memory.save_character(hero)
+    return hero.full_name
+
+
 @app.command()
 def new(
     name: str = typer.Argument(..., help="Name of the novel"),
@@ -448,6 +501,16 @@ def new(
             "The story's main goal, one sentence (the foundation's primary_goal). "
             "The throughline check measures every scene against it; without it "
             "that check has nothing to measure."
+        )
+    ),
+    protagonist_people: Optional[str] = typer.Option(
+        None,
+        "--protagonist-people",
+        help=(
+            "With imported languages: the people (id, name or language name) "
+            "the protagonist belongs to; the name is drawn in that people's "
+            "tongue. Required when languages are imported, so a protagonist "
+            "is never named from another culture than the world by accident."
         )
     ),
     book_kind: Optional[str] = typer.Option(
@@ -598,6 +661,11 @@ def new(
             found = " (found beside the world file)" if languages_auto else ""
             typer.echo(f"🗣️  Languages: {languages_path}{found}")
             typer.echo(f"   {len(language_entities.languages)} languages: {spoken}")
+        try:
+            hero_people = _resolve_protagonist_people(language_entities, protagonist_people)
+        except ValueError as e:
+            typer.echo(f"❌ {e}", err=True)
+            raise typer.Exit(1)
 
         # If the user has provided an explicit non-interactive source
         # (foundation file or CLI foundation fields), disable the
@@ -672,7 +740,16 @@ def new(
             llm_backend_override, llm_model_override = _prompt_for_llm_selection()
         elif foundation_file:
             # Load from file
-            foundation = load_foundation_from_file(foundation_file)
+            # With --world the file may leave genre and setting out; the
+            # world's fill them, as the --world help says (a 2026-12-12
+            # rehearsal had to add them by hand).
+            world_defaults = None
+            if world_entities is not None:
+                world_defaults = {"genre": world_entities.genre,
+                                  "setting": _foundation_from_world(
+                                      world_entities,
+                                      language_entities=language_entities).setting}
+            foundation = load_foundation_from_file(foundation_file, defaults=world_defaults)
             typer.echo(f"✅ Loaded foundation from: {foundation_file}")
         elif world_entities is not None:
             # The world supplies genre and setting wherever the user did not;
@@ -756,6 +833,10 @@ def new(
                     f"{counts['words']} words, {counts['phrases']} phrases, "
                     f"{counts['names']} names in "
                     f"{Path(lang_created['bank_file']).relative_to(project_dir)}")
+                if hero_people:
+                    renamed = _name_protagonist_from_people(project_dir, hero_people)
+                    if renamed:
+                        typer.echo(f"   Protagonist named in {hero_people}'s tongue: {renamed}")
 
         from .. import history as novel_history
         if novel_history.has_repo(project_dir):

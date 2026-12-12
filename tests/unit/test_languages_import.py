@@ -454,7 +454,7 @@ def test_novel_new_auto_detects_languages_beside_the_world():
     with tempfile.TemporaryDirectory() as tmpdir:
         result = runner.invoke(app, [
             "new", "lang-novel", "--dir", tmpdir, "--no-interactive", "--protagonist-gender", "female", "--protagonist-age", "adult",
-            "--world", str(FIXTURES / "region-small.json"),
+            "--world", str(FIXTURES / "region-small.json"), "--protagonist-people", "R0",
         ])
         assert result.exit_code == 0, result.output
         assert "region-small-languages.json (found beside the world file)" in result.output
@@ -480,6 +480,10 @@ def test_novel_new_auto_detects_languages_beside_the_world():
         assert sorted(memory.list_factions()) == ["F0", "F1"]
         bank = json.loads(bank_file_path(project).read_text(encoding="utf-8"))
         assert len(bank["peoples"]["R0"]["phrases"]) == 9
+        # the protagonist is named in the chosen people's tongue
+        hero = memory.load_character(state["active_character"])
+        assert hero.metadata["worldgen"]["people"] == "R0"
+        assert f"Protagonist named in R0's tongue: {hero.full_name}" in result.output
 
 
 def test_novel_new_with_explicit_languages_file():
@@ -491,7 +495,7 @@ def test_novel_new_with_explicit_languages_file():
         result = runner.invoke(app, [
             "new", "lang-novel", "--dir", tmpdir, "--no-interactive", "--protagonist-gender", "female", "--protagonist-age", "adult", "--world", str(world),
             "--languages", str(FIXTURES / "region-small-languages.json"),
-            "--setting", "The marches.",
+            "--setting", "The marches.", "--protagonist-people", "Quqo",
         ])
         assert result.exit_code == 0, result.output
         assert "found beside" not in result.output
@@ -538,3 +542,29 @@ def test_novel_new_rejects_bad_languages_before_creating_anything(sector_data):
         assert result.exit_code == 1
         assert "--languages needs --world" in result.output
         assert not list(Path(tmpdir).glob("lang-novel_*"))
+
+
+def test_imported_languages_need_the_protagonist_s_people():
+    # 2026-12-12 rehearsal: the protagonist came from the fantasy bank
+    # (Idris Roseheart) among walk-ons named in the river people's tongue.
+    runner, app = _cli()
+    with tempfile.TemporaryDirectory() as tmpdir:
+        base = ["new", "lang-novel", "--dir", tmpdir, "--no-interactive",
+                "--protagonist-gender", "female", "--protagonist-age", "adult",
+                "--world", str(FIXTURES / "region-small.json")]
+        result = runner.invoke(app, base)
+        assert result.exit_code == 1
+        assert "--protagonist-people" in result.output and "R0 (" in result.output
+        result = runner.invoke(app, base + ["--protagonist-people", "Atlantis"])
+        assert result.exit_code == 1 and "none of this world's peoples" in result.output
+        assert not list(Path(tmpdir).glob("lang-novel_*"))
+
+
+def test_protagonist_people_without_languages_is_refused():
+    runner, app = _cli()
+    with tempfile.TemporaryDirectory() as tmpdir:
+        result = runner.invoke(app, [
+            "new", "n", "--dir", tmpdir, "--no-interactive",
+            "--protagonist-gender", "female", "--protagonist-age", "adult",
+            "--world", str(FIXTURES / "sector-small.json"), "--protagonist-people", "F0"])
+        assert result.exit_code == 1 and "needs the world's languages" in result.output
