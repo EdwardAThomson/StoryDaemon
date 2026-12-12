@@ -279,3 +279,10 @@ def test_question_words_and_pronouns_are_never_names():
     # a real repeated name is still found
     assert foreign_names("Yusuf said. Then Yusuf went. And Yusuf slept.", [],
                             frequent_min=3) == ["Yusuf"]
+
+def test_hyphenated_ordinary_word_opening_a_sentence_is_not_a_name():
+    # Every plan of the 2026-12-12 rehearsal opened a sentence this way, and
+    # the plan name hold failed the finale twice on it.
+    text = "Relationship-wise, the scene should deepen the guarded cooperation."
+    assert candidate_names(text) == []
+    assert candidate_names("Anne-Marie, the cook, waited by the door.") == ["Anne-Marie"]
