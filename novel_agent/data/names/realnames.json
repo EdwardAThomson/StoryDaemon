@@ -10783,6 +10783,1284 @@
      "sources": []
     },
     {
+     "name": "Aoife",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "perhaps aoibh 'beauty, radiance'",
+     "meaning": "radiant",
+     "certainty": "uncertain",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Aífe, the warrior woman of the Ulster Cycle; Aoife, daughter of Diarmait Mac Murchada, married to Strongbow in 1170",
+     "plain": "Aoife",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "aoibh",
+       "gloss": "beauty, radiance",
+       "fold": "aoibh"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Áine",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "áine 'brightness, splendour; delight'",
+     "meaning": "radiance",
+     "themes": [
+      "fame",
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "yes",
+     "note": "a goddess tied to Cnoc Áine in Munster; anglicised Anne",
+     "plain": "Aine",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "áine",
+       "gloss": "brightness, splendour; delight",
+       "fold": "aine"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "gods",
+      "legend"
+     ]
+    },
+    {
+     "name": "Caoimhe",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "caoimh 'gentle, beautiful, precious'",
+     "meaning": "gentle",
+     "themes": [
+      "virtue",
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "rare",
+     "today": "yes",
+     "plain": "Caoimhe",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "caoimh",
+       "gloss": "gentle, beautiful, precious",
+       "fold": "caoimh"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Clíodhna",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "a queen of the otherworld in Munster tradition",
+     "plain": "Cliodhna",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Éadaoin",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "perhaps ét 'jealousy, zeal'",
+     "meaning": "zealous",
+     "certainty": "uncertain",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Étaín of the tale Tochmarc Étaíne; anglicised Aideen",
+     "plain": "Eadaoin",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ét",
+       "gloss": "jealousy, zeal",
+       "fold": "et"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Eimhear",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Emer, wife of Cú Chulainn in the Ulster Cycle",
+     "plain": "Eimhear",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Fionnabhair",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "finn 'white, fair' + siabair 'phantom'",
+     "meaning": "white phantom",
+     "certainty": "uncertain",
+     "themes": [
+      "body",
+      "faith"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "no",
+     "note": "Findabair, daughter of Medb; the same name as Welsh Gwenhwyfar",
+     "plain": "Fionnabhair",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "finn",
+       "gloss": "white, fair",
+       "fold": "finn"
+      },
+      {
+       "form": "siabair",
+       "gloss": "phantom",
+       "fold": "siabair"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Líadan",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "perhaps líath 'grey'",
+     "meaning": "grey lady",
+     "certainty": "uncertain",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "rare",
+     "today": "yes",
+     "note": "Líadain, the poet of Corcu Duibne in the tale of her love for Cuirithir",
+     "plain": "Liadan",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "líath",
+       "gloss": "grey",
+       "fold": "liath"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Muireann",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "muir 'sea' + finn 'white, fair'",
+     "meaning": "sea-white",
+     "themes": [
+      "nature",
+      "body"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Old Irish Muirenn; anglicised Morrin",
+     "plain": "Muireann",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "muir",
+       "gloss": "sea",
+       "fold": "muir"
+      },
+      {
+       "form": "finn",
+       "gloss": "white, fair",
+       "fold": "finn"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Úna",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root; sometimes linked with úan 'lamb'",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised Oonagh, Una, Winifred",
+     "plain": "Una",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "úan",
+       "gloss": "lamb",
+       "fold": "uan"
+      }
+     ],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Sláine",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "sláine 'health, wholeness'",
+     "meaning": "health",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 11,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Sláine, a daughter of Brian Bóruma",
+     "plain": "Slaine",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "sláine",
+       "gloss": "health, wholeness",
+       "fold": "slaine"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Damhnait",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "dam 'fawn' + -nat (diminutive)",
+     "meaning": "little fawn",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "rare",
+     "today": "no",
+     "note": "St Damhnait; the Dymphna of Geel is held to be the same saint",
+     "plain": "Damhnait",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dam",
+       "gloss": "fawn",
+       "fold": "dam"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Íde",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "perhaps íth 'thirst'",
+     "meaning": "thirst",
+     "certainty": "uncertain",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St Íte of Killeedy; her Life explains the name as a thirst for holiness; anglicised Ita",
+     "plain": "Ide",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "íth",
+       "gloss": "thirst",
+       "fold": "ith"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Ciarnait",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "ciar 'dark' + -nat (diminutive)",
+     "meaning": "little dark one",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Ciarnait",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ciar",
+       "gloss": "dark",
+       "fold": "ciar"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Fainche",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "St Fainche of Ros Airthir",
+     "plain": "Fainche",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Cacht",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "cacht 'bondmaid, servant'",
+     "meaning": "bondmaid",
+     "themes": [
+      "craft"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 11,
+     "common": "rare",
+     "today": "no",
+     "note": "Cacht, wife of Donnchad son of Brian Bóruma",
+     "plain": "Cacht",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cacht",
+       "gloss": "bondmaid, servant",
+       "fold": "cacht"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Raghnailt",
+     "gender": "female",
+     "from": "Old Norse",
+     "roots": "Ragnhildr: regin 'the gods, counsel' + hildr 'battle'",
+     "meaning": "battle of the gods",
+     "themes": [
+      "faith",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 11,
+     "common": "occasional",
+     "today": "no",
+     "note": "taken from the Norse of Dublin and the Isles",
+     "plain": "Raghnailt",
+     "origins": [
+      "old-norse"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "regin",
+       "gloss": "the gods, counsel",
+       "fold": "regin"
+      },
+      {
+       "form": "hildr",
+       "gloss": "battle",
+       "fold": "hildr"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Siobhán",
+     "gender": "female",
+     "from": "Hebrew (via Latin and Norman French)",
+     "roots": "Jehanne, feminine of Jehan, from Latin Iohanna, Hebrew Yoḥanan 'God is gracious'",
+     "meaning": "God is gracious",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "came in with the Normans; anglicised Joan, Judith",
+     "plain": "Siobhan",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "latin",
+      "norman-french"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "Yoḥanan",
+       "gloss": "God is gracious",
+       "fold": "yohanan"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ],
+     "same": "joan"
+    },
+    {
+     "name": "Síle",
+     "gender": "female",
+     "from": "Latin (via Norman French)",
+     "roots": "Cecilia, from the clan name Caecilius, from caecus 'blind'",
+     "meaning": "of the Caecilian clan",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised Sheila, Julia",
+     "plain": "Sile",
+     "origins": [
+      "latin"
+     ],
+     "via": [
+      "norman-french"
+     ],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "caecus",
+       "gloss": "blind",
+       "fold": "caecus"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ],
+     "same": "cecily"
+    },
+    {
+     "name": "Máire",
+     "gender": "female",
+     "from": "Hebrew (via Latin)",
+     "roots": "Maria, from Hebrew Miryam",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "common",
+     "today": "yes",
+     "note": "the Virgin was Muire, and that form was long kept for her alone; anglicised Mary, Maura",
+     "plain": "Maire",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "latin"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "bible"
+     ],
+     "same": "mary"
+    },
+    {
+     "name": "Caitríona",
+     "gender": "female",
+     "from": "Greek (via Latin and Norman French)",
+     "roots": "Katerina, from Greek Aikaterinē, long linked to katharos 'pure'",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised Catherine, Kathleen",
+     "plain": "Caitriona",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "latin",
+      "norman-french"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "katharos",
+       "gloss": "pure",
+       "fold": "katharos"
+      }
+     ],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ],
+     "same": "katherine"
+    },
+    {
+     "name": "Onóra",
+     "gender": "female",
+     "from": "Latin (via Norman French)",
+     "roots": "Honoria, from honor 'honour'",
+     "meaning": "honour",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised Honora, Nora",
+     "plain": "Onora",
+     "origins": [
+      "latin"
+     ],
+     "via": [
+      "norman-french"
+     ],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "honor",
+       "gloss": "honour",
+       "fold": "honor"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Éabha",
+     "gender": "female",
+     "from": "Hebrew (via Latin)",
+     "roots": "Eva, from Hebrew Ḥawwah, related to ḥayah 'to live'",
+     "meaning": "living",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 15,
+     "common": "rare",
+     "today": "yes",
+     "note": "anglicised Eve, Eva",
+     "plain": "Eabha",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "latin"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "ḥayah",
+       "gloss": "to live",
+       "fold": "hayah"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Mairéad",
+     "gender": "female",
+     "from": "Greek (via Latin and Norman French)",
+     "roots": "Margaret, from Greek margarítēs 'pearl'",
+     "meaning": "pearl",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "common",
+     "today": "yes",
+     "note": "Mairgréag in older spelling; anglicised Margaret",
+     "plain": "Mairead",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "latin",
+      "norman-french"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "margarítēs",
+       "gloss": "pearl",
+       "fold": "margarites"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ],
+     "same": "margaret"
+    },
+    {
+     "name": "Ailbhe",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "perhaps Celtic *albho- 'white'",
+     "meaning": "white",
+     "certainty": "uncertain",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Ailbe, a daughter of Cormac mac Airt in the Fenian tales",
+     "plain": "Ailbhe",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "albho",
+       "gloss": "white",
+       "fold": "albho"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Mughain",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "no",
+     "note": "Mugain, wife of the high king Diarmait mac Cerbaill",
+     "plain": "Mughain",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Aoibheann",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "aoibh 'beauty, radiance' + finn 'fair'",
+     "meaning": "fair radiance",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "yes",
+     "note": "anglicised Eavan",
+     "plain": "Aoibheann",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "aoibh",
+       "gloss": "beauty, radiance",
+       "fold": "aoibh"
+      },
+      {
+       "form": "finn",
+       "gloss": "fair",
+       "fold": "finn"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Ríonach",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "rígan 'queen' + -ach (adjective suffix)",
+     "meaning": "queenly",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 11,
+     "common": "rare",
+     "today": "yes",
+     "plain": "Rionach",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "rígan",
+       "gloss": "queen",
+       "fold": "rigan"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Feidhelm",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "no",
+     "note": "Fedelm, the prophetess who meets Medb in the Táin",
+     "plain": "Feidhelm",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Dearbháil",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "der 'daughter' + Fáil, genitive of Fál (a name for Ireland)",
+     "meaning": "daughter of Ireland",
+     "certainty": "uncertain",
+     "themes": [
+      "kin",
+      "place"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 11,
+     "common": "occasional",
+     "today": "no",
+     "note": "Old Irish Derbáil",
+     "plain": "Dearbhail",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "der",
+       "gloss": "daughter",
+       "fold": "der"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Lasair",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "lasair 'flame'",
+     "meaning": "flame",
+     "themes": [
+      "nature"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "St Lasair of Achadh Beithe",
+     "plain": "Lasair",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "lasair",
+       "gloss": "flame",
+       "fold": "lasair"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Brónach",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "brónach 'sorrowful'",
+     "meaning": "sorrowful",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Brónach of Kilbroney; anglicised Bronagh",
+     "plain": "Bronach",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "brónach",
+       "gloss": "sorrowful",
+       "fold": "bronach"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Gobnait",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "perhaps gob 'mouth, beak' + -nat (diminutive)",
+     "meaning": "little mouth",
+     "certainty": "uncertain",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St Gobnait of Ballyvourney, patron of bees; anglicised Abigail, Deborah",
+     "plain": "Gobnait",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gob",
+       "gloss": "mouth, beak",
+       "fold": "gob"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Créidhe",
+     "gender": "female",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "no",
+     "note": "Créde, a woman of the Fenian tales",
+     "plain": "Creidhe",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
      "name": "Brian",
      "gender": "male",
      "from": "Irish",
@@ -11441,6 +12719,1411 @@
       }
      ],
      "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Cian",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "cian 'long, enduring'",
+     "meaning": "enduring",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "common",
+     "today": "yes",
+     "note": "Cian son of Máel Muad, son-in-law of Brian Bóruma; in myth the father of Lug; anglicised Kean",
+     "plain": "Cian",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cian",
+       "gloss": "long, enduring",
+       "fold": "cian"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Ciarán",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "ciar 'dark' + -án (diminutive)",
+     "meaning": "little dark one",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "yes",
+     "note": "St Ciarán of Clonmacnoise; anglicised Kieran",
+     "plain": "Ciaran",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ciar",
+       "gloss": "dark",
+       "fold": "ciar"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Colm",
+     "gender": "male",
+     "from": "Latin (via Irish)",
+     "roots": "colum 'dove', from Latin columba",
+     "meaning": "dove",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "yes",
+     "note": "St Colm Cille (Columba) of Iona",
+     "plain": "Colm",
+     "origins": [
+      "latin"
+     ],
+     "via": [
+      "irish"
+     ],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "colum",
+       "gloss": "dove",
+       "fold": "colum"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Pádraig",
+     "gender": "male",
+     "from": "Latin (via Irish)",
+     "roots": "Pátraic, from Latin Patricius 'patrician, nobleman'",
+     "meaning": "nobleman",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Patrick; held too sacred to give for most of the Middle Ages, common only from the 17th century",
+     "plain": "Padraig",
+     "origins": [
+      "latin"
+     ],
+     "via": [
+      "irish"
+     ],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Patricius",
+       "gloss": "patrician, nobleman",
+       "fold": "patricius"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Seán",
+     "gender": "male",
+     "from": "Hebrew (via Latin and Norman French)",
+     "roots": "Jehan, from Latin Iohannes, Hebrew Yoḥanan 'God is gracious'",
+     "meaning": "God is gracious",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "came in with the Normans; anglicised John, Shane",
+     "plain": "Sean",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "latin",
+      "norman-french"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "Yoḥanan",
+       "gloss": "God is gracious",
+       "fold": "yohanan"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ],
+     "same": "john"
+    },
+    {
+     "name": "Séamus",
+     "gender": "male",
+     "from": "Hebrew (via Latin and Norman French)",
+     "roots": "James, from Latin Iacobus, Hebrew Yaʿaqov 'he holds the heel'",
+     "meaning": "he holds the heel",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised James",
+     "plain": "Seamus",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "latin",
+      "norman-french"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "Yaʿaqov",
+       "gloss": "he holds the heel",
+       "fold": "yaaqov"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Uilliam",
+     "gender": "male",
+     "from": "Germanic (via Norman French)",
+     "roots": "Willelm: willo 'will, desire' + helm 'helmet, protection'",
+     "meaning": "will-helmet",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised William; the Burkes' Mac Uilliam lordships",
+     "plain": "Uilliam",
+     "origins": [
+      "germanic"
+     ],
+     "via": [
+      "norman-french"
+     ],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "willo",
+       "gloss": "will, desire",
+       "fold": "willo"
+      },
+      {
+       "form": "helm",
+       "gloss": "helmet, protection",
+       "fold": "helm"
+      }
+     ],
+     "partCount": 2,
+     "sources": [],
+     "same": "william"
+    },
+    {
+     "name": "Risteárd",
+     "gender": "male",
+     "from": "Germanic (via Norman French)",
+     "roots": "Richard: rīc 'ruler' + hard 'hard, brave'",
+     "meaning": "brave ruler",
+     "themes": [
+      "rule",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "occasional",
+     "today": "yes",
+     "note": "anglicised Richard",
+     "plain": "Risteard",
+     "origins": [
+      "germanic"
+     ],
+     "via": [
+      "norman-french"
+     ],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "rīc",
+       "gloss": "ruler",
+       "fold": "ric"
+      },
+      {
+       "form": "hard",
+       "gloss": "hard, brave",
+       "fold": "hard"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Toirdhealbhach",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "perhaps toirdhealbhach 'instigator'; some see the Norse god Thor + delb 'shape'",
+     "meaning": "instigator",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 11,
+     "common": "common",
+     "today": "changed",
+     "note": "Toirdelbach Ua Conchobair, high king (d. 1156); anglicised Turlough, Terence",
+     "plain": "Toirdhealbhach",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "toirdhealbhach",
+       "gloss": "instigator",
+       "fold": "toirdhealbhach"
+      },
+      {
+       "form": "delb",
+       "gloss": "shape",
+       "fold": "delb"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Muircheartach",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "muir 'sea' + ceardach 'skilled'",
+     "meaning": "skilled at sea",
+     "themes": [
+      "nature",
+      "craft"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "common",
+     "today": "changed",
+     "note": "Muirchertach Ua Briain, high king (d. 1119); anglicised Murtagh",
+     "plain": "Muircheartach",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "muir",
+       "gloss": "sea",
+       "fold": "muir"
+      },
+      {
+       "form": "ceardach",
+       "gloss": "skilled",
+       "fold": "ceardach"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Murchadh",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "muir 'sea' + cath 'battle'",
+     "meaning": "sea-battle",
+     "themes": [
+      "nature",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "common",
+     "today": "changed",
+     "note": "Murchad son of Brian, killed at Clontarf in 1014; anglicised Murrough",
+     "plain": "Murchadh",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "muir",
+       "gloss": "sea",
+       "fold": "muir"
+      },
+      {
+       "form": "cath",
+       "gloss": "battle",
+       "fold": "cath"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Flann",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "flann 'blood-red, ruddy'",
+     "meaning": "ruddy",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "Flann Sinna, high king (d. 916); also a woman's name",
+     "plain": "Flann",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "flann",
+       "gloss": "blood-red, ruddy",
+       "fold": "flann"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Mathghamhain",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "mathgamain 'bear'",
+     "meaning": "bear",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "changed",
+     "note": "Mathgamain, king of Munster, Brian's elder brother (d. 976); anglicised Mahon",
+     "plain": "Mathghamhain",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "mathgamain",
+       "gloss": "bear",
+       "fold": "mathgamain"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Fiachra",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "perhaps fiach 'raven' + rí 'king'",
+     "meaning": "raven king",
+     "certainty": "uncertain",
+     "themes": [
+      "animal",
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St Fiachra (Fiacre) of Breuil",
+     "plain": "Fiachra",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "fiach",
+       "gloss": "raven",
+       "fold": "fiach"
+      },
+      {
+       "form": "rí",
+       "gloss": "king",
+       "fold": "ri"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Cathaoir",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "perhaps cath 'battle' + a second element of doubtful meaning",
+     "meaning": "battle-man",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Cathair Mór, legendary king of Leinster; anglicised Cahir, Charles",
+     "plain": "Cathaoir",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cath",
+       "gloss": "battle",
+       "fold": "cath"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Breandán",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "perhaps from British, cf. Welsh brenhin 'king'",
+     "meaning": "prince",
+     "certainty": "uncertain",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St Brendan the Navigator; anglicised Brendan",
+     "plain": "Breandan",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "brenhin",
+       "gloss": "king",
+       "fold": "brenhin"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Cainneach",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "cainnech 'fair, comely'",
+     "meaning": "comely",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "changed",
+     "note": "St Cainnech (Canice) of Aghaboe, whose church named Kilkenny; anglicised Kenny",
+     "plain": "Cainneach",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cainnech",
+       "gloss": "fair, comely",
+       "fold": "cainnech"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Fionn",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "finn 'white, fair'",
+     "meaning": "fair",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "Fionn mac Cumhaill of the Fenian tales; anglicised Finn",
+     "plain": "Fionn",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "finn",
+       "gloss": "white, fair",
+       "fold": "finn"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Oisín",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "os 'deer' + -ín (diminutive)",
+     "meaning": "little deer",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Fionn's son, the poet of the Fenian tales",
+     "plain": "Oisin",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "os",
+       "gloss": "deer",
+       "fold": "os"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Lughaidh",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "Lug, the god",
+     "meaning": "of Lug",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 5,
+     "common": "common",
+     "today": "changed",
+     "note": "anglicised Lewy, Louis",
+     "plain": "Lughaidh",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 1,
+     "sources": [
+      "gods",
+      "legend"
+     ]
+    },
+    {
+     "name": "Art",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "art 'bear'",
+     "meaning": "bear",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "yes",
+     "note": "Art mac Cuinn, legendary high king; Art Mac Murchadha, king of Leinster (d. 1417)",
+     "plain": "Art",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "art",
+       "gloss": "bear",
+       "fold": "art"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Conn",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "perhaps conn 'sense, reason', or a word for 'head, chief'",
+     "meaning": "wise head",
+     "certainty": "uncertain",
+     "themes": [
+      "virtue",
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "common",
+     "today": "yes",
+     "note": "Conn Cétchathach (of the Hundred Battles), legendary high king",
+     "plain": "Conn",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "conn",
+       "gloss": "sense, reason",
+       "fold": "conn"
+      },
+      {
+       "form": "for",
+       "gloss": "head, chief",
+       "fold": "for"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Dubhghall",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "dub 'dark' + gall 'foreigner'",
+     "meaning": "dark foreigner",
+     "themes": [
+      "body",
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "changed",
+     "note": "a term for a Danish Viking that became a name; anglicised Dougal",
+     "plain": "Dubhghall",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dub",
+       "gloss": "dark",
+       "fold": "dub"
+      },
+      {
+       "form": "gall",
+       "gloss": "foreigner",
+       "fold": "gall"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Amhlaoibh",
+     "gender": "male",
+     "from": "Old Norse",
+     "roots": "Óláfr: anu 'ancestor' + leifr 'heir'",
+     "meaning": "ancestor's heir",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "common",
+     "today": "changed",
+     "note": "taken from the Norse kings of Dublin; anglicised Auliffe, Humphrey",
+     "plain": "Amhlaoibh",
+     "origins": [
+      "old-norse"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "anu",
+       "gloss": "ancestor",
+       "fold": "anu"
+      },
+      {
+       "form": "leifr",
+       "gloss": "heir",
+       "fold": "leifr"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Ímar",
+     "gender": "male",
+     "from": "Old Norse",
+     "roots": "Ívarr, perhaps ýr 'yew, bow' + herr 'army'",
+     "meaning": "bow-warrior",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "Ímar, founder of the Norse dynasty of Dublin (d. 873)",
+     "plain": "Imar",
+     "origins": [
+      "old-norse"
+     ],
+     "via": [],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "ýr",
+       "gloss": "yew, bow",
+       "fold": "yr"
+      },
+      {
+       "form": "herr",
+       "gloss": "army",
+       "fold": "herr"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Maoilsheachlainn",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "máel 'devotee, tonsured one' + Sechnaill, genitive of Sechnall (St Secundinus)",
+     "meaning": "devotee of St Sechnall",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "changed",
+     "note": "Máel Sechnaill mac Domnaill, high king (d. 1022); anglicised Malachy",
+     "plain": "Maoilsheachlainn",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "máel",
+       "gloss": "devotee, tonsured one",
+       "fold": "mael"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Tomás",
+     "gender": "male",
+     "from": "Aramaic (via Greek and Latin)",
+     "roots": "Thomas, from Aramaic tʾōmā 'twin'",
+     "meaning": "twin",
+     "themes": [
+      "birth",
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised Thomas",
+     "plain": "Tomas",
+     "origins": [
+      "aramaic"
+     ],
+     "via": [
+      "greek",
+      "latin"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "greek",
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "tʾōmā",
+       "gloss": "twin",
+       "fold": "toma"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Pilib",
+     "gender": "male",
+     "from": "Greek (via Latin and Norman French)",
+     "roots": "Philip, from Greek philos 'loving' + hippos 'horse'",
+     "meaning": "lover of horses",
+     "themes": [
+      "animal",
+      "love"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "occasional",
+     "today": "no",
+     "note": "anglicised Philip",
+     "plain": "Pilib",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "latin",
+      "norman-french"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "philos",
+       "gloss": "loving",
+       "fold": "philos"
+      },
+      {
+       "form": "hippos",
+       "gloss": "horse",
+       "fold": "hippos"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "bible"
+     ],
+     "same": "philip"
+    },
+    {
+     "name": "Éamonn",
+     "gender": "male",
+     "from": "Old English (via Norman French)",
+     "roots": "Ēadmund: ēad 'wealth, fortune' + mund 'protection'",
+     "meaning": "wealthy protector",
+     "themes": [
+      "wealth",
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "anglicised Edmond, Ned",
+     "plain": "Eamonn",
+     "origins": [
+      "old-english"
+     ],
+     "via": [
+      "norman-french"
+     ],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "ēad",
+       "gloss": "wealth, fortune",
+       "fold": "ead"
+      },
+      {
+       "form": "mund",
+       "gloss": "protection",
+       "fold": "mund"
+      }
+     ],
+     "partCount": 2,
+     "sources": [],
+     "same": "edmund"
+    },
+    {
+     "name": "Gearóid",
+     "gender": "male",
+     "from": "Germanic (via Norman French)",
+     "roots": "Gerald: gēr 'spear' + walt 'rule'",
+     "meaning": "spear-ruler",
+     "themes": [
+      "war",
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "note": "the Geraldines, earls of Kildare and Desmond; anglicised Garrett, Gerald",
+     "plain": "Gearoid",
+     "origins": [
+      "germanic"
+     ],
+     "via": [
+      "norman-french"
+     ],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "gēr",
+       "gloss": "spear",
+       "fold": "ger"
+      },
+      {
+       "form": "walt",
+       "gloss": "rule",
+       "fold": "walt"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Ualgharg",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "úall 'pride' + garg 'fierce'",
+     "meaning": "proud and fierce",
+     "themes": [
+      "virtue",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 11,
+     "common": "rare",
+     "today": "no",
+     "note": "a name of the Uí Ruairc of Bréifne",
+     "plain": "Ualgharg",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "úall",
+       "gloss": "pride",
+       "fold": "uall"
+      },
+      {
+       "form": "garg",
+       "gloss": "fierce",
+       "fold": "garg"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Faolán",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "fáel 'wolf' + -án (diminutive)",
+     "meaning": "little wolf",
+     "themes": [
+      "animal"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St Fáelán (Fillan); anglicised Phelan",
+     "plain": "Faolan",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "fáel",
+       "gloss": "wolf",
+       "fold": "fael"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Feidhlimidh",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "no settled root; often read as 'ever good'",
+     "meaning": "ever good",
+     "certainty": "uncertain",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "changed",
+     "note": "anglicised Felim, Phelim",
+     "plain": "Feidhlimidh",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "as",
+       "gloss": "ever good",
+       "fold": "as"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Ailill",
+     "gender": "male",
+     "from": "Irish",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "no",
+     "note": "Ailill mac Máta, husband of Medb in the Táin",
+     "plain": "Ailill",
+     "origins": [
+      "irish"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
      "sources": [
       "legend"
      ]
@@ -13096,6 +15779,1315 @@
      "same": "mabel"
     },
     {
+     "name": "Gwerful",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "no",
+     "note": "Gwerful Mechain, the 15th-century poet",
+     "plain": "Gwerful",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Morfudd",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps môr 'sea' + budd 'gain, profit'",
+     "meaning": "gain of the sea",
+     "certainty": "uncertain",
+     "themes": [
+      "nature",
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "no",
+     "note": "the married woman of Dafydd ap Gwilym's love poems",
+     "plain": "Morfudd",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "môr",
+       "gloss": "sea",
+       "fold": "mor"
+      },
+      {
+       "form": "budd",
+       "gloss": "gain, profit",
+       "fold": "budd"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Myfanwy",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps my 'my' + banw, manwy 'fine, rare one'",
+     "meaning": "my fine one",
+     "certainty": "uncertain",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Myfanwy Fychan of Dinas Brân, praised by Hywel ab Einion Lygliw",
+     "plain": "Myfanwy",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "my",
+       "gloss": "my",
+       "fold": "my"
+      },
+      {
+       "form": "manwy",
+       "gloss": "fine, rare one",
+       "fold": "manwy"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gwenffrewi",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "gwen 'white, blessed' + perhaps ffraw 'lively'",
+     "meaning": "blessed and lively",
+     "certainty": "uncertain",
+     "themes": [
+      "faith",
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "rare",
+     "today": "changed",
+     "note": "St Gwenffrewi of Holywell; anglicised Winifred",
+     "plain": "Gwenffrewi",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gwen",
+       "gloss": "white, blessed",
+       "fold": "gwen"
+      },
+      {
+       "form": "ffraw",
+       "gloss": "lively",
+       "fold": "ffraw"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Dwynwen",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps dwyn (of doubtful meaning) + gwen 'white, blessed'",
+     "meaning": "blessed wave",
+     "certainty": "uncertain",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Dwynwen of Llanddwyn, the Welsh saint of lovers",
+     "plain": "Dwynwen",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gwen",
+       "gloss": "white, blessed",
+       "fold": "gwen"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Eluned",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps eilun 'image, idol'",
+     "meaning": "idol",
+     "certainty": "uncertain",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Luned, the maiden of the tale of Owain",
+     "plain": "Eluned",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "eilun",
+       "gloss": "image, idol",
+       "fold": "eilun"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Enid",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps enaid 'soul, life', or Bro Wened (Brittany)",
+     "meaning": "soul",
+     "certainty": "uncertain",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Enid, wife of Geraint in the tale",
+     "plain": "Enid",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "enaid",
+       "gloss": "soul, life",
+       "fold": "enaid"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Rhiannon",
+     "gender": "female",
+     "from": "Brittonic (via Welsh)",
+     "roots": "Celtic *Rīgantonā: *rīgan- 'queen' + -onā (a divine suffix)",
+     "meaning": "great queen",
+     "themes": [
+      "rule",
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Rhiannon of the Mabinogi, thought to be an old goddess",
+     "plain": "Rhiannon",
+     "origins": [
+      "brittonic"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "rīgan",
+       "gloss": "queen",
+       "fold": "rigan"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "gods",
+      "legend"
+     ]
+    },
+    {
+     "name": "Branwen",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "brân 'raven' + gwen 'white, fair'",
+     "meaning": "white raven",
+     "themes": [
+      "animal",
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Branwen, daughter of Llŷr, in the Second Branch of the Mabinogi",
+     "plain": "Branwen",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "brân",
+       "gloss": "raven",
+       "fold": "bran"
+      },
+      {
+       "form": "gwen",
+       "gloss": "white, fair",
+       "fold": "gwen"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Arianrhod",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "arian 'silver' + rhod 'wheel'",
+     "meaning": "silver wheel",
+     "themes": [
+      "wealth",
+      "craft"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Arianrhod, mother of Lleu in the Fourth Branch of the Mabinogi",
+     "plain": "Arianrhod",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "arian",
+       "gloss": "silver",
+       "fold": "arian"
+      },
+      {
+       "form": "rhod",
+       "gloss": "wheel",
+       "fold": "rhod"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Blodeuwedd",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "blodau 'flowers' + gwedd 'face, aspect'",
+     "meaning": "flower-face",
+     "themes": [
+      "nature",
+      "body"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "no",
+     "note": "the woman made of flowers in the Fourth Branch of the Mabinogi",
+     "plain": "Blodeuwedd",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "blodau",
+       "gloss": "flowers",
+       "fold": "blodau"
+      },
+      {
+       "form": "gwedd",
+       "gloss": "face, aspect",
+       "fold": "gwedd"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Cristin",
+     "gender": "female",
+     "from": "Welsh (from Greek)",
+     "roots": "a Welsh form of Christina, from Greek christos 'anointed'",
+     "meaning": "Christian",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "no",
+     "note": "Cristin ferch Gronwy, wife of Owain Gwynedd",
+     "plain": "Cristin",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "christos",
+       "gloss": "anointed",
+       "fold": "christos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Senena",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 13,
+     "common": "rare",
+     "today": "no",
+     "note": "Senena, wife of Gruffudd ap Llywelyn and mother of the last prince",
+     "plain": "Senena",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Tudful",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "no",
+     "note": "St Tudful, who gave her name to Merthyr Tudful",
+     "plain": "Tudful",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Alis",
+     "gender": "female",
+     "from": "Welsh (from Germanic)",
+     "roots": "a Welsh form of Alice: adal 'noble' + heit 'kind, sort'",
+     "meaning": "of noble kind",
+     "themes": [
+      "virtue",
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "plain": "Alis",
+     "origins": [
+      "germanic"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "adal",
+       "gloss": "noble",
+       "fold": "adal"
+      },
+      {
+       "form": "heit",
+       "gloss": "kind, sort",
+       "fold": "heit"
+      }
+     ],
+     "partCount": 2,
+     "sources": [],
+     "same": "alice"
+    },
+    {
+     "name": "Isabel",
+     "gender": "female",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a form of Elizabeth, from Hebrew Elisheba 'my God is an oath'",
+     "meaning": "my God is an oath",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Isabel",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Elisheba",
+       "gloss": "my God is an oath",
+       "fold": "elisheba"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ],
+     "same": "elizabeth"
+    },
+    {
+     "name": "Sioned",
+     "gender": "female",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of Janet, a diminutive of Jane, from Hebrew Yoḥanan 'God is gracious'",
+     "meaning": "God is gracious",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 15,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Sioned",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Yoḥanan",
+       "gloss": "God is gracious",
+       "fold": "yohanan"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Lowri",
+     "gender": "female",
+     "from": "Welsh (from Latin)",
+     "roots": "a Welsh form of Laura, from Latin laurus 'laurel'",
+     "meaning": "laurel",
+     "themes": [
+      "nature"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "common",
+     "today": "yes",
+     "plain": "Lowri",
+     "origins": [
+      "latin"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "laurus",
+       "gloss": "laurel",
+       "fold": "laurus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Elliw",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 15,
+     "common": "occasional",
+     "today": "yes",
+     "plain": "Elliw",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Gwen",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "gwen, feminine of gwyn 'white, fair, blessed'",
+     "meaning": "fair, blessed",
+     "themes": [
+      "body",
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "common",
+     "today": "yes",
+     "plain": "Gwen",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gwyn",
+       "gloss": "white, fair, blessed",
+       "fold": "gwyn"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Eurgain",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "aur 'gold' + cain 'fair, fine'",
+     "meaning": "golden and fair",
+     "themes": [
+      "wealth",
+      "body"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Eurgain of Llaneurgain (Northop)",
+     "plain": "Eurgain",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "aur",
+       "gloss": "gold",
+       "fold": "aur"
+      },
+      {
+       "form": "cain",
+       "gloss": "fair, fine",
+       "fold": "cain"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Tegau",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "teg 'fair, beautiful'",
+     "meaning": "fair one",
+     "themes": [
+      "body"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "no",
+     "note": "Tegau Eurfron, 'golden-breast', a faithful wife of the Arthurian lists",
+     "plain": "Tegau",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "teg",
+       "gloss": "fair, beautiful",
+       "fold": "teg"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Mererid",
+     "gender": "female",
+     "from": "Welsh (from Greek)",
+     "roots": "a Welsh form of Latin margarita, from Greek margarítēs 'pearl'",
+     "meaning": "pearl",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "rare",
+     "today": "yes",
+     "plain": "Mererid",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "margarítēs",
+       "gloss": "pearl",
+       "fold": "margarites"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Heledd",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 9,
+     "common": "rare",
+     "today": "yes",
+     "note": "the princess who mourns her brother Cynddylan in the englynion of Canu Heledd",
+     "plain": "Heledd",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Ceinwen",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "cain 'fair, fine' + gwen 'white, blessed'",
+     "meaning": "fair and blessed",
+     "themes": [
+      "body",
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 5,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Ceinwen of Cerrigceinwen",
+     "plain": "Ceinwen",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cain",
+       "gloss": "fair, fine",
+       "fold": "cain"
+      },
+      {
+       "form": "gwen",
+       "gloss": "white, blessed",
+       "fold": "gwen"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Eleri",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Eleri of Gwytherin",
+     "plain": "Eleri",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Siân",
+     "gender": "female",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of Jane, from French Jeanne, Hebrew Yoḥanan 'God is gracious'",
+     "meaning": "God is gracious",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 16,
+     "common": "common",
+     "today": "yes",
+     "plain": "Sian",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Yoḥanan",
+       "gloss": "God is gracious",
+       "fold": "yohanan"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ],
+     "same": "joan"
+    },
+    {
+     "name": "Elsbeth",
+     "gender": "female",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of Elizabeth, from Hebrew Elisheba 'my God is an oath'",
+     "meaning": "my God is an oath",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 15,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Elsbeth",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Elisheba",
+       "gloss": "my God is an oath",
+       "fold": "elisheba"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Creirwy",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps crair 'treasure, relic' + gwy 'water'",
+     "meaning": "treasure",
+     "certainty": "uncertain",
+     "themes": [
+      "wealth"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "no",
+     "note": "Creirwy, the fair daughter of Ceridwen in the tale of Taliesin",
+     "plain": "Creirwy",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "crair",
+       "gloss": "treasure, relic",
+       "fold": "crair"
+      },
+      {
+       "form": "gwy",
+       "gloss": "water",
+       "fold": "gwy"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Ceridwen",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "perhaps cyrrid 'crooked' or cerdd 'poetry' + gwen 'white, blessed'",
+     "meaning": "blessed poetry",
+     "certainty": "uncertain",
+     "themes": [
+      "craft",
+      "faith"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "the enchantress of the tale of Taliesin",
+     "plain": "Ceridwen",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cyrrid",
+       "gloss": "crooked",
+       "fold": "cyrrid"
+      },
+      {
+       "form": "cerdd",
+       "gloss": "poetry",
+       "fold": "cerdd"
+      },
+      {
+       "form": "gwen",
+       "gloss": "white, blessed",
+       "fold": "gwen"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Annes",
+     "gender": "female",
+     "from": "Welsh (from Greek)",
+     "roots": "a Welsh form of Agnes, from Greek hagnos 'pure, chaste'",
+     "meaning": "chaste",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 14,
+     "common": "occasional",
+     "today": "no",
+     "note": "a later form beside Nest",
+     "plain": "Annes",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "hagnos",
+       "gloss": "pure, chaste",
+       "fold": "hagnos"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Generys",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "rare",
+     "today": "no",
+     "plain": "Generys",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Melangell",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 7,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Melangell of Pennant, protector of hares; Latin Monacella",
+     "plain": "Melangell",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Non",
+     "gender": "female",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Non, mother of St David",
+     "plain": "Non",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
      "name": "Llywelyn",
      "gender": "male",
      "from": "Welsh",
@@ -13768,6 +17760,1377 @@
      ],
      "partCount": 2,
      "sources": []
+    },
+    {
+     "name": "Gwalchmai",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "gwalch 'hawk' + mai 'plain', or Mai 'May'",
+     "meaning": "hawk of the plain",
+     "certainty": "uncertain",
+     "themes": [
+      "animal",
+      "place"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "no",
+     "note": "Arthur's nephew in the tales (Gawain); Gwalchmai ap Meilyr, court poet",
+     "plain": "Gwalchmai",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gwalch",
+       "gloss": "hawk",
+       "fold": "gwalch"
+      },
+      {
+       "form": "mai",
+       "gloss": "plain",
+       "fold": "mai"
+      },
+      {
+       "form": "Mai",
+       "gloss": "May",
+       "fold": "mai"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Meilyr",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps mael 'prince' + a second element of doubtful meaning",
+     "meaning": "princely",
+     "certainty": "uncertain",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 11,
+     "common": "occasional",
+     "today": "no",
+     "note": "Meilyr Brydydd, court poet of Gruffudd ap Cynan",
+     "plain": "Meilyr",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "mael",
+       "gloss": "prince",
+       "fold": "mael"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Cynan",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps cŵn 'chief, lofty' or ci (cyn-) 'hound'",
+     "meaning": "chief",
+     "certainty": "uncertain",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "Gruffudd ap Cynan, king of Gwynedd (d. 1137)",
+     "plain": "Cynan",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cŵn",
+       "gloss": "chief, lofty",
+       "fold": "cwn"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Cadwgan",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "cad 'battle' + a second element of doubtful meaning",
+     "meaning": "battle-glory",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 11,
+     "common": "common",
+     "today": "changed",
+     "note": "Cadwgan ap Bleddyn, prince of Powys (d. 1111); later Cadogan",
+     "plain": "Cadwgan",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cad",
+       "gloss": "battle",
+       "fold": "cad"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Einion",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "einion 'anvil'",
+     "meaning": "anvil",
+     "themes": [
+      "craft"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "common",
+     "today": "yes",
+     "plain": "Einion",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "einion",
+       "gloss": "anvil",
+       "fold": "einion"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Goronwy",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "common",
+     "today": "changed",
+     "note": "Gronw Pebr, Blodeuwedd's lover in the Mabinogi; later Gronow",
+     "plain": "Goronwy",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Ednyfed",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "no",
+     "note": "Ednyfed Fychan, steward of Gwynedd, forebear of the Tudors",
+     "plain": "Ednyfed",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": []
+    },
+    {
+     "name": "Heilyn",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "heilio 'to serve (drink)' + -yn",
+     "meaning": "cupbearer",
+     "themes": [
+      "craft"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "no",
+     "plain": "Heilyn",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "heilio",
+       "gloss": "to serve (drink)",
+       "fold": "heilio"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Ithel",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "Old Welsh Iudhael: iud 'lord' + hael 'generous'",
+     "meaning": "generous lord",
+     "themes": [
+      "rule",
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 8,
+     "common": "common",
+     "today": "yes",
+     "plain": "Ithel",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "iud",
+       "gloss": "lord",
+       "fold": "iud"
+      },
+      {
+       "form": "hael",
+       "gloss": "generous",
+       "fold": "hael"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Trahaearn",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "tra 'very' + haearn 'iron'",
+     "meaning": "strong as iron",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 11,
+     "common": "occasional",
+     "today": "no",
+     "note": "Trahaearn ap Caradog, king of Gwynedd (d. 1081)",
+     "plain": "Trahaearn",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "tra",
+       "gloss": "very",
+       "fold": "tra"
+      },
+      {
+       "form": "haearn",
+       "gloss": "iron",
+       "fold": "haearn"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Seisyll",
+     "gender": "male",
+     "from": "Welsh (from Latin)",
+     "roots": "a Welsh form of the Latin clan name Caecilius, from caecus 'blind'",
+     "meaning": "of the Caecilian clan",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "occasional",
+     "today": "no",
+     "note": "later the surname Cecil",
+     "plain": "Seisyll",
+     "origins": [
+      "latin"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "romance"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "caecus",
+       "gloss": "blind",
+       "fold": "caecus"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Cadell",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "cad 'battle' + -ell (diminutive)",
+     "meaning": "little battle",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "no",
+     "note": "Cadell ap Rhodri, king of Seisyllwg (d. 909)",
+     "plain": "Cadell",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cad",
+       "gloss": "battle",
+       "fold": "cad"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Idwal",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "iud 'lord' + gwal 'wall, rampart'",
+     "meaning": "lord of the rampart",
+     "themes": [
+      "rule",
+      "war"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 10,
+     "common": "common",
+     "today": "no",
+     "note": "Idwal Foel, king of Gwynedd (d. 942)",
+     "plain": "Idwal",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "iud",
+       "gloss": "lord",
+       "fold": "iud"
+      },
+      {
+       "form": "gwal",
+       "gloss": "wall, rampart",
+       "fold": "gwal"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Rhodri",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "rhod 'wheel' + rhi 'king'",
+     "meaning": "wheel-king",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "common",
+     "today": "yes",
+     "note": "Rhodri Mawr, king of most of Wales (d. 878)",
+     "plain": "Rhodri",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "rhod",
+       "gloss": "wheel",
+       "fold": "rhod"
+      },
+      {
+       "form": "rhi",
+       "gloss": "king",
+       "fold": "rhi"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Merfyn",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps môr 'sea' or mawr 'great' + myn 'eminent'",
+     "meaning": "sea-eminent",
+     "certainty": "uncertain",
+     "themes": [
+      "nature",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 9,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Merfyn Frych, king of Gwynedd (d. 844)",
+     "plain": "Merfyn",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "môr",
+       "gloss": "sea",
+       "fold": "mor"
+      },
+      {
+       "form": "mawr",
+       "gloss": "great",
+       "fold": "mawr"
+      },
+      {
+       "form": "myn",
+       "gloss": "eminent",
+       "fold": "myn"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Iago",
+     "gender": "male",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of Jacob, from Latin Iacobus, Hebrew Yaʿaqov 'he holds the heel'",
+     "meaning": "he holds the heel",
+     "themes": [
+      "kin"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Iago ab Idwal, king of Gwynedd (d. 1039)",
+     "plain": "Iago",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Yaʿaqov",
+       "gloss": "he holds the heel",
+       "fold": "yaaqov"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Dewi",
+     "gender": "male",
+     "from": "Welsh (from Hebrew)",
+     "roots": "an early Welsh form of David, from Hebrew dōd 'beloved'",
+     "meaning": "beloved",
+     "themes": [
+      "love"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St David's own name; Dafydd is the later form",
+     "plain": "Dewi",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "dōd",
+       "gloss": "beloved",
+       "fold": "dod"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible",
+      "saint"
+     ],
+     "same": "david"
+    },
+    {
+     "name": "Tomas",
+     "gender": "male",
+     "from": "Aramaic (via Greek and Latin)",
+     "roots": "Thomas, from Aramaic tʾōmā 'twin'",
+     "meaning": "twin",
+     "themes": [
+      "birth",
+      "kin"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "plain": "Tomas",
+     "origins": [
+      "aramaic"
+     ],
+     "via": [
+      "greek",
+      "latin"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "greek",
+      "romance"
+     ],
+     "parts": [
+      {
+       "form": "tʾōmā",
+       "gloss": "twin",
+       "fold": "toma"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Siôn",
+     "gender": "male",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of John, through English and French, from Hebrew Yoḥanan 'God is gracious'",
+     "meaning": "God is gracious",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 15,
+     "common": "common",
+     "today": "yes",
+     "note": "a later form beside Ieuan",
+     "plain": "Sion",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Yoḥanan",
+       "gloss": "God is gracious",
+       "fold": "yohanan"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible"
+     ],
+     "same": "john"
+    },
+    {
+     "name": "Huw",
+     "gender": "male",
+     "from": "Welsh (from Germanic)",
+     "roots": "a Welsh form of Hugh: hugu 'mind, thought'",
+     "meaning": "mind",
+     "themes": [
+      "virtue"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 13,
+     "common": "common",
+     "today": "yes",
+     "plain": "Huw",
+     "origins": [
+      "germanic"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "germanic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "hugu",
+       "gloss": "mind, thought",
+       "fold": "hugu"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Siencyn",
+     "gender": "male",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of Jenkin, the English pet form of John + -kin, from Hebrew Yoḥanan 'God is gracious'",
+     "meaning": "little John",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "common"
+     ],
+     "century": 15,
+     "common": "occasional",
+     "today": "changed",
+     "note": "later the surname Jenkins",
+     "plain": "Siencyn",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Yoḥanan",
+       "gloss": "God is gracious",
+       "fold": "yohanan"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "bible"
+     ]
+    },
+    {
+     "name": "Gwion",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "Gwion Bach, reborn as Taliesin in the tale",
+     "plain": "Gwion",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Taliesin",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "tâl 'brow' + iesin 'shining'",
+     "meaning": "shining brow",
+     "themes": [
+      "body",
+      "fame"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "the 6th-century poet, later the hero of a tale",
+     "plain": "Taliesin",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "tâl",
+       "gloss": "brow",
+       "fold": "tal"
+      },
+      {
+       "form": "iesin",
+       "gloss": "shining",
+       "fold": "iesin"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Myrddin",
+     "gender": "male",
+     "from": "Brittonic (via Welsh)",
+     "roots": "Moridunum, Carmarthen: *mori- 'sea' + *dūno- 'fort'",
+     "meaning": "of the sea-fort",
+     "themes": [
+      "place"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 12,
+     "common": "rare",
+     "today": "yes",
+     "note": "the prophet of early Welsh poetry; Geoffrey of Monmouth's Merlin",
+     "plain": "Myrddin",
+     "origins": [
+      "brittonic"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "mori",
+       "gloss": "sea",
+       "fold": "mori"
+      },
+      {
+       "form": "dūno",
+       "gloss": "fort",
+       "fold": "duno"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Peredur",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps peri 'spears' + dur 'hard, steel'",
+     "meaning": "hard spears",
+     "certainty": "uncertain",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "yes",
+     "note": "the hero of the tale of Peredur (Perceval)",
+     "plain": "Peredur",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "peri",
+       "gloss": "spears",
+       "fold": "peri"
+      },
+      {
+       "form": "dur",
+       "gloss": "hard, steel",
+       "fold": "dur"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Geraint",
+     "gender": "male",
+     "from": "Welsh (from Greek)",
+     "roots": "a Welsh form of Latin Gerontius, from Greek gerōn 'old man'",
+     "meaning": "old man",
+     "themes": [
+      "birth"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 7,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Geraint, king of Dumnonia; the hero of the tale of Geraint and Enid",
+     "plain": "Geraint",
+     "origins": [
+      "greek"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "greek"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "gerōn",
+       "gloss": "old man",
+       "fold": "geron"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
+    },
+    {
+     "name": "Cadfan",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "cad 'battle' + ban 'peak, chief'",
+     "meaning": "battle-chief",
+     "themes": [
+      "war",
+      "rule"
+     ],
+     "ranks": [
+      "ruler",
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "no",
+     "note": "St Cadfan of Tywyn and Bardsey",
+     "plain": "Cadfan",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cad",
+       "gloss": "battle",
+       "fold": "cad"
+      },
+      {
+       "form": "ban",
+       "gloss": "peak, chief",
+       "fold": "ban"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Teilo",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "no accepted root",
+     "meaning": "unknown",
+     "certainty": "unknown",
+     "themes": [],
+     "ranks": [
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Teilo of Llandeilo",
+     "plain": "Teilo",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [],
+     "partCount": 0,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Cadog",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "cad 'battle' + -og (adjective suffix)",
+     "meaning": "warlike",
+     "themes": [
+      "war"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "no",
+     "note": "St Cadog of Llancarfan",
+     "plain": "Cadog",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "cad",
+       "gloss": "battle",
+       "fold": "cad"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Deiniol",
+     "gender": "male",
+     "from": "Welsh (from Hebrew)",
+     "roots": "a Welsh form of Daniel, from Hebrew 'God is my judge'",
+     "meaning": "God is my judge",
+     "themes": [
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "occasional",
+     "today": "yes",
+     "note": "St Deiniol, first bishop of Bangor",
+     "plain": "Deiniol",
+     "origins": [
+      "hebrew"
+     ],
+     "via": [
+      "welsh"
+     ],
+     "originFamilies": [
+      "semitic"
+     ],
+     "viaFamilies": [
+      "celtic"
+     ],
+     "parts": [
+      {
+       "form": "Hebrew",
+       "gloss": "God is my judge",
+       "fold": "hebrew"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "bible",
+      "saint"
+     ],
+     "same": "daniel"
+    },
+    {
+     "name": "Dyfrig",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps dwfr 'water' + rhi 'king'",
+     "meaning": "water-king",
+     "certainty": "uncertain",
+     "themes": [
+      "nature",
+      "rule"
+     ],
+     "ranks": [
+      "noble"
+     ],
+     "century": 6,
+     "common": "rare",
+     "today": "yes",
+     "note": "St Dyfrig (Dubricius)",
+     "plain": "Dyfrig",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "dwfr",
+       "gloss": "water",
+       "fold": "dwfr"
+      },
+      {
+       "form": "rhi",
+       "gloss": "king",
+       "fold": "rhi"
+      }
+     ],
+     "partCount": 2,
+     "sources": [
+      "saint"
+     ]
+    },
+    {
+     "name": "Ifor",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps a native word for 'lord', or Old Norse Ívarr",
+     "meaning": "lord",
+     "certainty": "uncertain",
+     "themes": [
+      "rule"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "occasional",
+     "today": "yes",
+     "note": "Ifor Bach, lord of Senghennydd, who seized Cardiff castle in 1158",
+     "plain": "Ifor",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "for",
+       "gloss": "lord",
+       "fold": "for"
+      }
+     ],
+     "partCount": 1,
+     "sources": []
+    },
+    {
+     "name": "Rhydderch",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "perhaps rhi 'king' + dyrch 'exalted'",
+     "meaning": "exalted king",
+     "certainty": "uncertain",
+     "themes": [
+      "rule",
+      "fame"
+     ],
+     "ranks": [
+      "ruler",
+      "noble",
+      "common"
+     ],
+     "century": 6,
+     "common": "common",
+     "today": "changed",
+     "note": "Rhydderch Hael, king of Strathclyde; later the surname Prothero",
+     "plain": "Rhydderch",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "rhi",
+       "gloss": "king",
+       "fold": "rhi"
+      },
+      {
+       "form": "dyrch",
+       "gloss": "exalted",
+       "fold": "dyrch"
+      }
+     ],
+     "partCount": 2,
+     "sources": []
+    },
+    {
+     "name": "Gwyn",
+     "gender": "male",
+     "from": "Welsh",
+     "roots": "gwyn 'white, fair, blessed'",
+     "meaning": "fair, blessed",
+     "themes": [
+      "body",
+      "faith"
+     ],
+     "ranks": [
+      "noble",
+      "common"
+     ],
+     "century": 12,
+     "common": "common",
+     "today": "yes",
+     "note": "Gwyn ap Nudd, lord of the otherworld in the tales",
+     "plain": "Gwyn",
+     "origins": [
+      "welsh"
+     ],
+     "via": [],
+     "originFamilies": [
+      "celtic"
+     ],
+     "viaFamilies": [],
+     "parts": [
+      {
+       "form": "gwyn",
+       "gloss": "white, fair, blessed",
+       "fold": "gwyn"
+      }
+     ],
+     "partCount": 1,
+     "sources": [
+      "legend"
+     ]
     }
    ],
    "surnameList": [],
@@ -40357,6 +45720,10 @@
     {
      "culture": "arabic",
      "name": "Maryam"
+    },
+    {
+     "culture": "irish",
+     "name": "Máire"
     }
    ],
    "note": "Mary is the Greek and Latin form; it is not on the English list."
@@ -40384,6 +45751,10 @@
     {
      "culture": "english",
      "name": "Isabel"
+    },
+    {
+     "culture": "welsh",
+     "name": "Isabel"
     }
    ],
    "note": "Isabel came through Occitan and Old French."
@@ -40402,6 +45773,14 @@
     {
      "culture": "slavic",
      "name": "Ivan"
+    },
+    {
+     "culture": "welsh",
+     "name": "Siôn"
+    },
+    {
+     "culture": "irish",
+     "name": "Seán"
     }
    ]
   },
@@ -40415,6 +45794,14 @@
     {
      "culture": "welsh",
      "name": "Siwan"
+    },
+    {
+     "culture": "welsh",
+     "name": "Siân"
+    },
+    {
+     "culture": "irish",
+     "name": "Siobhán"
     }
    ],
    "note": "The feminine of John."
@@ -40442,6 +45829,10 @@
     {
      "culture": "welsh",
      "name": "Dafydd"
+    },
+    {
+     "culture": "welsh",
+     "name": "Dewi"
     }
    ]
   },
@@ -40455,6 +45846,10 @@
     {
      "culture": "slavic",
      "name": "Daniil"
+    },
+    {
+     "culture": "welsh",
+     "name": "Deiniol"
     }
    ]
   },
@@ -40482,6 +45877,10 @@
     {
      "culture": "welsh",
      "name": "Marged"
+    },
+    {
+     "culture": "irish",
+     "name": "Mairéad"
     }
    ]
   },
@@ -40495,6 +45894,10 @@
     {
      "culture": "welsh",
      "name": "Catrin"
+    },
+    {
+     "culture": "irish",
+     "name": "Caitríona"
     }
    ]
   },
@@ -40508,6 +45911,10 @@
     {
      "culture": "english",
      "name": "Philip"
+    },
+    {
+     "culture": "irish",
+     "name": "Pilib"
     }
    ]
   },
@@ -40547,6 +45954,10 @@
     {
      "culture": "english",
      "name": "Cecily"
+    },
+    {
+     "culture": "irish",
+     "name": "Síle"
     }
    ]
   },
@@ -40577,6 +45988,10 @@
     {
      "culture": "welsh",
      "name": "Gwilym"
+    },
+    {
+     "culture": "irish",
+     "name": "Uilliam"
     }
    ]
   },
@@ -40607,6 +46022,10 @@
     {
      "culture": "english",
      "name": "Alice"
+    },
+    {
+     "culture": "welsh",
+     "name": "Alis"
     }
    ]
   },
@@ -40737,6 +46156,10 @@
     {
      "culture": "english",
      "name": "Edmund"
+    },
+    {
+     "culture": "irish",
+     "name": "Éamonn"
     }
    ]
   }
@@ -41027,7 +46450,13 @@
    "given": [
     "Fionnghuala",
     "Caintighearn",
-    "Béibhinn"
+    "Béibhinn",
+    "Fionnabhair",
+    "Muireann",
+    "Ailbhe",
+    "Aoibheann",
+    "Cainneach",
+    "Fionn"
    ],
    "surnames": [
     "Ó Néill",
@@ -41299,6 +46728,23 @@
     "Meadhbh",
     "Sorcha",
     "Bláthnaid",
+    "Áine",
+    "Caoimhe",
+    "Muireann",
+    "Sláine",
+    "Damhnait",
+    "Ciarnait",
+    "Cacht",
+    "Raghnailt",
+    "Siobhán",
+    "Síle",
+    "Onóra",
+    "Éabha",
+    "Mairéad",
+    "Aoibheann",
+    "Ríonach",
+    "Lasair",
+    "Brónach",
     "Domhnall",
     "Aodh",
     "Fearghus",
@@ -41306,7 +46752,33 @@
     "Colmán",
     "Cathal",
     "Lorcán",
-    "Conall"
+    "Conall",
+    "Cian",
+    "Ciarán",
+    "Colm",
+    "Pádraig",
+    "Seán",
+    "Séamus",
+    "Uilliam",
+    "Risteárd",
+    "Muircheartach",
+    "Murchadh",
+    "Flann",
+    "Mathghamhain",
+    "Cainneach",
+    "Fionn",
+    "Oisín",
+    "Lughaidh",
+    "Art",
+    "Dubhghall",
+    "Amhlaoibh",
+    "Maoilsheachlainn",
+    "Tomás",
+    "Pilib",
+    "Éamonn",
+    "Gearóid",
+    "Ualgharg",
+    "Faolán"
    ],
    "surnames": [
     "Ó Ceallaigh",
