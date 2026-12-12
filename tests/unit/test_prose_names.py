@@ -135,3 +135,9 @@ def test_a_nickname_or_a_name_the_record_claimed_counts_as_recorded(agent):
     agent.llm = FakeLLM("should not be called")
     scene = {"text": "Theo laughed. Theo always laughed, and Theo meant it."}
     assert agent._hold_prose_names(scene)["found"]["people"] == []
+
+
+def test_repair_finds_an_accented_name_in_its_paragraph():
+    from novel_agent.agent.prose_names import paragraphs_naming
+    paras = ["She stood at the rail.", "A widow in Valparaíso wrote to him."]
+    assert paragraphs_naming(paras, ["Valparaíso"]) == [2]

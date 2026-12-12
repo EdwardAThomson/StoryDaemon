@@ -242,3 +242,31 @@ def test_a_word_capitalised_only_by_opening_a_sentence_is_not_a_person():
     assert candidate_names("Yusuf is wary. Later Yusuf warns her.") == ["Yusuf"]
     assert candidate_names("She obtains the log from Yusuf, who warns her.") == ["Yusuf"]
     assert "Yusuf" in candidate_names("Ada meets Yusuf, the quartermaster, at dawn.")
+
+
+# ---------------------------------------------------------------- 2026-12-12 fixes
+
+def test_accented_names_are_read_whole():
+    # An ASCII-only word read "Valparaíso" as "Valpara" (story-program A/B, 2026-12-11).
+    from novel_agent.agent.name_hygiene import candidate_names
+    assert "Zoë Brontë" in candidate_names("She met Zoë Brontë at the quay.")
+    assert candidate_names("Mr Valparaíso nodded.") == ["Valparaíso"]
+
+
+def test_possessive_is_the_name_itself():
+    from novel_agent.agent.name_hygiene import foreign_names, frequent_names
+    text = ("Godwin's calls beside Roger's. She watched Godwin's hands. "
+            "Then Godwin's voice, and Roger's line.")
+    assert "Godwin's" not in frequent_names(text)
+    assert foreign_names(text, ["Godwin Wolsey", "Roger Norfolk"], frequent_min=3) == []
+    # A curly apostrophe is read the same way.
+    assert foreign_names("She took Hester’s arm.", []) == ["Hester"]
+
+
+def test_ordinary_word_opening_a_sentence_is_not_an_appositive_name():
+    from novel_agent.agent.name_hygiene import candidate_names
+    assert candidate_names("Forward, the lead went over with a splash.") == []
+    # A name in the same position is still caught: it is not an English word.
+    assert candidate_names("Yusuf, the quartermaster, spat over the side.") == ["Yusuf"]
+    # And an ordinary word used as a name mid-sentence still counts.
+    assert "Forward" in candidate_names("She called to Forward. Forward, the bosun, came.")
