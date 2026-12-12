@@ -23,7 +23,11 @@ names the scene's outcome, and an early call shown the outcome gives it away
 and the rest re-performed it).
 
 The prompt is laid out with the repeated parts first (rules, cast, setting,
-scene context) so a provider can reuse them across the scene's calls.
+scene context), then the scene so far, then the step's own parts, with
+llm-backends' cache marks between them (``cache_layout``, on by default), so
+a provider can reuse everything but the step's own tail across the scene's
+calls. The step 4 A/B ran with none of this and cost six times today's
+single call (2026-12-11).
 
 Checks are not part of the story language. The runner can call the general
 writing checks after each writing call (``agent/paragraph_checks.py``:
@@ -117,9 +121,21 @@ def step_task(step: Step, records: StoryRecords) -> str:
 
 
 def step_prompt(plan: ScenePlan, index: int, records: StoryRecords,
-                brief: SceneBrief, scene_context: str, scene_so_far: str) -> str:
-    """The whole request for step ``index`` (0-based) of ``plan``."""
+                brief: SceneBrief, scene_context: str, scene_so_far: str,
+                cache_layout: bool = True) -> str:
+    """The whole request for step ``index`` (0-based) of ``plan``.
+
+    With ``cache_layout`` the request is laid out for prompt caching: the
+    part every step of the scene shares (rules, cast, setting, scene context,
+    loops), a cache mark, then the scene so far with a mark after each
+    paragraph, and only then what is this step's own (its settled facts, its
+    extra context, the turn, its task). llm-backends turns the marks into
+    Anthropic cache points and removes them for every other provider, so the
+    model reads the same text either way. Off puts the scene so far after the
+    shared part with no marks, as before.
+    """
     step = plan.steps[index]
+    brk = _cache_break() if cache_layout else ""
     cast = "\n".join(f"- {records.describe(c)}" for c in plan.cast)
     parts = [
         "You are writing one paragraph of a scene in a novel. The scene is "
@@ -133,21 +149,41 @@ def step_prompt(plan: ScenePlan, index: int, records: StoryRecords,
         parts.append(f"## What This Scene Knows\n\n{scene_context.strip()}")
     if brief.loops.strip():
         parts.append(f"## Open Questions This Scene Touches\n\n{brief.loops.strip()}")
-    parts.append("## The Scene So Far\n\n"
-                 + (scene_so_far.strip() or "(nothing yet: this is the first paragraph)"))
+    so_far = [p for p in scene_so_far.split("\n\n") if p.strip()]
+    if brk:
+        # The heading never changes, and each paragraph ends at a mark, so a
+        # request that grew by one paragraph still meets the last one's cache.
+        head = "\n\n".join(parts) + "\n\n" + brk + "## The Scene So Far\n\n"
+        head += "".join(p.strip() + "\n\n" + brk for p in so_far)
+        if not so_far:
+            head += "(nothing yet: this is the first paragraph)\n\n"
+    else:
+        parts.append("## The Scene So Far\n\n"
+                     + (scene_so_far.strip() or "(nothing yet: this is the first paragraph)"))
+        head = "\n\n".join(parts) + "\n\n"
+    tail_parts: List[str] = []
     settled = records.settled_facts(_step_ids(step, plan.setting))
     if settled and settled.strip():
-        parts.append(f"## Settled Facts for This Paragraph\n\n{settled.strip()}")
+        tail_parts.append(f"## Settled Facts for This Paragraph\n\n{settled.strip()}")
     extra = resolve(step.sees, records)
     if extra:
-        parts.append(f"## Also Known for This Paragraph\n\n{extra}")
+        tail_parts.append(f"## Also Known for This Paragraph\n\n{extra}")
     if step.ending and brief.ending.strip():
-        parts.append(f"## Where the Scene Turns\n\n{brief.ending.strip()}\n\n"
-                     f"This paragraph may land the turn.")
-    parts.append(f"## Your Paragraph ({index + 1} of {len(plan.steps)})\n\n"
-                 f"{step_task(step, records)}\n\n"
-                 f"Reply with the paragraph only: no heading, no notes.")
-    return "\n\n".join(parts)
+        tail_parts.append(f"## Where the Scene Turns\n\n{brief.ending.strip()}\n\n"
+                          f"This paragraph may land the turn.")
+    tail_parts.append(f"## Your Paragraph ({index + 1} of {len(plan.steps)})\n\n"
+                      f"{step_task(step, records)}\n\n"
+                      f"Reply with the paragraph only: no heading, no notes.")
+    return head + "\n\n".join(tail_parts)
+
+
+def _cache_break() -> str:
+    """llm-backends' cache mark, or nothing on a package older than 0.3.0."""
+    try:
+        from llm_backends import CACHE_BREAK
+        return CACHE_BREAK
+    except ImportError:
+        return ""
 
 
 def default_tokens_for_words(words: int) -> int:
@@ -189,6 +225,7 @@ def run_scene(plan: ScenePlan, records: StoryRecords, brief: SceneBrief,
               write: Callable[[str, int], str],
               tokens_for_words: Callable[[int], int] = default_tokens_for_words,
               check: Optional[ParagraphCheck] = None,
+              cache_layout: bool = True,
               ) -> Tuple[str, dict]:
     """(scene text, report). ``write(prompt, max_tokens)`` returns the text.
 
@@ -204,7 +241,7 @@ def run_scene(plan: ScenePlan, records: StoryRecords, brief: SceneBrief,
     report: Dict[str, object] = {"scene": plan.number, "steps": []}
     for i, step in enumerate(plan.steps):
         prompt = step_prompt(plan, i, records, brief, scene_context,
-                             "\n\n".join(paragraphs))
+                             "\n\n".join(paragraphs), cache_layout=cache_layout)
         budget = tokens_for_words(step.word_range()[1])
         text, retried = _write_once(write, prompt, budget)
         if not text:

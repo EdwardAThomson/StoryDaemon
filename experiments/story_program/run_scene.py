@@ -29,6 +29,9 @@ from novel_agent.story_program.records import (MemoryRecords, brief_for_scene,  
                                                known_scenes, name_check_for,
                                                roster_from_memory)
 from novel_agent.agent.paragraph_checks import make_check, stray_finder  # noqa: E402
+from novel_agent.story_program.run import _cache_break  # noqa: E402
+
+CACHE_MARK = _cache_break()
 
 
 def main(argv=None) -> int:
@@ -77,7 +80,8 @@ def main(argv=None) -> int:
         if a.dry_run:
             def write(prompt, max_tokens, _n=[0]):
                 _n[0] += 1
-                (out / f"scene{plan.number}_step{_n[0]:02d}.prompt.md").write_text(prompt)
+                (out / f"scene{plan.number}_step{_n[0]:02d}.prompt.md").write_text(
+                    prompt.replace(CACHE_MARK, ""))
                 return f"[paragraph {_n[0]} would be written here]"
         else:
             from novel_agent.tools.llm_setup import initialize_llm_with_persona

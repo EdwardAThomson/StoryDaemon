@@ -685,3 +685,37 @@ def test_every_kind_the_sampled_plan_uses_can_be_written():
     assert [s.kind for s in plan.steps] == ["SETTING", "TRANSITION", "CHARACTER_DESC", "DIALOGUE"]
     lines = author.target_lines({"SETTING": 2})
     assert "- setting: 2" in lines and "- appearance: at most 1" in lines
+
+
+# ---------------------------------------------------------------- prompt caching
+
+def test_step_prompt_is_laid_out_for_caching():
+    from llm_backends import CACHE_BREAK, strip_cache_breaks
+    plan = compile_good().scenes[0]
+    so_far = "First paragraph.\n\nSecond paragraph."
+    p = step_prompt(plan, 2, FakeRecords(), BRIEF, "SCENE CONTEXT", so_far)
+    pieces = p.split(CACHE_BREAK)
+    # The shared part, one piece per paragraph so far, then the step's own tail.
+    assert len(pieces) == 4
+    assert "## Cast & Naming" in pieces[0] and "SCENE CONTEXT" in pieces[0]
+    assert "First paragraph." not in pieces[0]
+    assert pieces[1].startswith("## The Scene So Far") and "First paragraph." in pieces[1]
+    assert pieces[2].strip() == "Second paragraph."
+    assert "## Your Paragraph (3 of" in pieces[3] and "Second" not in pieces[3]
+    # The model reads exactly the text it read before the marks.
+    off = step_prompt(plan, 2, FakeRecords(), BRIEF, "SCENE CONTEXT", so_far,
+                      cache_layout=False)
+    assert CACHE_BREAK not in off and strip_cache_breaks(p) == off
+    first_on = step_prompt(plan, 0, FakeRecords(), BRIEF, "", "")
+    assert strip_cache_breaks(first_on) == step_prompt(plan, 0, FakeRecords(), BRIEF, "", "",
+                                                       cache_layout=False)
+
+
+def test_each_request_extends_the_last_ones_cached_part():
+    from llm_backends import CACHE_BREAK
+    plan = compile_good().scenes[0]
+    seen = []
+    run_scene(plan, FakeRecords(), BRIEF, lambda p, t: seen.append(p) or f"Para {len(seen)}.")
+    for before, after in zip(seen, seen[1:]):
+        cached = before[:before.rindex(CACHE_BREAK) + 1]
+        assert after.startswith(cached)

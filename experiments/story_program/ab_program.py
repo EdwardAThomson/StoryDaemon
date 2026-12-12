@@ -174,6 +174,9 @@ def main():
                     help="spend cap for this invocation; no call starts past it")
     ap.add_argument("--fake", action="store_true", help="canned model, no network")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
+    ap.add_argument("--retries", type=int, default=1,
+                    help="times a failed tick is tried again (the first run had 0, "
+                         "and one held name ended it)")
     args = ap.parse_args()
 
     sets = ["generation.enable_scene_skeleton=true",
@@ -202,7 +205,7 @@ def main():
     os.chdir(project)
     from novel_agent.cli.main import run
     try:
-        run(n=remaining, project=str(project), checkpoint_interval=0, retries=0)
+        run(n=remaining, project=str(project), checkpoint_interval=0, retries=args.retries)
     except ab.StopRun as e:
         print(f"[sp4] STOPPED: {e}. Spent ${ab.SPENT['usd']:.3f} this invocation.")
         sys.exit(3)
