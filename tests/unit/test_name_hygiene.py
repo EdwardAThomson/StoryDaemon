@@ -270,3 +270,11 @@ def test_ordinary_word_opening_a_sentence_is_not_an_appositive_name():
     assert candidate_names("Yusuf, the quartermaster, spat over the side.") == ["Yusuf"]
     # And an ordinary word used as a name mid-sentence still counts.
     assert "Forward" in candidate_names("She called to Forward. Forward, the bosun, came.")
+
+
+def test_hyphenated_ordinary_word_opening_a_sentence_is_not_a_name():
+    # Every plan of the 2026-12-12 rehearsal opened a sentence this way, and
+    # the plan name hold failed the finale twice on it.
+    text = "Relationship-wise, the scene should deepen the guarded cooperation."
+    assert candidate_names(text) == []
+    assert candidate_names("Anne-Marie, the cook, waited by the door.") == ["Anne-Marie"]
