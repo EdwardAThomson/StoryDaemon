@@ -6,8 +6,10 @@ relationship shifts, beat checks. Until this module nothing read those records
 together, so "a scene that changed nothing" could not be seen. This module
 reads them for one scene and sorts what it finds into three groups:
 
-- **checked**: a change a judge agreed with: a character dead, missing or
-  back, a place destroyed, cut off or restored (``agent/consequences.py``), a
+- **checked**: a change a judge agreed with: a judged scene outcome (a win,
+  loss or part, or a reveal, with its quote found on the page; only when
+  ``coherence.scene_outcome`` is on, see ``scene_outcome.py``), a character
+  dead, missing or back, a place destroyed, cut off or restored (``agent/consequences.py``), a
   question closed (``agent/loop_closure.py``, when ``coherence.loop_closure``
   is on), every one of a beat's checks passing (contracts, off by default).
 - **claimed**: a change only the fact extractor reports, which nothing checked:
@@ -104,6 +106,7 @@ def load_records(project_dir) -> Dict[str, Any]:
         "relationships": (relationships.get("relationships", [])
                           if isinstance(relationships, dict) else []),
         "beats": outline.get("beats", []) if isinstance(outline, dict) else [],
+        "scenes": {r.get("id"): r for r in _entity_files(memory / "scenes") if r.get("id")},
     }
 
 
@@ -172,7 +175,25 @@ def changes_in_scene(records: Dict[str, Any], scene_id: str,
             checked.append({"kind": "beat_checks", "id": beat.get("id", ""),
                             "detail": f"{result['checked']} beat check(s) passed"})
 
+    # Judged scene outcome (agent/scene_outcome.py, coherence.scene_outcome):
+    # a win, loss or part, or a reveal, counts only when its quote was found
+    # in the scene. no_attempt and unconfirmed answers add nothing.
+    outcome = scene_outcome(records, scene_id)
+    if outcome:
+        if outcome.get("outcome") in ("got", "lost", "part") and outcome.get("outcome_confirmed"):
+            checked.append({"kind": f"outcome_{outcome['outcome']}", "id": scene_id,
+                            "detail": outcome.get("want", "")})
+        if outcome.get("reveal") and outcome.get("reveal_confirmed"):
+            checked.append({"kind": "reveal", "id": scene_id, "detail": outcome["reveal"]})
+
     return {"checked": checked, "claimed": claimed}
+
+
+def scene_outcome(records: Dict[str, Any], scene_id: str) -> Optional[Dict[str, Any]]:
+    """The judged outcome stored on the scene record, or None."""
+    scene = (records.get("scenes") or {}).get(scene_id) or {}
+    outcome = (scene.get("metadata") or {}).get("outcome")
+    return outcome if isinstance(outcome, dict) else None
 
 
 def verdict(changes: Dict[str, List[Dict[str, str]]]) -> str:
@@ -191,7 +212,9 @@ def scene_change(project_dir, scene_id: str, closures_judged: bool = True,
         if records is None:
             records = load_records(project_dir)
         changes = changes_in_scene(records, scene_id, closures_judged)
-        return {"verdict": verdict(changes), **changes}
+        outcome = scene_outcome(records, scene_id)
+        return {"verdict": verdict(changes), **changes,
+                "outcome": outcome.get("outcome") if outcome else None}
     except Exception:
         return None
 
@@ -206,7 +229,7 @@ def novel_changes(project_dir, closures_judged: bool = True) -> List[Dict[str, A
         if not scene_id:
             continue
         result = scene_change(project_dir, scene_id, closures_judged, records) or {
-            "verdict": None, "checked": [], "claimed": []}
+            "verdict": None, "checked": [], "claimed": [], "outcome": None}
         rows.append({"scene_id": scene_id, "tick": scene.get("tick"),
                      "title": scene.get("title", ""), **result})
     rows.sort(key=lambda r: (r["tick"] if isinstance(r["tick"], int) else 10**9, r["scene_id"]))
