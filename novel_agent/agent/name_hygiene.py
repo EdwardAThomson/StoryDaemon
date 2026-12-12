@@ -16,7 +16,7 @@ one premise):
 
 Nothing here invents a name or parses one out to use it. The functions find
 name-shaped text so a caller can drop it from a description, say so at
-project creation, or count it in the prose as a gauge. Pure logic: no I/O, no
+project creation, or count it in the prose as a gauge. Pure logic: no I/O but one read of the packaged word table, no
 LLM, no state; every caller must guard it so a hygiene failure never costs a
 scene.
 """
@@ -54,14 +54,31 @@ NOT_NAMES = {
     'Meanwhile', 'Later', 'Earlier', 'Also', 'However', 'Overall',
 }
 
-_WORD = r"[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?"
+def _letters(test) -> str:
+    return "".join(chr(c) for c in range(0xC0, 0x250) if test(chr(c)))
+
+
+# Capitals and small letters, accented ones included: an ASCII-only class read
+# "Valparaíso" as "Valpara", which the prose hold then could not find in the
+# paragraph to repair, so the tick failed (story-program A/B, 2026-12-11).
+UPPER = "A-Z" + _letters(str.isupper)
+LOWER = "a-z" + _letters(str.islower)
+# A capitalised word, with a hyphenated or apostrophe part ("Ann-Marie",
+# "O'Brien"), but never a possessive: "Godwin's" is Godwin.
+# The letter runs are possessive (``++``, Python 3.11) so a pattern that
+# refuses what follows a word ("to Admiralty's") cannot back off a letter and
+# match "Admiralt".
+WORD = (r"[" + UPPER + r"][" + LOWER + r"]++(?:-[" + UPPER + r"]?[" + LOWER + r"]++"
+        r"|'(?!s\b)[" + UPPER + r"]?[" + LOWER + r"]++)?+")
+_WORD = WORD
+LOWER_WORD_RE = re.compile(r"\b[" + LOWER + r"]+\b")
 _TITLE_RE = re.compile(r"\b(" + "|".join(sorted(TITLES)) + r")\.?\s+(" + _WORD + r"(?:\s+" + _WORD + r")?)")
 _APPOSITIVE_RE = re.compile(r"\b(" + _WORD + r"(?:\s+" + _WORD + r")?),\s+(?:a|an|the|his|her|their|its|our|my)\s+[a-z]")
 _RELATIVE_RE = re.compile(r"\b(" + _WORD + r"(?:\s+" + _WORD + r")?),?\s+(?:who|whom|whose)\b")
 _SUBJECT_RE = re.compile(r"(?:^|[.;:!?]\s+|\n\s*)(" + _WORD + r"(?:\s+" + _WORD + r")?)\s+(?:is|was|has|had|who|whose)\b")
 _ATTRIBUTION_RE = re.compile(r"\b(?:said|asked|replied|answered|shouted|whispered|muttered|called|told)\s+(" + _WORD + r")\b")
 _FULL_NAME_RE = re.compile(r"\b(" + _WORD + r"\s+" + _WORD + r")\b")
-_POSSESSIVE_RE = re.compile(r"\b(" + _WORD + r")'s\b")
+_POSSESSIVE_RE = re.compile(r"\b(" + _WORD + r")['’]s\b")
 _TOKEN_RE = re.compile(r"\b(" + _WORD + r")\b")
 _SENTENCE_START_RE = re.compile(r"(?:^|[.;:!?…]\s*|\n\s*|[\"“”‘’'—–-]\s*)(" + _WORD + r")\b")
 PLACE_WORDS = {
@@ -85,11 +102,23 @@ def _clean(candidate: str) -> str:
     return " ".join(words)
 
 
+def ordinary_word(word: str) -> bool:
+    """True when ``word`` is in the English word table the word-origin gauge
+    uses (data/word_origin.json, about 12,900 words). Some names are there too
+    ("Anna", "Roger"), so it is only used where position already makes a name
+    doubtful. A missing table means False, so nothing is dropped."""
+    try:
+        from .word_origin import _table
+        return word.lower() in _table()
+    except Exception:
+        return False
+
+
 def candidate_names(text: str) -> List[str]:
     """Name-shaped spans in ``text``: the person-shaped patterns a premise or a
     description uses to introduce someone. Sorted, without titles."""
     text = text or ""
-    lowered = set(re.findall(r"\b[a-z]+\b", text))
+    lowered = set(LOWER_WORD_RE.findall(text))
     found: Set[str] = set()
     for rx in (_TITLE_RE, _ATTRIBUTION_RE, _POSSESSIVE_RE, _FULL_NAME_RE):
         for m in rx.finditer(text):
@@ -110,6 +139,14 @@ def candidate_names(text: str) -> List[str]:
             if (c and rx is _SUBJECT_RE and " " not in c
                     and m.start(1) in starts and c not in mid_sentence):
                 continue
+            # The same for an ordinary English word before a comma: "Forward,
+            # the lead went over" (a live Opus paragraph, 2026-12-11) is an
+            # adverb. "Yusuf, the quartermaster" opening a sentence is not in
+            # the word list, so it is still caught.
+            if (c and rx is _APPOSITIVE_RE and " " not in c
+                    and m.start(1) in starts and c not in mid_sentence
+                    and ordinary_word(c)):
+                continue
             if c:
                 found.add(c)
     # "the Alcyone", "the Meridian's charts": a capitalised word after "the"
@@ -126,7 +163,7 @@ def frequent_names(text: str, min_count: int = 3) -> List[str]:
     sentence start and never in lower case. This is how a premise name shows
     up in prose: "Yusuf" 128 times, with no title and no attribution to catch."""
     text = text or ""
-    lowered = set(re.findall(r"\b[a-z]+\b", text))
+    lowered = set(LOWER_WORD_RE.findall(text))
     starts = {}
     for m in _SENTENCE_START_RE.finditer(text):
         starts[m.group(1)] = starts.get(m.group(1), 0) + 1

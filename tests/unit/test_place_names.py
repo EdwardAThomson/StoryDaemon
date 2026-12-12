@@ -75,3 +75,14 @@ def test_agent_hook_reads_memory_and_never_raises():
     assert g["unrecorded_places"] == ["Valmouth"]
     agent.memory = None
     assert agent._places_gauge("to Valmouth") is None
+
+
+def test_accented_place_is_read_whole():
+    from novel_agent.agent.place_names import candidate_places
+    assert candidate_places("She sailed to Valparaíso and on to Łódź.") == ["Valparaíso", "Łódź"]
+
+
+def test_possessive_after_a_preposition_is_not_a_place():
+    from novel_agent.agent.place_names import candidate_places
+    # "to Admiralty's office" must not back off to "Admiralt".
+    assert candidate_places("She went to Admiralty's office, then to Arthur's cabin.") == []
