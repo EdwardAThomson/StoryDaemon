@@ -166,6 +166,15 @@ class CharacterGenerateTool(Tool):
             if existing:
                 self.name_generator.register_used_name(existing.full_name)
     
+    def _taken_name_parts(self) -> set:
+        """Every first and family name already on a record, lowercased."""
+        taken = set()
+        for cid in self.memory_manager.list_characters():
+            c = self.memory_manager.load_character(cid)
+            if c:
+                taken.update(p.lower() for p in (c.first_name, c.family_name) if p)
+        return taken
+
     def execute(self, role: str, description: str,
                 name: Optional[str] = None,
                 gender: Optional[str] = None,
@@ -230,6 +239,22 @@ class CharacterGenerateTool(Tool):
             )
             first_name = name_result["first_name"]
             family_name = name_result["last_name"]
+            if kin is None:
+                # A stranger shares no part of anyone's name: no second
+                # Haverford beside the captain, no second Tuko (2026-12-12
+                # rehearsal: three walk-ons took the captain's, the
+                # protagonist's and a clerk's surnames, and a language bank
+                # gave "Tuko" to two people of different genders). Redraw;
+                # after 20 draws keep the last one rather than fail a tick.
+                taken = self._taken_name_parts()
+                for _ in range(20):
+                    parts = {p.lower() for p in (first_name, family_name) if p}
+                    if not parts & taken:
+                        break
+                    name_result = self.name_generator.generate_name(
+                        gender=char_gender, genre=self.genre, title=title or None, **extra)
+                    first_name = name_result["first_name"]
+                    family_name = name_result["last_name"]
             if kin is not None and kin.family_name:
                 family_name = kin.family_name
                 taken_names = {c.full_name.lower() for c in self._characters()}
@@ -447,7 +472,7 @@ class WalkOnTool(Tool):
             parameters={
                 "role": {
                     "type": "string",
-                    "description": "The walk-on's job or place in the scene, e.g. 'leadsman', 'master's mate', 'harbour clerk'",
+                    "description": "The walk-on's job in one to three words, e.g. 'leadsman', 'master's mate', 'harbour clerk'. Not a sentence about the scene.",
                 },
                 "gender": {
                     "type": "string",
@@ -473,11 +498,45 @@ class WalkOnTool(Tool):
         self.character_tool = character_tool
         self.memory_manager = character_tool.memory_manager
 
-    @staticmethod
-    def _role_key(role: str) -> str:
-        key = re.sub(r"[^a-z' ]+", " ", (role or "").lower())
+    # Where a planner's role sentence stops being the job: "passing
+    # maintenance clerk who notices the lockout", "file clerk or copy
+    # assistant needed for the brig" (2026-12-12 rehearsal: seven "passing
+    # maintenance clerks", each a new person, because every role was a
+    # different sentence).
+    _ROLE_CUT = re.compile(
+        r"\s*[,;(]|\s+(?:who|which|that|or|and|if|needed|for|to|at|in|on|with|from)(?![\w-])",
+        re.I)
+    # Words that say when or how the person shows up, not what they are.
+    _ROLE_DROP = {"passing", "brief", "briefly", "early", "morning", "late",
+                  "night", "nearby", "another", "other", "second", "new",
+                  "random", "unnamed", "minor", "background"}
+
+    @classmethod
+    def _short_role(cls, role: str) -> str:
+        """The job alone, as written: 'passing maintenance clerk who ...' ->
+        'maintenance clerk'. Falls back to the whole role if nothing is left."""
+        text = re.sub(r"^\s*(?:the|a|an)\s+", "", (role or "").strip(), flags=re.I)
+        head = cls._ROLE_CUT.split(text, maxsplit=1)[0].strip()
+        words = [w for w in head.split()
+                 if re.sub(r"[^a-z]", "", w.lower()) not in cls._ROLE_DROP
+                 and not all(re.sub(r"[^a-z]", "", p) in cls._ROLE_DROP
+                             for p in w.lower().split("-"))]
+        return " ".join(words) or (role or "").strip()
+
+    @classmethod
+    def _role_key(cls, role: str) -> str:
+        key = re.sub(r"[^a-z' ]+", " ", cls._short_role(role).lower())
         key = re.sub(r"^(?:the|a|an)\s+", "", key.strip())
         return re.sub(r"\s+", " ", key).strip()
+
+    @staticmethod
+    def _same_role(a: str, b: str) -> bool:
+        """One key ends the other on a word boundary: 'watchman' is the
+        'doorway watchman', 'clerk' is the 'file clerk'."""
+        if not a or not b:
+            return False
+        short, long_ = sorted((a, b), key=len)
+        return long_ == short or long_.endswith(" " + short)
 
     def _people_of(self, affiliation: Optional[str]) -> str:
         gen = getattr(self.character_tool, "name_generator", None)
@@ -499,7 +558,8 @@ class WalkOnTool(Tool):
         for cid in sorted(self.memory_manager.list_characters()):
             c = self.memory_manager.load_character(cid)
             c_people = ((c.metadata or {}).get("worldgen") or {}).get("people", "") if c else ""
-            if (c and (c.metadata or {}).get("walk_on") and self._role_key(c.role) == key
+            if (c and (c.metadata or {}).get("walk_on")
+                    and self._same_role(self._role_key(c.role), key)
                     and c_people == people):
                 return {"success": True, "character_id": c.id, "name": c.full_name,
                         "gender": c.gender, "age_group": c.age_group, "role": c.role,
@@ -508,14 +568,15 @@ class WalkOnTool(Tool):
         require_gender(gender, "character.walk_on")
         require_age_group(age_group, "character.walk_on")
         extra = {"affiliation": affiliation.strip()} if (affiliation or "").strip() else {}
+        short = self._short_role(role)
         out = self.character_tool.execute(
-            role=role.strip(), description=f"A walk-on: the {key}.",
+            role=short, description=f"A walk-on: the {key}.",
             gender=gender, age_group=age_group, **extra)
         c = self.memory_manager.load_character(out["character_id"])
         if c is not None and not out.get("duplicate"):
             c.metadata = dict(c.metadata or {}, walk_on=True)
             self.memory_manager.save_character(c)
-        out["role"] = role.strip()
+        out["role"] = short
         out["existing"] = False
         return out
 
