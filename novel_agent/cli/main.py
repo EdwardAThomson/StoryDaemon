@@ -441,6 +441,15 @@ def new(
             "it decides which personas fit and is never guessed."
         )
     ),
+    goal: Optional[str] = typer.Option(
+        None,
+        "--goal",
+        help=(
+            "The story's main goal, one sentence (the foundation's primary_goal). "
+            "The throughline check measures every scene against it; without it "
+            "that check has nothing to measure."
+        )
+    ),
     book_kind: Optional[str] = typer.Option(
         None,
         "--book-kind",
@@ -695,6 +704,20 @@ def new(
             from .foundation import apply_book_fields
             apply_book_fields(foundation, book_kind, reader_age, cruel_world)
 
+        # The story's goal, when given on the command line (a different one in
+        # the foundation file is refused, like the book fields).
+        if (goal or "").strip():
+            if foundation is None:
+                typer.echo("❌ --goal belongs to a story foundation; give one "
+                           "(--foundation, the wizard, or the foundation options).", err=True)
+                raise typer.Exit(1)
+            stated = (foundation.primary_goal or "").strip()
+            if stated and stated != goal.strip():
+                typer.echo(f"❌ The goal is given twice and disagrees: {goal.strip()!r} on "
+                           f"the command line, {stated!r} in the foundation.", err=True)
+                raise typer.Exit(1)
+            foundation.primary_goal = goal.strip()
+
         # Create project with optional foundation, LLM overrides, and plot config
         project_dir = create_novel_project(
             name,
@@ -749,6 +772,14 @@ def new(
             typer.echo(f"\n📚 Story foundation set:")
             typer.echo(f"   Genre: {foundation.genre}")
             typer.echo(f"   Setting: {foundation.setting}")
+            if (foundation.primary_goal or "").strip():
+                typer.echo(f"   Goal: {foundation.primary_goal}")
+            else:
+                # 2026-12-12 rehearsal: no goal was set, the automatic one
+                # never came, and the throughline check measured nothing for
+                # the whole novel.
+                typer.echo("   ⚠️  No story goal: the throughline check will measure "
+                           "nothing. Set primary_goal in the foundation or pass --goal.")
         
         if plot_config and plot_config.get("use_plot_first"):
             typer.echo(f"\n📋 Plot-first mode enabled:")
