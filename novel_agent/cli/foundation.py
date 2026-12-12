@@ -327,11 +327,14 @@ def prompt_for_foundation() -> tuple[StoryFoundation, Dict[str, Any]]:
     return foundation, plot_config
 
 
-def load_foundation_from_file(file_path: Path) -> StoryFoundation:
+def load_foundation_from_file(file_path: Path,
+                              defaults: Optional[Dict[str, str]] = None) -> StoryFoundation:
     """Load story foundation from YAML file.
     
     Args:
         file_path: Path to YAML file containing foundation
+        defaults: Values for fields the file leaves out (with ``--world``,
+            the world's genre and setting); a field the file gives wins
     
     Returns:
         StoryFoundation object
@@ -349,6 +352,11 @@ def load_foundation_from_file(file_path: Path) -> StoryFoundation:
     except yaml.YAMLError as e:
         raise ValueError(f"Invalid YAML file: {e}")
     
+    data = dict(data or {})
+    for field, value in (defaults or {}).items():
+        if value and not str(data.get(field) or "").strip():
+            data[field] = value
+
     # Validate required fields
     required_fields = ["genre", "premise", "protagonist_archetype", "setting", "tone"]
     missing_fields = [field for field in required_fields if field not in data]
