@@ -109,7 +109,12 @@ def ordinary_word(word: str) -> bool:
     doubtful. A missing table means False, so nothing is dropped."""
     try:
         from .word_origin import _table
-        return word.lower() in _table()
+        table = _table()
+        # A hyphenated word is ordinary when every part is: "Relationship-wise,
+        # the scene should..." opened a live plan sentence on every tick of
+        # the 2026-12-12 rehearsal and failed its finale twice.
+        parts = [p for p in word.lower().split('-') if p]
+        return bool(parts) and all(p in table for p in parts)
     except Exception:
         return False
 
