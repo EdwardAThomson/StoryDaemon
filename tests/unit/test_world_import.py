@@ -600,3 +600,26 @@ def test_novel_new_rejects_unknown_world_before_creating_anything():
             "--world", str(Path(tmpdir) / "missing.json")])
         assert result.exit_code == 1
         assert "not found" in result.output
+
+
+def test_goal_on_the_command_line_becomes_the_primary_goal():
+    # 2026-12-12 rehearsal: no goal, so the throughline check measured nothing.
+    pytest.importorskip("llm_backends")
+    pytest.importorskip("chromadb")
+    from typer.testing import CliRunner
+    from novel_agent.cli import main as cli_main
+
+    runner = CliRunner()
+    with tempfile.TemporaryDirectory() as tmpdir:
+        base = ["new", "g", "--dir", tmpdir, "--no-interactive",
+                "--protagonist-gender", "female", "--protagonist-age", "adult",
+                "--world", str(FIXTURES / "sector-small.json")]
+        result = runner.invoke(cli_main.app, base)
+        assert result.exit_code == 0 and "No story goal" in result.output
+        result = runner.invoke(cli_main.app, ["new", "g2"] + base[2:] + [
+            "--goal", "Get the secret through the chokepoint alive."])
+        assert result.exit_code == 0, result.output
+        project = next(Path(tmpdir).glob("g2_*"))
+        goals = json.loads((project / "state.json").read_text())["story_goals"]
+        assert goals["primary"]["description"] == "Get the secret through the chokepoint alive."
+        assert goals["primary"]["source"] == "user_specified"
