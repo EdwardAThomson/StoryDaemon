@@ -663,7 +663,16 @@ def new(
             llm_backend_override, llm_model_override = _prompt_for_llm_selection()
         elif foundation_file:
             # Load from file
-            foundation = load_foundation_from_file(foundation_file)
+            # With --world the file may leave genre and setting out; the
+            # world's fill them, as the --world help says (a 2026-12-12
+            # rehearsal had to add them by hand).
+            world_defaults = None
+            if world_entities is not None:
+                world_defaults = {"genre": world_entities.genre,
+                                  "setting": _foundation_from_world(
+                                      world_entities,
+                                      language_entities=language_entities).setting}
+            foundation = load_foundation_from_file(foundation_file, defaults=world_defaults)
             typer.echo(f"✅ Loaded foundation from: {foundation_file}")
         elif world_entities is not None:
             # The world supplies genre and setting wherever the user did not;
