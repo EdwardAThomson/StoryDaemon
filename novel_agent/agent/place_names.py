@@ -15,9 +15,10 @@ failure never costs a scene. Nothing reads its result.
 import re
 from typing import Iterable, List, Set
 
-from .name_hygiene import NOT_NAMES, PLACE_WORDS, TITLES, known_name_parts
+from .name_hygiene import (LOWER_WORD_RE, NOT_NAMES, PLACE_WORDS, TITLES, WORD,
+                           known_name_parts)
 
-_WORD = r"[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?"
+_WORD = WORD
 _NAME = _WORD + r"(?:\s+" + _WORD + r"){0,2}"
 
 # Words after which a capitalised word is very likely a place: "rode to
@@ -27,7 +28,7 @@ _PREPOSITIONS = ("in", "at", "to", "from", "toward", "towards", "into", "near",
                  "around", "reach", "reached", "reaching", "leaving", "left",
                  "entered", "since", "via", "off", "along")
 _AFTER_PREPOSITION_RE = re.compile(
-    r"\b(?:" + "|".join(_PREPOSITIONS) + r")\s+(?:the\s+)?(" + _NAME + r")")
+    r"\b(?:" + "|".join(_PREPOSITIONS) + r")\s+(?:the\s+)?(" + _NAME + r")(?!'s\b)")
 
 # Heads that mark a place on their own. The person gauge's PLACE_WORDS also
 # holds institutions (Company, Society, Ship); only the geographic ones are
@@ -99,7 +100,7 @@ def candidate_places(text: str) -> List[str]:
     in lower case is a common word ("to Port" vs "the port") and is dropped,
     unless it is the head of a compound ("Graywater Bay")."""
     text = _plain(text)
-    lowered = set(re.findall(r"\b[a-z]+\b", text))
+    lowered = set(LOWER_WORD_RE.findall(text))
     found: Set[str] = set()
     for rx in (_NAME_THEN_HEAD_RE, _HEAD_OF_NAME_RE):
         for m in rx.finditer(text):
