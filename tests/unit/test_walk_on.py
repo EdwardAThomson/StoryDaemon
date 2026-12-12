@@ -65,3 +65,57 @@ def test_the_planner_is_offered_walk_ons(tool):
     registry = ToolRegistry()
     registry.register(tool)
     assert "character.walk_on" in registry.get_tools_description()
+
+
+def test_a_role_written_as_a_sentence_is_one_person(tool):
+    # 2026-12-12 rehearsal: seven "passing maintenance clerk who ..." roles,
+    # each a different sentence, made seven people.
+    a = tool.execute(role="passing maintenance clerk who notices the lockout",
+                     gender="female", age_group="adult")
+    b = tool.execute(role="passing maintenance clerk who briefly confirms the power flicker",
+                     gender="female", age_group="adult")
+    assert b["character_id"] == a["character_id"] and b["existing"] is True
+    c = tool.memory_manager.load_character(a["character_id"])
+    assert c.role == "maintenance clerk"
+    d = tool.execute(role="file clerk or copy assistant needed for the brig",
+                     gender="male", age_group="adult")
+    assert d["role"] == "file clerk" and d["character_id"] != a["character_id"]
+
+
+def test_a_role_with_a_place_word_in_front_is_the_same_person(tool):
+    a = tool.execute(role="watchman", gender="male", age_group="adult")
+    b = tool.execute(role="doorway watchman or messenger who may interrupt",
+                     gender="male", age_group="adult")
+    assert b["character_id"] == a["character_id"]
+
+
+def test_a_hyphenated_role_keeps_its_words():
+    assert WalkOnTool._short_role("lady-in-waiting") == "lady-in-waiting"
+    assert WalkOnTool._short_role("the master's mate") == "master's mate"
+
+
+class ClashingNames:
+    """A generator whose first draws repeat names already on the roster."""
+    def __init__(self, draws):
+        self.draws = list(draws)
+
+    def register_used_name(self, name):
+        pass
+
+    def generate_name(self, gender, genre="scifi", title=None, **kw):
+        first, last = self.draws.pop(0)
+        return {"first_name": first, "last_name": last, "gender": gender, "title": ""}
+
+
+def test_a_stranger_shares_no_part_of_anyone_s_name(tmp_path):
+    d = tmp_path / "n_1a2b3c4d"
+    d.mkdir()
+    (d / "state.json").write_text(json.dumps({"current_tick": 1}))
+    m = MemoryManager(d)
+    gen = ClashingNames([("Percival", "Haverford"), ("Theobald", "Haverford"),
+                         ("Percival", "Blake"), ("Edward", "Cooper")])
+    t = CharacterGenerateTool(m, Vec(), gen, genre="historical")
+    t.execute(role="captain", description="The captain.", gender="male", age_group="adult")
+    out = t.execute(role="clerk", description="A clerk.", gender="male", age_group="adult")
+    c = m.load_character(out["character_id"])
+    assert (c.first_name, c.family_name) == ("Edward", "Cooper")
