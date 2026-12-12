@@ -42,6 +42,7 @@ Read the scene and say whether the event actually happens in it.
 - "yes": the event happens on the page.
 - "partly": some of it happens, but not all (say what is missing).
 - "no": it does not happen. Planning it, preparing for it, ordering it, intending it, fearing it or talking about it is not it happening, and neither is a summary saying it will happen later.
+Judge the event exactly as written. If the event is itself an order, a plan, a warning or a decision (for example "the captain orders the boat readied"), then that order, plan, warning or decision being made on the page is the event happening; do not ask for what it leads to.
 
 For "yes" or "partly", quote, word for word from the scene, the ONE sentence where it happens. Empty string for "no".
 

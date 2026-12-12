@@ -8,9 +8,7 @@ reads them for one scene and sorts what it finds into three groups:
 
 - **checked**: a change a judge agreed with: a judged scene outcome that was
   decided (a win or a loss, with its quote found on the page; only when
-  ``coherence.scene_outcome`` is on, see ``scene_outcome.py``), a beat's
-  planned event found on the page (``beat_event.py``, when
-  ``coherence.beat_event_check`` is on), a character
+  ``coherence.scene_outcome`` is on, see ``scene_outcome.py``), a character
   dead, missing or back, a place destroyed, cut off or restored (``agent/consequences.py``), a
   question closed (``agent/loop_closure.py``, when ``coherence.loop_closure``
   is on), every one of a beat's checks passing (contracts, off by default).
@@ -178,15 +176,10 @@ def changes_in_scene(records: Dict[str, Any], scene_id: str,
             checked.append({"kind": "beat_checks", "id": beat.get("id", ""),
                             "detail": f"{result['checked']} beat check(s) passed"})
 
-    # Beat event (agent/beat_event.py, coherence.beat_event_check): a judge
-    # found the beat's planned event on the page, quote checked.
-    for beat in records.get("beats", []):
-        if beat.get("executed_in_scene") != scene_id:
-            continue
-        check = beat.get("event_check") or {}
-        if check.get("happened") == "yes" and check.get("confirmed"):
-            checked.append({"kind": "beat_event", "id": beat.get("id", ""),
-                            "detail": beat.get("description", "")})
+    # The beat event check (agent/beat_event.py) is reported beside the
+    # verdict, never counted in it: in the rehearsal the beats were small
+    # steps (copy a passage, notice a mark), so "the beat happened" did not
+    # mean the story moved, and counting it made 10 of 12 scenes "moved".
 
     # Judged scene outcome (agent/scene_outcome.py, coherence.scene_outcome):
     # only a decided win or loss with its quote on the page is checked. A

@@ -8,7 +8,7 @@ import pytest
 from novel_agent.agent.agent import StoryAgent
 from novel_agent.agent.beat_event import (confirm, happened, judge_beat_event,
                                           parse_answer)
-from novel_agent.agent.scene_change import (MAYBE, MOVED, same_want, scene_change,
+from novel_agent.agent.scene_change import (MAYBE, same_want, scene_change,
                                             want_runs)
 from novel_agent.agent.scene_outcome import record_on_scene
 from novel_agent.cli.commands.changes import display_changes, get_changes_info
@@ -72,6 +72,7 @@ def test_judge_budget_prompt_and_failures():
     assert judge.budgets == [300 + 1000]
     assert EVENT in judge.prompts[0] and SCENE in judge.prompts[0]
     assert "Planning it, preparing for it" in judge.prompts[0]
+    assert "If the event is itself an order, a plan" in judge.prompts[0]
 
     class Broken:
         def generate(self, prompt, max_tokens=None):
@@ -113,8 +114,8 @@ def test_agent_hook_records_on_the_beat_and_scene_change_reads_it(novel):
     stored = json.loads((project / "plot_outline.json").read_text())["beats"][0]
     assert stored["event_check"]["confirmed"] is True and stored["status"] == "completed"
     change = scene_change(project, "S010")
-    assert change["verdict"] == MOVED and change["beat_event"] == "yes"
-    assert [c["kind"] for c in change["checked"]] == ["beat_event"]
+    # Shown beside the verdict, never counted in it.
+    assert change["beat_event"] == "yes" and change["checked"] == []
 
     agent = _agent(project, memory, config, FakeJudge(_reply(happened="no")))
     StoryAgent._check_beat_event(agent, beat, SCENE)

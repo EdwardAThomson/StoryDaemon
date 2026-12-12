@@ -36,7 +36,7 @@ def display_changes(info: Dict[str, Any], verbose: bool = False) -> None:
         return
     print("Did each scene change the story?")
     print("  moved = a judge agreed (a death or loss, a question closed, beat checks passed,")
-    print("          the beat's event found on the page, a scene ending won or lost)")
+    print("          a scene ending won or lost)")
     print("  maybe = not checked (new goal, belief, item, relationship, question;")
     print("          an ending only partly won, a reveal on its own)")
     print("  STILL = nothing but mood or description changed")
