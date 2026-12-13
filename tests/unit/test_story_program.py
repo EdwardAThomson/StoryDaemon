@@ -76,19 +76,19 @@ def test_program_is_never_executed():
     # before anything is built
     src = '__import__("os").system("echo hi")\n' + scene_with('paragraph("action", C000, "x")')
     probs = problems_of(src)
-    assert any("Attribute is not allowed" in p for p in probs)
+    assert any("dots are not allowed" in p for p in probs)
 
 
 @pytest.mark.parametrize("src, expect", [
-    ("import os\n", "Import is not allowed"),
+    ("import os\n", "imports are not allowed"),
     ("x = open('f')\n", "only the story functions"),
-    ("x = C000.name\n", "Attribute is not allowed"),
-    ("for i in [1]:\n    x = i\n", "For is not allowed"),
-    ("x = lambda: 1\n", "Lambda is not allowed"),
+    ("x = C000.name\n", "dots are not allowed"),
+    ("for i in [1]:\n    x = i\n", "loops are not allowed"),
+    ("x = lambda: 1\n", "new functions cannot be defined"),
     ("x = 1 - 2\n", "only + is allowed"),
     ("_x = 1\n", "names starting with _"),
-    ("x = [c for c in [C000]]\n", "ListComp is not allowed"),
-    ("def f():\n    pass\n", "FunctionDef is not allowed"),
+    ("x = [c for c in [C000]]\n", "loops are not allowed"),
+    ("def f():\n    pass\n", "new functions cannot be defined"),
 ])
 def test_non_story_code_is_refused(src, expect):
     assert any(expect in p for p in problems_of(src))
@@ -719,3 +719,126 @@ def test_each_request_extends_the_last_ones_cached_part():
     for before, after in zip(seen, seen[1:]):
         cached = before[:before.rindex(CACHE_BREAK) + 1]
         assert after.startswith(cached)
+
+
+# ---------------------------------------------------------------- checker faults found 2026-12-13
+#
+# Step 4's second scene was refused twice and fell back to today's writer.
+# Both refusals were the checker's doing: the word count read a third low, and
+# a reading error used up the only resend before the story checks had run.
+
+from novel_agent.agent.scene_skeleton import (  # noqa: E402
+    _word_range, mean_expected_words, mode_word_stats)
+from novel_agent.story_program.program import expected_words  # noqa: E402
+
+# The kind mix of the program the agent wrote for that scene (20 steps), and
+# the mix Python had sampled for it (22 paragraphs, sized to 1,400 words).
+REFUSED_MIX = {"transition": 1, "setting": 1, "appearance": 2, "action": 4,
+               "thoughts": 1, "background": 1}
+REFUSED_DIALOG = 10
+SAMPLED_PLAN = (["SETTING"] + ["CHARACTER_DESC"] * 2 + ["DIALOGUE"] * 11
+                + ["ACTION"] * 5 + ["INTERIORITY", "LORE", "TRANSITION"])
+
+
+def mix_program(mix, dialogs, extra=""):
+    steps = [f'paragraph("{kind}", C000, "step {kind} {i}")'
+             for kind, n in mix.items() for i in range(n)]
+    steps += [f'dialog(C000, C001, "aim {i}"{extra})' for i in range(dialogs)]
+    return scene_with(", ".join(steps), ctx="context(4) + facts(scenes[3])")
+
+
+def test_a_step_counts_as_its_kind_s_average_as_the_paragraph_plan_counts_it():
+    plan = compile_program(mix_program(REFUSED_MIX, REFUSED_DIALOG), ROSTER).scenes[0]
+    modes = [s.kind for s in plan.steps]
+    assert plan.planned_words() == round(mean_expected_words(modes))
+    # the average sits above the middle of the range the writer is shown
+    lo, hi = _word_range("DIALOGUE")
+    assert expected_words("DIALOGUE") == mode_word_stats()["DIALOGUE"]["mean"]
+    assert expected_words("DIALOGUE") > (lo + hi) / 2
+
+
+def test_python_s_own_sampled_plan_counts_as_about_its_budget():
+    # by the old count this plan came to 1,053 words against a 1,050 floor
+    counted = sum(expected_words(m) for m in SAMPLED_PLAN)
+    assert 1250 <= counted <= 1550
+
+
+def test_the_program_refused_as_963_words_is_inside_a_1400_word_budget():
+    prog = compile_program(mix_program(REFUSED_MIX, REFUSED_DIALOG), ROSTER,
+                           word_budgets={4: 1400})
+    assert 1050 <= prog.scenes[0].planned_words() <= 1750
+
+
+def test_short_and_long_move_a_step_s_count():
+    def words(extra):
+        src = scene_with(f'dialog(C000, C001, "aim"{extra})')
+        return compile_program(src, ROSTER).scenes[0].steps[0].expected_words()
+    assert words(', length="short"') < words("") < words(', length="long"')
+
+
+def test_a_budget_refusal_says_how_the_count_is_made_and_what_to_do():
+    probs = problems_of(GOOD, known_scenes=[0, 1, 2, 3], word_budgets={4: 3000})
+    assert any("counts as its kind's average" in p and "add steps" in p for p in probs)
+
+
+def test_refusals_are_in_plain_words():
+    probs = problems_of(scene_with('dialog(C000, C000 if False else C001, "aim")'))
+    assert probs == ["line 1: 'if' is not allowed; write the value itself (for a "
+                     "person or place, the bare id)"]
+    probs = problems_of(scene_with('transition(C000, "the lead goes over again")'))
+    assert 'write paragraph("transition", pov, what)' in probs[0]
+    assert "IfExp" not in probs[0]
+    assert "spelt dialog" in problems_of(scene_with('dialogue(C000, C001, "aim")'))[0]
+
+
+def test_a_refusal_says_how_far_the_checker_got():
+    def stage(source, **kw):
+        with pytest.raises(ProgramError) as e:
+            compile_program(source, ROSTER, **kw)
+        return e.value.stage
+    assert stage(scene_with('dialog(C000, C000 if False else C001, "aim")')) == "read"
+    assert stage("scenes[4] = scene(") == "read"
+    assert stage(scene_with('transition(C000, "x")')) == "read"
+    assert stage(GOOD, known_scenes=[0, 1, 2, 3], word_budgets={4: 3000}) == "story"
+
+
+IF_LINE = GOOD.replace('dialog(C001, C000, "deflect with a half-truth")',
+                       'dialog(C001, C000 if False else C000, "deflect with a half-truth")')
+DEAD_SPEAKER = GOOD.replace('dialog(C001, C000, "deflect with a half-truth")',
+                            'dialog(C002, C000, "deflect with a half-truth")')
+
+
+def test_a_reading_error_does_not_use_up_the_story_resend():
+    # the 2026-12-13 sequence: an 'if', then a story problem the first check
+    # never reached, then a good program
+    replies = iter([fenced(IF_LINE), fenced(DEAD_SPEAKER), fenced(GOOD)])
+    prompts = []
+    program, report = author.author_scene_program(
+        lambda p: prompts.append(p) or next(replies), **author_args())
+    assert program is not None and report["attempts"] == 3
+    assert report["stages"] == ["read", "story"]
+    assert "'if' is not allowed" in prompts[1]
+    assert "C002 is the speaker but is not in the cast" in prompts[2]
+
+
+def test_each_kind_of_refusal_gets_one_resend_only():
+    asked = []
+    program, report = author.author_scene_program(
+        lambda p: asked.append(p) or fenced(IF_LINE), **author_args())
+    assert program is None and len(asked) == 2 and report["stages"] == ["read", "read"]
+    asked.clear()
+    program, report = author.author_scene_program(
+        lambda p: asked.append(p) or fenced(DEAD_SPEAKER), **author_args())
+    assert program is None and len(asked) == 2 and report["stages"] == ["story", "story"]
+    # never more than three requests, whatever the order
+    replies = iter([fenced(DEAD_SPEAKER), fenced(IF_LINE), fenced(DEAD_SPEAKER)])
+    asked.clear()
+    program, report = author.author_scene_program(
+        lambda p: asked.append(p) or next(replies), **author_args())
+    assert program is None and len(asked) == 3
+
+
+def test_the_agent_is_told_what_each_kind_counts_as():
+    prompt = author.build_prompt(**{k: v for k, v in author_args().items()})
+    avg = round(expected_words("DIALOGUE"))
+    assert f"counted as {avg}" in prompt

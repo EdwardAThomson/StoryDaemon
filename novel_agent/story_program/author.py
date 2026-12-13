@@ -9,8 +9,10 @@ Step 2 of the story-program plan. The split is the paragraph plan's
 - The agent owns the order, the people and what happens, and what each step
   sees beyond the minimum the runner always attaches.
 - Python checks the program (``program.compile_program``). A refused program
-  goes back once with the problems listed; a second refusal returns None and
-  the caller keeps today's writer path, so a bad program never costs a scene.
+  goes back with the problems listed: once when it could not be read, and
+  once when the story checks refused it (three requests at most). A refusal
+  with no resend left returns None and the caller keeps today's writer path,
+  so a bad program never costs a scene.
 
 Pure logic: the model call and the name check are passed in.
 """
@@ -21,7 +23,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from ..agent.paragraph_plan import allowed_range, total_range
 from ..agent.scene_skeleton import _word_range
 from .program import (WORD_BUDGET_TOLERANCE, Entity, Program, ProgramError,
-                      compile_program)
+                      compile_program, expected_words)
 
 # The kinds a program writes, in plain words, with the grammar's names.
 _PROGRAM_KINDS = (
@@ -112,8 +114,10 @@ Python has set the mix of paragraphs. Use about {n} steps in all (anything from
 
 {target_lines}
 
-The steps should come to about {budget} words in all (each kind's usual length
-is given above); "short" and "long" move a step within its range.
+The steps should come to about {budget} words in all. The count adds up what
+each step is "counted as" above (a kind's average length, which is above the
+middle of its range because a few paragraphs run long); "short" and "long"
+move a step within its range, and its count with it.
 
 ## Your Task
 
@@ -148,12 +152,14 @@ def target_lines(targets: Mapping[str, int]) -> str:
     out = []
     for word, mode, guide in _PROGRAM_KINDS:
         lo_w, hi_w = _word_range(mode)
+        avg = int(round(expected_words(mode)))
         if mode in targets:
             a, b = allowed_range(targets[mode])
             out.append(f"- {word}: {targets[mode]} (anything from {a} to {b}), "
-                       f"each about {lo_w}-{hi_w} words. {guide}")
+                       f"each about {lo_w}-{hi_w} words, counted as {avg}. {guide}")
         else:
-            out.append(f"- {word}: at most 1, about {lo_w}-{hi_w} words. {guide}")
+            out.append(f"- {word}: at most 1, about {lo_w}-{hi_w} words, "
+                       f"counted as {avg}. {guide}")
     return "\n".join(out)
 
 
@@ -214,15 +220,22 @@ def author_scene_program(generate: Callable[[str], str], story_context: str,
     and the caller then keeps today's writer path. Never raises on a bad
     reply; ``generate`` failing is the caller's to handle."""
     report: Dict[str, object] = {"attempts": 0, "accepted": False,
-                                 "problems": [], "sources": []}
+                                 "problems": [], "sources": [], "stages": []}
     problems: Optional[List[str]] = None
     previous = ""
-    for _attempt in range(2):
+    # One resend for a program that could not be read, and one for a program
+    # the story checks refused. They are counted apart because a reading error
+    # stops the checker before any story check runs: with a single resend, a
+    # stray 'if' used it up and the program was then refused for a word count
+    # it had never been told about (2026-12-13).
+    resends = {"read": 1, "story": 1}
+    while True:
         report["attempts"] += 1
         source = extract_program(generate(build_prompt(
             story_context, number, brief, roster, descriptions, targets,
             word_budget, known_scenes, problems, previous)))
         report["sources"].append(source)
+        stage = "story"
         try:
             program = compile_program(
                 source, roster, targets={number: dict(targets)},
@@ -233,14 +246,17 @@ def author_scene_program(generate: Callable[[str], str], story_context: str,
                          + ", ".join(f"scenes[{k}]" for k in other)]
                         if other else [])
         except ProgramError as e:
-            program, problems = None, e.problems
+            program, problems, stage = None, e.problems, e.stage
         report["problems"].append(problems)
         if not problems:
             report["accepted"] = True
             report["warnings"] = list(program.warnings)
             return program, report
+        report["stages"].append(stage)
+        if not resends.get(stage):
+            return None, report
+        resends[stage] -= 1
         previous = source
-    return None, report
 
 
 __all__ = ["LANGUAGE_GUIDE", "WORD_BUDGET_TOLERANCE", "author_scene_program",

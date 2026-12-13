@@ -82,7 +82,7 @@ def program_arm(writer, writer_context, project):
         known_scenes(memory), name_check=name_check_for(memory, state))
     record["authoring"] = report
     if program is None:
-        record["error"] = "program refused twice"
+        record["error"] = "program refused with no resend left"
         return "", record
     plan = program.scenes[0]
     brief = brief_for_scene(memory, writer.config, state, plan.steps[0].who,

@@ -50,7 +50,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from ..agent.paragraph_plan import allowed_range, total_range
-from ..agent.scene_skeleton import MODE_GUIDE, _word_range
+from ..agent.scene_skeleton import MODE_GUIDE, _word_range, mode_word_stats
 
 # The story functions a program may call.
 FUNCTIONS = ("paragraph", "dialog", "scene", "context", "facts", "canon")
@@ -97,11 +97,37 @@ _ALLOWED_NODES = (
 
 
 class ProgramError(ValueError):
-    """The program was refused. ``problems`` lists every reason, in plain words."""
+    """The program was refused. ``problems`` lists every reason, in plain words.
 
-    def __init__(self, problems: List[str]):
+    ``stage`` says how far the checker got. ``"read"``: the text could not be
+    read as a story program (not Python, a construct outside the language, a
+    call that is not a story function), so none of the story checks ran.
+    ``"story"``: it was read whole and the story checks found the problems.
+    The two need telling apart because a program refused at reading has not
+    yet been told anything about its cast, its mix or its length."""
+
+    def __init__(self, problems: List[str], stage: str = "story"):
         self.problems = list(problems)
+        self.stage = stage
         super().__init__("; ".join(self.problems))
+
+
+def expected_words(kind: str) -> float:
+    """The words one step of this kind is counted as: the kind's measured
+    average, the figure the paragraph plan itself sizes a scene by
+    (``scene_skeleton.mean_expected_words``).
+
+    Not the middle of the kind's range. Paragraph lengths are skewed (a
+    DIALOGUE paragraph runs 22 words at the median and 41.5 on average), so
+    the middle of the p25-p75 range sits 20-30% under the average, and a count
+    built on it refused a program whose steps matched Python's own plan
+    (2026-12-13: the sampled plan for a 1,400-word scene counted as 1,053)."""
+    stats = mode_word_stats().get(kind) or {}
+    mean = stats.get("mean")
+    if mean:
+        return float(mean)
+    lo, hi = _word_range(kind)
+    return (lo + hi) / 2.0
 
 
 @dataclass
@@ -146,6 +172,17 @@ class Step:
             return mid, hi
         return lo, hi
 
+    def expected_words(self) -> float:
+        """What this step counts as toward the scene's word budget: the
+        kind's average, moved by "short" or "long" in the proportion they
+        move the middle of the step's range."""
+        base = expected_words(self.kind)
+        if not self.length:
+            return base
+        lo, hi = _word_range(self.kind)
+        a, b = self.word_range()
+        return base * (a + b) / float(lo + hi)
+
 
 @dataclass
 class ScenePlan:
@@ -160,7 +197,7 @@ class ScenePlan:
         return dict(Counter(s.kind for s in self.steps))
 
     def planned_words(self) -> int:
-        return sum(sum(s.word_range()) // 2 for s in self.steps)
+        return int(round(sum(s.expected_words() for s in self.steps)))
 
 
 @dataclass
@@ -210,6 +247,39 @@ class _SceneVal:
     context: _Ctx
     cast: List[str]
     line: int
+
+
+# Plain words for the Python constructs a model reaches for most often. The
+# type's own name ("IfExp") tells the writer of the program nothing.
+_REFUSED_IN_PLAIN_WORDS = {
+    "IfExp": "'if' is not allowed; write the value itself (for a person or "
+             "place, the bare id)",
+    "If": "'if' is not allowed; write the steps the scene has",
+    "For": "loops are not allowed; write each step out",
+    "While": "loops are not allowed; write each step out",
+    "ListComp": "loops are not allowed; write each step out",
+    "GeneratorExp": "loops are not allowed; write each step out",
+    "FunctionDef": "new functions cannot be defined; use the story functions",
+    "Lambda": "new functions cannot be defined; use the story functions",
+    "Import": "imports are not allowed",
+    "ImportFrom": "imports are not allowed",
+    "Attribute": "dots are not allowed; write ids and story functions bare",
+    "JoinedStr": "f-strings are not allowed; write the text plainly in quotes",
+    "Compare": "comparisons are not allowed",
+    "BoolOp": "'and' and 'or' are not allowed",
+    "UnaryOp": "'not' and minus signs are not allowed",
+    "Dict": "{...} is not allowed; use a list of ids",
+    "Set": "{...} is not allowed; use a list of ids",
+    "Tuple": "(a, b) groups are not allowed; use a list [a, b]",
+    "Starred": "* is not allowed",
+    "AugAssign": "+= is not allowed; build the list in one assignment",
+}
+
+
+def _refused_node(node) -> str:
+    name = type(node).__name__
+    return _REFUSED_IN_PLAIN_WORDS.get(
+        name, f"{name} is not allowed in a story program")
 
 
 class _Refuse(Exception):
@@ -310,7 +380,7 @@ class _Reader:
                             "two lists")
         if isinstance(node, ast.Call):
             return self.call(node)
-        self.fail(node, f"{type(node).__name__} is not allowed in a story program")
+        self.fail(node, _refused_node(node))
 
     def bind(self, node, params: Sequence[str], required: int,
              keywords_only: Sequence[str] = ()) -> Dict[str, object]:
@@ -364,7 +434,14 @@ class _Reader:
 
     def call(self, node):
         if not isinstance(node.func, ast.Name) or node.func.id not in FUNCTIONS:
-            self.fail(node, "only the story functions can be called: "
+            called = node.func.id if isinstance(node.func, ast.Name) else ""
+            if called.lower() in KINDS:
+                self.fail(node, f"{called} is a paragraph kind, not a function; "
+                                f"write paragraph(\"{called.lower()}\", pov, what)")
+            if called.lower() == "dialogue":
+                self.fail(node, "the function is spelt dialog(speaker, listener, aim)")
+            self.fail(node, (f"{called} is not a story function; " if called else "")
+                            + "only the story functions can be called: "
                             + ", ".join(FUNCTIONS))
         fname = node.func.id
 
@@ -565,8 +642,12 @@ def _check_scene(plan: ScenePlan, roster: Mapping[str, Entity],
         lo = int(word_budget * (1 - WORD_BUDGET_TOLERANCE))
         hi = int(word_budget * (1 + WORD_BUDGET_TOLERANCE))
         if not lo <= planned <= hi:
+            fix = ("add steps, or mark some long" if planned < lo
+                   else "drop steps, or mark some short")
             problems.append(f"{tag}: the steps come to about {planned} words; the "
-                            f"scene's budget is {word_budget} ({lo} to {hi})")
+                            f"scene's budget is {word_budget} ({lo} to {hi}). "
+                            f"Each step counts as its kind's average length: "
+                            f"{fix}")
 
     # no unrecorded person named in the steps' text
     if name_check is not None:
@@ -597,38 +678,42 @@ def compile_program(source: str,
     names in a text (``name_hygiene``), as the paragraph plan uses it.
     """
     if not isinstance(source, str) or not source.strip():
-        raise ProgramError(["the program is empty"])
+        raise ProgramError(["the program is empty"], stage="read")
     if len(source) > MAX_SOURCE_CHARS:
         raise ProgramError([f"the program is longer than {MAX_SOURCE_CHARS} "
-                            f"characters"])
+                            f"characters"], stage="read")
     try:
         tree = ast.parse(source, mode="exec")
     except SyntaxError as e:
         raise ProgramError([f"line {e.lineno}: the program cannot be read "
-                            f"({e.msg})"])
+                            f"({e.msg})"], stage="read")
 
     # Refuse any construct outside the story language before building anything.
     refused = []
     for node in ast.walk(tree):
         if not isinstance(node, _ALLOWED_NODES):
-            refused.append(f"line {getattr(node, 'lineno', '?')}: "
-                           f"{type(node).__name__} is not allowed in a story program")
+            if isinstance(node, (ast.expr_context, ast.operator, ast.boolop,
+                                 ast.unaryop, ast.cmpop)):
+                continue    # the construct that holds it is reported instead
+            line = f"line {getattr(node, 'lineno', '?')}: {_refused_node(node)}"
+            if line not in refused:
+                refused.append(line)
         elif isinstance(node, ast.Name) and node.id.startswith("_"):
             refused.append(f"line {node.lineno}: names starting with _ are not allowed")
         elif isinstance(node, ast.BinOp) and not isinstance(node.op, ast.Add):
             refused.append(f"line {node.lineno}: only + is allowed")
     if refused:
-        raise ProgramError(refused)
+        raise ProgramError(refused, stage="read")
 
     reader = _Reader()
     try:
         for stmt in tree.body:
             reader.statement(stmt)
     except _Refuse as e:
-        raise ProgramError([str(e)])
+        raise ProgramError([str(e)], stage="read")
     if not reader.scenes:
         raise ProgramError(["the program writes no scene; assign one with "
-                            "scenes[n] = scene(...)"])
+                            "scenes[n] = scene(...)"], stage="read")
 
     problems: List[str] = []
     warnings: List[str] = []
