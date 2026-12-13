@@ -467,6 +467,15 @@ DEFAULT_CONFIG = {
         'loop_payoff': False,
         # How many overdue questions to push per scene.
         'loop_payoff_max': 1,
+        # Count which open questions each scene comes back to (2026-12-13): a
+        # mention when the scene summary is about the question (embedding
+        # similarity >= loop_mention_threshold) or the scene opens a question
+        # restating it (>= loop_restate_threshold). The tick 10-15 goal
+        # promotion reads the count; before this nothing wrote it, so no novel
+        # ever got an automatic goal. Thresholds set on the 2026-12-12 rehearsal.
+        'loop_mentions': True,
+        'loop_mention_threshold': 0.5,
+        'loop_restate_threshold': 0.7,
         # Thread registry (Phase 3, interleaving Slice T1): ratio at or above which
         # a beat's plot_threads label maps to an existing thread instead of minting
         # a new one (difflib SequenceMatcher on normalized labels, deterministic,

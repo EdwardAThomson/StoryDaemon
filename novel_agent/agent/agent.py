@@ -632,6 +632,10 @@ class StoryAgent:
                 print(f"        Found {len(lore_items)} lore items")
                 self._save_lore_items(lore_items, scene_id, tick)
             
+            # Step 12.9: count which open questions this scene came back to,
+            # which is what the goal promotion below reads. Never raises.
+            self._record_loop_mentions(tick, scene_id)
+
             # Step 13: Check for goal promotion (Phase 7A.2)
             print("   13. Checking goal promotion...")
             promotion_result = self._check_goal_promotion(tick)
@@ -2381,6 +2385,46 @@ class StoryAgent:
         except Exception as e:
             logger.error(f"Error re-indexing entities: {e}")
     
+    def _record_loop_mentions(self, tick: int, scene_id: str) -> Optional[dict]:
+        """Count a mention on every open question this scene came back to
+        (``agent/loop_mentions.py``): its summary is about the question, or it
+        opened a new question restating it. Writes ``scenes_mentioned`` and
+        ``last_mentioned_tick``, which nothing wrote before 2026-12-13, so the
+        goal promotion could never fire. Gated by ``coherence.loop_mentions``.
+        Never raises."""
+        import logging
+        logger = logging.getLogger(__name__)
+        try:
+            if not self.config.get('coherence.loop_mentions', True):
+                return None
+            from .loop_mentions import default_embed, scene_mentions
+            embed = getattr(self, "_loop_mention_embed", None) or default_embed()
+            if embed is None:
+                return None
+            scene = self.memory.load_scene(scene_id)
+            summary = getattr(scene, "summary", "") if scene else ""
+            if isinstance(summary, list):
+                summary = " ".join(str(s) for s in summary)
+            loops = self.memory.load_open_loops()
+            older = [{"id": l.id, "description": l.description} for l in loops
+                     if l.status == "open" and l.created_in_scene != scene_id]
+            new = [{"id": l.id, "description": l.description} for l in loops
+                   if l.created_in_scene == scene_id]
+            found = scene_mentions(
+                summary, older, new, embed,
+                scene_threshold=self.config.get('coherence.loop_mention_threshold', 0.5),
+                restate_threshold=self.config.get('coherence.loop_restate_threshold', 0.7))
+            if found:
+                for l in loops:
+                    if l.id in found:
+                        l.scenes_mentioned = (l.scenes_mentioned or 0) + 1
+                        l.last_mentioned_tick = tick
+                self.memory.save_open_loops(loops)
+            return found
+        except Exception as e:
+            logger.warning(f"Loop mention count failed (non-fatal): {e}")
+            return None
+
     def _check_goal_promotion(self, tick: int) -> dict:
         """Check if a story goal should be auto-promoted (Phase 7A.2).
         
@@ -2443,8 +2487,14 @@ class StoryAgent:
             return None
         
         # Promote to story goal!
+        # MemoryManager has no save_open_loop (this line raised the first time
+        # a promotion was reached); the ledger is saved whole.
+        all_loops = self.memory.load_open_loops()
+        for loop in all_loops:
+            if loop.id == top_loop.id:
+                loop.is_story_goal = True
+        self.memory.save_open_loops(all_loops)
         top_loop.is_story_goal = True
-        self.memory.save_open_loop(top_loop)
         
         # Update state
         story_goals['primary'] = {
