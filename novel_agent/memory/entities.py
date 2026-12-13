@@ -453,10 +453,8 @@ class OpenLoop:
     resolution_summary: Optional[str] = None
     
     # NEW: Tracking fields (Phase 7A.2)
-    # KNOWN DEFECT: nothing writes scenes_mentioned or last_mentioned_tick, so
-    # both are 0/None on every loop ever created, which is also why the tick
-    # 10-15 goal promotion (needs 5+ mentions) can never fire. Left as-is by
-    # the loop-aging Slice L1 decision; see ROADMAP.md.
+    # Written each tick by StoryAgent._record_loop_mentions (agent/loop_mentions.py,
+    # 2026-12-13); the tick 10-15 goal promotion reads scenes_mentioned.
     scenes_mentioned: int = 0  # How many scenes has this appeared in?
     last_mentioned_tick: Optional[int] = None
     is_story_goal: bool = False  # Promoted to main story goal?
