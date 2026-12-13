@@ -37,7 +37,8 @@ def _reply(**kw):
     base = {"want": "make the steward confess", "outcome": "got",
             "outcome_quote": "He admitted it at last: he had sold the crate at the last port.",
             "reveal": "The steward sold the crate at the last port.",
-            "reveal_quote": "he had sold the crate at the last port"}
+            "reveal_quote": "he had sold the crate at the last port",
+            "stake": "the second crate"}
     base.update(kw)
     return json.dumps(base)
 
@@ -69,6 +70,7 @@ def test_judge_uses_answer_budget_plus_thinking_room_and_hides_nothing_but_the_p
     assert result["outcome"] == "got" and result["outcome_confirmed"] and result["pov"] == "Ada Hale"
     assert judge.budgets == [300 + 1000]
     assert "Ada Hale" in judge.prompts[0] and SCENE in judge.prompts[0]
+    assert result["stake"] == "the second crate" and "4. STAKE" in judge.prompts[0]
 
 
 def test_judge_never_raises():

@@ -341,10 +341,11 @@ class CoherenceMetrics:
             # Judged scene outcome (agent/scene_outcome.py): got / lost / part /
             # no_attempt, None when coherence.scene_outcome is off.
             "scene_outcome": (scene_change or {}).get("outcome"),
-            # Scenes in a row wanting the same thing (word overlap of the
-            # judged wants), and whether the beat's event happened (yes /
-            # partly / no, "?" when the quote was not found); None when off.
-            "want_run": (scene_change or {}).get("want_run"),
+            # Scenes in a row about the same thing (the stake the outcome
+            # judge names per scene), and whether the beat's event happened
+            # (yes / partly / no, "?" when the quote was not found); None
+            # when off.
+            "stake_run": (scene_change or {}).get("stake_run"),
             "beat_event": (scene_change or {}).get("beat_event"),
             "recorded_at": datetime.utcnow().isoformat() + "Z",
         }

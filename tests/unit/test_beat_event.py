@@ -8,8 +8,8 @@ import pytest
 from novel_agent.agent.agent import StoryAgent
 from novel_agent.agent.beat_event import (confirm, happened, judge_beat_event,
                                           parse_answer)
-from novel_agent.agent.scene_change import (MAYBE, same_want, scene_change,
-                                            want_runs)
+from novel_agent.agent.scene_change import (MAYBE, same_stake, scene_change,
+                                            stake_head, stake_runs)
 from novel_agent.agent.scene_outcome import record_on_scene
 from novel_agent.cli.commands.changes import display_changes, get_changes_info
 from novel_agent.configs.config import Config
@@ -138,37 +138,43 @@ def test_old_outline_without_event_check_still_loads(novel):
     assert PlotOutlineManager(project, None, Config()).load_outline().beats[0].event_check == {}
 
 
-# Same want again (word overlap, free).
+# The thing at stake, named per scene by the outcome judge; repeats counted
+# in Python.
 
-def test_same_want_on_rehearsal_wants():
-    assert same_want("keep the notebook where it was a moment longer",
-                     "keep the hidden notebook from being turned into ship's work")
-    assert not same_want("to hear Mr. Wickham's history with Mr. Darcy",
-                         "to decline Mr. Collins's proposal")
-    assert not same_want("", "keep the notebook")
-
-
-def test_want_runs_count_scenes_in_a_row():
-    wants = ["keep the notebook hidden", "keep the notebook from the captain",
-             None, "keep the notebook safe from the captain", "reach the basalt shelf"]
-    assert want_runs(wants) == [1, 2, 0, 1, 1]
+def test_stake_head_and_same_stake_on_rehearsal_stakes():
+    assert stake_head("the hidden notebook") == "notebook"
+    assert stake_head("her brother\u2019s notebooks") == "notebook"
+    assert stake_head("the map of the coast") == "map"
+    assert stake_head("") == ""
+    assert same_stake("the cipher notebook", "the notebook")
+    assert not same_stake("the hidden notebook", "the hidden note")
+    assert not same_stake("", "the notebook")
 
 
-def test_changes_command_shows_runs_and_events(novel, capsys):
+def test_stake_runs_count_scenes_in_a_row():
+    stakes = ["the notebook", "the cipher notebook", None, "the notebook",
+              "the basalt shelf", "the shelf"]
+    assert stake_runs(stakes) == [1, 2, 0, 1, 1, 2]
+
+
+def test_changes_command_shows_stakes_and_events(novel, capsys):
     project, memory = novel
-    for i, want in enumerate(["keep the notebook hidden", "keep the notebook from the captain"]):
+    for i, stake in enumerate(["the notebook", "the hidden notebook"]):
         sid = f"S01{i}"
         memory.save_scene(Scene(id=sid, tick=10 + i, title=f"Scene {i}"))
-        record_on_scene(memory, sid, {"want": want, "outcome": "part", "outcome_confirmed": True,
+        record_on_scene(memory, sid, {"want": "keep it", "stake": stake, "outcome": "part",
+                                      "outcome_confirmed": True,
                                       "reveal": "", "reveal_confirmed": False})
     data = json.loads((project / "plot_outline.json").read_text())
     data["beats"][0]["event_check"] = {"happened": "no", "confirmed": True}
     (project / "plot_outline.json").write_text(json.dumps(data))
     info = get_changes_info(project)
-    assert info["longest_want_run"] == 2 and info["beat_events"] == {"no": 1}
+    assert info["longest_stake_run"] == 2 and info["beat_events"] == {"no": 1}
+    assert info["stakes"] == {"notebook": 2}
     assert [r["verdict"] for r in info["scenes"]] == [MAYBE, MAYBE]
     display_changes(info, verbose=True)
     out = capsys.readouterr().out
-    assert "(same want x2)" in out and "event: no" in out
-    assert "Longest run of scenes wanting the same thing: 2" in out
+    assert "(same stake x2)" in out and "event: no" in out and "at stake: the notebook" in out
+    assert "Longest run of scenes about the same thing: 2" in out
+    assert "Most often at stake: notebook, in 2 of 2 scenes" in out
     assert "Beat events on the page (judged): 1 no" in out

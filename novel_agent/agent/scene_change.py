@@ -216,53 +216,49 @@ def scene_outcome(records: Dict[str, Any], scene_id: str) -> Optional[Dict[str, 
     return outcome if isinstance(outcome, dict) else None
 
 
-_WANT_STOP = set("""a an the to of and or but in on at by for from with into onto over under
-about as is was be been being it its this that these those his her their them him she he they
-what who whom whose which why how when where whether if then than so not no any some all more
-most less own other such only just still yet before after while until again also very can could
-would should will shall may might must do does did done got made out see know
-learn try tried trying mr mrs miss sir lady lord""".split())
+def stake_head(stake: str) -> str:
+    """The head noun of a named stake: the last word, before any "of"
+    ("the hidden notebook" and "the cipher notebook" give "notebook", "the map
+    of the coast" gives "map"), lower case, possessive and plural s dropped.
+    Empty when there is none."""
+    text = (stake or "").lower().replace("\u2019", "'")
+    text = text.split(" of ")[0]
+    words = ["".join(ch for ch in raw if ch.isalpha() or ch == "'").strip("'")
+             for raw in text.split()]
+    words = [w for w in words if w]
+    if not words:
+        return ""
+    word = words[-1]
+    if word.endswith("'s"):
+        word = word[:-2]
+    if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+        word = word[:-1]
+    return word
 
 
-def _want_words(want: str) -> set:
-    words = set()
-    for raw in (want or "").lower().replace("\u2019", "'").split():
-        word = "".join(ch for ch in raw if ch.isalpha() or ch == "'").strip("'")
-        if word.endswith("'s"):
-            word = word[:-2]
-        if len(word) < 3 or word in _WANT_STOP:
-            continue
-        if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
-            word = word[:-1]
-        words.add(word)
-    return words
+def same_stake(a: str, b: str) -> bool:
+    """Two scenes are about the same thing when their named stakes (a few
+    words each, from the scene-outcome judge) have the same head noun: "the
+    cipher notebook" and "her brother's notebook" match; "the hidden
+    notebook" and "the hidden note" do not (a shared adjective matched them
+    when any shared word counted)."""
+    head = stake_head(a)
+    return bool(head) and head == stake_head(b)
 
 
-def same_want(a: str, b: str) -> bool:
-    """Two scenes' wants are about the same thing when they share at least two
-    content words and those make up at least a third of the shorter want's
-    content words. Word overlap, no model: crude, and meant to be read
-    against the wants it prints."""
-    wa, wb = _want_words(a), _want_words(b)
-    if not wa or not wb:
-        return False
-    shared = len(wa & wb)
-    return shared >= 2 and shared / min(len(wa), len(wb)) >= 1 / 3
-
-
-def want_runs(wants: List[Optional[str]]) -> List[int]:
-    """For wants in scene order, how many scenes in a row (ending at each one)
-    have wanted the same thing: 1 for a new want, 2 when it repeats the
-    previous scene's, and so on. 0 where a scene has no judged want."""
+def stake_runs(stakes: List[Optional[str]]) -> List[int]:
+    """For stakes in scene order, how many scenes in a row (ending at each
+    one) have been about the same thing: 1 for a new stake, 2 when it repeats
+    the previous scene's, and so on. 0 where a scene has no named stake."""
     runs: List[int] = []
     previous: Optional[str] = None
-    for want in wants:
-        if not want:
+    for stake in stakes:
+        if not stake:
             runs.append(0)
             previous = None
             continue
-        runs.append(runs[-1] + 1 if previous and runs and runs[-1] and same_want(previous, want) else 1)
-        previous = want
+        runs.append(runs[-1] + 1 if previous and runs[-1] and same_stake(previous, stake) else 1)
+        previous = stake
     return runs
 
 
@@ -273,18 +269,16 @@ def _scenes_in_order(records: Dict[str, Any]) -> List[Dict[str, Any]]:
     return scenes
 
 
-def want_run_at(records: Dict[str, Any], scene_id: str) -> Optional[int]:
-    """The same-want run length ending at this scene, or None when the scene
-    has no judged want."""
+def stake_run_at(records: Dict[str, Any], scene_id: str) -> Optional[int]:
+    """The same-stake run length ending at this scene, or None when the scene
+    has no named stake."""
     ordered = _scenes_in_order(records)
     ids = [s.get("id") for s in ordered]
     if scene_id not in ids:
         return None
-    wants = [((s.get("metadata") or {}).get("outcome") or {}).get("want")
-             if isinstance((s.get("metadata") or {}).get("outcome"), dict) else None
-             for s in ordered]
-    run = want_runs(wants)[ids.index(scene_id)]
-    return run or None
+    outcomes = [(s.get("metadata") or {}).get("outcome") for s in ordered]
+    stakes = [o.get("stake") if isinstance(o, dict) else None for o in outcomes]
+    return stake_runs(stakes)[ids.index(scene_id)] or None
 
 
 def verdict(changes: Dict[str, List[Dict[str, str]]]) -> str:
@@ -307,7 +301,8 @@ def scene_change(project_dir, scene_id: str, closures_judged: bool = True,
         return {"verdict": verdict(changes), **changes,
                 "outcome": outcome.get("outcome") if outcome else None,
                 "want": outcome.get("want") if outcome else None,
-                "want_run": want_run_at(records, scene_id),
+                "stake": outcome.get("stake") if outcome else None,
+                "stake_run": stake_run_at(records, scene_id),
                 "beat_event": beat_event_at(records, scene_id)}
     except Exception:
         return None
@@ -324,7 +319,7 @@ def novel_changes(project_dir, closures_judged: bool = True) -> List[Dict[str, A
             continue
         result = scene_change(project_dir, scene_id, closures_judged, records) or {
             "verdict": None, "checked": [], "claimed": [], "outcome": None,
-            "want": None, "want_run": None, "beat_event": None}
+            "want": None, "stake": None, "stake_run": None, "beat_event": None}
         rows.append({"scene_id": scene_id, "tick": scene.get("tick"),
                      "title": scene.get("title", ""), **result})
     rows.sort(key=lambda r: (r["tick"] if isinstance(r["tick"], int) else 10**9, r["scene_id"]))

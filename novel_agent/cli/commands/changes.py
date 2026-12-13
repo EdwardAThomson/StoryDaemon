@@ -16,16 +16,23 @@ def get_changes_info(project_dir: Path, closures_judged: bool = True) -> Dict[st
     endings: Dict[str, int] = {}
     events: Dict[str, int] = {}
     longest_run = 0
+    stakes: Dict[str, int] = {}
     for row in rows:
+        if row.get("stake"):
+            from ...agent.scene_change import stake_head
+            head = stake_head(row["stake"])
+            if head:
+                stakes[head] = stakes.get(head, 0) + 1
         if row.get("beat_event"):
             events[row["beat_event"]] = events.get(row["beat_event"], 0) + 1
-        longest_run = max(longest_run, row.get("want_run") or 0)
+        longest_run = max(longest_run, row.get("stake_run") or 0)
         if row.get("verdict") in counts:
             counts[row["verdict"]] += 1
         if row.get("outcome"):
             endings[row["outcome"]] = endings.get(row["outcome"], 0) + 1
     return {"project_dir": str(project_dir), "scenes": rows, "counts": counts,
-            "endings": endings, "beat_events": events, "longest_want_run": longest_run,
+            "endings": endings, "beat_events": events, "longest_stake_run": longest_run,
+            "stakes": stakes,
             "closures_judged": closures_judged}
 
 
@@ -41,8 +48,8 @@ def display_changes(info: Dict[str, Any], verbose: bool = False) -> None:
     print("          an ending only partly won, a reveal on its own)")
     print("  STILL = nothing but mood or description changed")
     print("  ending = judged outcome for the main character (got, lost, part, no_attempt),")
-    print("           only when coherence.scene_outcome is on; \"same want xN\" = N scenes")
-    print("           in a row wanting the same thing (word overlap, crude)")
+    print("           only when coherence.scene_outcome is on; \"same stake xN\" = N scenes")
+    print("           in a row about the same thing (the judge names it per scene)")
     print("  event = did the beat's planned event happen (yes, partly, no; ? = quote")
     print("          not found), only when coherence.beat_event_check is on")
     if not info.get("closures_judged", True):
@@ -53,8 +60,8 @@ def display_changes(info: Dict[str, Any], verbose: bool = False) -> None:
         tick_text = f"{tick:>3}" if isinstance(tick, int) else "  ?"
         checked, claimed = row.get("checked") or [], row.get("claimed") or []
         outcome = f"  ending: {row['outcome']}" if row.get("outcome") else ""
-        if (row.get("want_run") or 0) > 1:
-            outcome += f" (same want x{row['want_run']})"
+        if (row.get("stake_run") or 0) > 1:
+            outcome += f" (same stake x{row['stake_run']})"
         if row.get("beat_event"):
             outcome += f"  event: {row['beat_event']}"
         print(f"{tick_text}  {row['scene_id']}  {_MARK.get(row.get('verdict'), '?'):<5}  "
@@ -62,6 +69,8 @@ def display_changes(info: Dict[str, Any], verbose: bool = False) -> None:
         if verbose:
             if row.get("want"):
                 print(f"         want: {row['want']}")
+            if row.get("stake"):
+                print(f"         at stake: {row['stake']}")
             for change in checked:
                 print(f"         + {change['kind']}: {change['detail']}")
             for change in claimed:
@@ -75,8 +84,12 @@ def display_changes(info: Dict[str, Any], verbose: bool = False) -> None:
         order = ("got", "lost", "part", "no_attempt")
         print("Scene endings (judged): " + ", ".join(
             f"{endings[k]} {k}" for k in order if endings.get(k)))
-    if info.get("longest_want_run", 0) > 1:
-        print(f"Longest run of scenes wanting the same thing: {info['longest_want_run']}")
+    if info.get("longest_stake_run", 0) > 1:
+        print(f"Longest run of scenes about the same thing: {info['longest_stake_run']}")
+    stakes = info.get("stakes") or {}
+    if stakes:
+        top = max(stakes, key=lambda k: stakes[k])
+        print(f"Most often at stake: {top}, in {stakes[top]} of {len(rows)} scenes")
     events = info.get("beat_events") or {}
     if events:
         order = ("yes", "yes?", "partly", "partly?", "no")
