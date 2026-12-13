@@ -2673,6 +2673,11 @@ Answer:"""
             self._record_contract_results(current_beat.id, contract_result)
         contract_failed = contract_result is not None and not contract_result["is_valid"]
 
+        # Did the beat's event happen on the page? Gauge only
+        # (coherence.beat_event_check): recorded on the beat, read by nothing
+        # below, so completion is decided exactly as before.
+        self._check_beat_event(current_beat, scene_text)
+
         score_threshold = self.config.get('generation.beat_verification_threshold', 0.5)
         verified = False
         method = ""
@@ -2763,6 +2768,30 @@ Answer:"""
         payload["failed"] = len(result.failures)
         payload["checked_at_tick"] = self.state.get("current_tick")
         return payload
+
+    def _check_beat_event(self, beat, scene_text: str):
+        """Ask whether the beat's event happens in the scene and store the
+        answer on the beat (agent/beat_event.py). Gauge only, off by default;
+        never breaks the tick."""
+        try:
+            from .beat_event import enabled, judge_beat_event
+            if not enabled(self.config):
+                return None
+            result = judge_beat_event(self.llm, scene_text, beat.description, self.config)
+            if result is None:
+                return None
+            outline = self.plot_manager.load_outline()
+            for stored in outline.beats:
+                if stored.id == beat.id:
+                    stored.event_check = dict(result)
+                    break
+            self.plot_manager.save_outline(outline)
+            mark = "" if result["confirmed"] else " (quote not found)"
+            print(f"        🔎 Beat event on the page: {result['happened']}{mark}")
+            return result
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Beat event check skipped: {e}")
+            return None
 
     def _record_contract_results(self, beat_id: str, contract_result: dict) -> None:
         """Persist a contract evaluation onto its beat in the outline. Never raises."""

@@ -6,14 +6,15 @@ relationship shifts, beat checks. Until this module nothing read those records
 together, so "a scene that changed nothing" could not be seen. This module
 reads them for one scene and sorts what it finds into three groups:
 
-- **checked**: a change a judge agreed with: a judged scene outcome (a win,
-  loss or part, or a reveal, with its quote found on the page; only when
+- **checked**: a change a judge agreed with: a judged scene outcome that was
+  decided (a win or a loss, with its quote found on the page; only when
   ``coherence.scene_outcome`` is on, see ``scene_outcome.py``), a character
   dead, missing or back, a place destroyed, cut off or restored (``agent/consequences.py``), a
   question closed (``agent/loop_closure.py``, when ``coherence.loop_closure``
   is on), every one of a beat's checks passing (contracts, off by default).
 - **claimed**: a change only the fact extractor reports, which nothing checked:
-  a new goal, belief or item, a relationship's status, a new open question.
+  a new goal, belief or item, a relationship's status, a new open question,
+  and a judged outcome that was only partly won or a reveal on its own.
 - **ignored**: mood, physical state, a place's description, atmosphere or
   features. The extractor fills these in nearly every scene, so counting them
   would make every scene a change. They are not listed.
@@ -175,18 +176,37 @@ def changes_in_scene(records: Dict[str, Any], scene_id: str,
             checked.append({"kind": "beat_checks", "id": beat.get("id", ""),
                             "detail": f"{result['checked']} beat check(s) passed"})
 
+    # The beat event check (agent/beat_event.py) is reported beside the
+    # verdict, never counted in it: in the rehearsal the beats were small
+    # steps (copy a passage, notice a mark), so "the beat happened" did not
+    # mean the story moved, and counting it made 10 of 12 scenes "moved".
+
     # Judged scene outcome (agent/scene_outcome.py, coherence.scene_outcome):
-    # a win, loss or part, or a reveal, counts only when its quote was found
-    # in the scene. no_attempt and unconfirmed answers add nothing.
+    # only a decided win or loss with its quote on the page is checked. A
+    # "part" or a reveal on its own is claimed: in the 2026-12-12 rehearsal
+    # every scene had one or the other, so counting them made all 12 "moved".
     outcome = scene_outcome(records, scene_id)
     if outcome:
-        if outcome.get("outcome") in ("got", "lost", "part") and outcome.get("outcome_confirmed"):
-            checked.append({"kind": f"outcome_{outcome['outcome']}", "id": scene_id,
-                            "detail": outcome.get("want", "")})
+        kind = outcome.get("outcome")
+        if kind in ("got", "lost", "part") and outcome.get("outcome_confirmed"):
+            (checked if kind in ("got", "lost") else claimed).append(
+                {"kind": f"outcome_{kind}", "id": scene_id, "detail": outcome.get("want", "")})
         if outcome.get("reveal") and outcome.get("reveal_confirmed"):
-            checked.append({"kind": "reveal", "id": scene_id, "detail": outcome["reveal"]})
+            claimed.append({"kind": "reveal", "id": scene_id, "detail": outcome["reveal"]})
 
     return {"checked": checked, "claimed": claimed}
+
+
+def beat_event_at(records: Dict[str, Any], scene_id: str) -> Optional[str]:
+    """The judged answer for the beat this scene carried out ("yes",
+    "partly", "no"; "yes?"/"partly?" when the quote was not found), or None."""
+    for beat in records.get("beats", []):
+        if beat.get("executed_in_scene") != scene_id:
+            continue
+        check = beat.get("event_check") or {}
+        if check.get("happened"):
+            return check["happened"] + ("" if check.get("confirmed") else "?")
+    return None
 
 
 def scene_outcome(records: Dict[str, Any], scene_id: str) -> Optional[Dict[str, Any]]:
@@ -194,6 +214,71 @@ def scene_outcome(records: Dict[str, Any], scene_id: str) -> Optional[Dict[str, 
     scene = (records.get("scenes") or {}).get(scene_id) or {}
     outcome = (scene.get("metadata") or {}).get("outcome")
     return outcome if isinstance(outcome, dict) else None
+
+
+def stake_head(stake: str) -> str:
+    """The head noun of a named stake: the last word, before any "of"
+    ("the hidden notebook" and "the cipher notebook" give "notebook", "the map
+    of the coast" gives "map"), lower case, possessive and plural s dropped.
+    Empty when there is none."""
+    text = (stake or "").lower().replace("\u2019", "'")
+    text = text.split(" of ")[0]
+    words = ["".join(ch for ch in raw if ch.isalpha() or ch == "'").strip("'")
+             for raw in text.split()]
+    words = [w for w in words if w]
+    if not words:
+        return ""
+    word = words[-1]
+    if word.endswith("'s"):
+        word = word[:-2]
+    if len(word) > 4 and word.endswith("s") and not word.endswith("ss"):
+        word = word[:-1]
+    return word
+
+
+def same_stake(a: str, b: str) -> bool:
+    """Two scenes are about the same thing when their named stakes (a few
+    words each, from the scene-outcome judge) have the same head noun: "the
+    cipher notebook" and "her brother's notebook" match; "the hidden
+    notebook" and "the hidden note" do not (a shared adjective matched them
+    when any shared word counted)."""
+    head = stake_head(a)
+    return bool(head) and head == stake_head(b)
+
+
+def stake_runs(stakes: List[Optional[str]]) -> List[int]:
+    """For stakes in scene order, how many scenes in a row (ending at each
+    one) have been about the same thing: 1 for a new stake, 2 when it repeats
+    the previous scene's, and so on. 0 where a scene has no named stake."""
+    runs: List[int] = []
+    previous: Optional[str] = None
+    for stake in stakes:
+        if not stake:
+            runs.append(0)
+            previous = None
+            continue
+        runs.append(runs[-1] + 1 if previous and runs[-1] and same_stake(previous, stake) else 1)
+        previous = stake
+    return runs
+
+
+def _scenes_in_order(records: Dict[str, Any]) -> List[Dict[str, Any]]:
+    scenes = list((records.get("scenes") or {}).values())
+    scenes.sort(key=lambda r: (r.get("tick") if isinstance(r.get("tick"), int) else 10**9,
+                               r.get("id", "")))
+    return scenes
+
+
+def stake_run_at(records: Dict[str, Any], scene_id: str) -> Optional[int]:
+    """The same-stake run length ending at this scene, or None when the scene
+    has no named stake."""
+    ordered = _scenes_in_order(records)
+    ids = [s.get("id") for s in ordered]
+    if scene_id not in ids:
+        return None
+    outcomes = [(s.get("metadata") or {}).get("outcome") for s in ordered]
+    stakes = [o.get("stake") if isinstance(o, dict) else None for o in outcomes]
+    return stake_runs(stakes)[ids.index(scene_id)] or None
 
 
 def verdict(changes: Dict[str, List[Dict[str, str]]]) -> str:
@@ -214,7 +299,11 @@ def scene_change(project_dir, scene_id: str, closures_judged: bool = True,
         changes = changes_in_scene(records, scene_id, closures_judged)
         outcome = scene_outcome(records, scene_id)
         return {"verdict": verdict(changes), **changes,
-                "outcome": outcome.get("outcome") if outcome else None}
+                "outcome": outcome.get("outcome") if outcome else None,
+                "want": outcome.get("want") if outcome else None,
+                "stake": outcome.get("stake") if outcome else None,
+                "stake_run": stake_run_at(records, scene_id),
+                "beat_event": beat_event_at(records, scene_id)}
     except Exception:
         return None
 
@@ -229,7 +318,8 @@ def novel_changes(project_dir, closures_judged: bool = True) -> List[Dict[str, A
         if not scene_id:
             continue
         result = scene_change(project_dir, scene_id, closures_judged, records) or {
-            "verdict": None, "checked": [], "claimed": [], "outcome": None}
+            "verdict": None, "checked": [], "claimed": [], "outcome": None,
+            "want": None, "stake": None, "stake_run": None, "beat_event": None}
         rows.append({"scene_id": scene_id, "tick": scene.get("tick"),
                      "title": scene.get("title", ""), **result})
     rows.sort(key=lambda r: (r["tick"] if isinstance(r["tick"], int) else 10**9, r["scene_id"]))

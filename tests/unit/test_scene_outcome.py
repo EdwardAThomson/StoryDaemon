@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from novel_agent.agent.agent import StoryAgent
-from novel_agent.agent.scene_change import MOVED, STILL, scene_change
+from novel_agent.agent.scene_change import MAYBE, MOVED, STILL, scene_change
 from novel_agent.agent.scene_outcome import (confirm, judge_scene_outcome,
                                              parse_answer, record_on_scene)
 from novel_agent.cli.commands.changes import display_changes, get_changes_info
@@ -37,7 +37,8 @@ def _reply(**kw):
     base = {"want": "make the steward confess", "outcome": "got",
             "outcome_quote": "He admitted it at last: he had sold the crate at the last port.",
             "reveal": "The steward sold the crate at the last port.",
-            "reveal_quote": "he had sold the crate at the last port"}
+            "reveal_quote": "he had sold the crate at the last port",
+            "stake": "the second crate"}
     base.update(kw)
     return json.dumps(base)
 
@@ -69,6 +70,7 @@ def test_judge_uses_answer_budget_plus_thinking_room_and_hides_nothing_but_the_p
     assert result["outcome"] == "got" and result["outcome_confirmed"] and result["pov"] == "Ada Hale"
     assert judge.budgets == [300 + 1000]
     assert "Ada Hale" in judge.prompts[0] and SCENE in judge.prompts[0]
+    assert result["stake"] == "the second crate" and "4. STAKE" in judge.prompts[0]
 
 
 def test_judge_never_raises():
@@ -97,7 +99,19 @@ def test_confirmed_outcome_moves_the_scene(novel):
     assert record_on_scene(memory, "S001", result)
     change = scene_change(project, "S001")
     assert change["verdict"] == MOVED and change["outcome"] == "got"
-    assert [c["kind"] for c in change["checked"]] == ["outcome_got", "reveal"]
+    assert [c["kind"] for c in change["checked"]] == ["outcome_got"]
+    assert [c["kind"] for c in change["claimed"]] == ["reveal"]
+
+
+def test_part_or_reveal_alone_is_only_maybe(novel):
+    """In the 2026-12-12 rehearsal every scene had a part or a reveal, so
+    counting them as checked made all 12 scenes "moved"."""
+    project, memory = novel
+    record_on_scene(memory, "S001", judge_scene_outcome(
+        FakeJudge(_reply(outcome="part")), SCENE, "Ada Hale", Config()))
+    change = scene_change(project, "S001")
+    assert change["verdict"] == MAYBE and change["checked"] == []
+    assert [c["kind"] for c in change["claimed"]] == ["outcome_part", "reveal"]
 
 
 def test_unconfirmed_or_no_attempt_adds_nothing(novel):

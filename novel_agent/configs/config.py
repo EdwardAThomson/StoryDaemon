@@ -437,6 +437,14 @@ DEFAULT_CONFIG = {
         'scene_outcome': False,
         # Answer-sized budget; llm.reasoning_headroom is added for thinking.
         'scene_outcome_max_tokens': 300,
+        # Did the planned event happen? (agent/beat_event.py, gauge only,
+        # 2026-12-12): in plot-first mode, after the beat check, one judge call
+        # asks whether the beat's event happens in the scene (yes / partly /
+        # no, with a quote Python finds on the page) and stores the answer on
+        # the beat as event_check. A beat still completes exactly as before.
+        # Off by default: one call per beat scene.
+        'beat_event_check': False,
+        'beat_event_max_tokens': 300,
         # Age at which an ARC loop is overdue, as a fraction of
         # coherence.target_story_length rather than an absolute tick count: 8 ticks
         # is half a 16-tick book and a fifth of a 40-tick one. 0.3 sits between what

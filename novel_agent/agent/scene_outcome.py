@@ -10,6 +10,11 @@ ended half-done, while 8 chapters of Pride and Prejudice ended decided (3 won,
 - ``want``: what the main character was trying to get, stop or find out;
 - ``outcome``: ``got`` | ``lost`` | ``part`` | ``no_attempt``, with the one
   sentence where it was decided;
+- ``stake``: the one thing the want is about, in a few words (2026-12-13).
+  The judge sees no other scene, so nothing anchors it; ``scene_change``
+  counts how many scenes in a row name the same thing. Asking "same want as
+  last scene?" was tried first and failed: shown the previous want, the
+  judge copied it into the next seven scenes.
 - ``reveal``: something a character learned that changes what they do next and
   that the reader did not know, with the sentence where it comes out.
 
@@ -36,7 +41,7 @@ logger = logging.getLogger(__name__)
 OUTCOMES = ("got", "lost", "part", "no_attempt")
 DECIDED = ("got", "lost")
 
-PROMPT = """Read this scene from a novel and answer three questions about it.
+PROMPT = """Read this scene from a novel and answer four questions about it.
 
 The main character is {pov}.
 
@@ -46,8 +51,10 @@ The main character is {pov}.
    Then quote, word for word from the scene, the ONE sentence where the attempt succeeded or failed: the moment it was decided, not a sentence describing the want. Empty string for no_attempt.
 3. REVEAL: did a character learn something in this scene that changes what they will do next, and that the reader also did not know before this scene? If yes, state the fact in one line and quote, word for word, the sentence where it comes out. If no, answer "none" and an empty quote.
 
+4. STAKE: name the one thing at stake in this scene, the person, object, place or secret that the want is about, in one to three plain words (for example "the ledger", "her brother", "the harbour"). Name the thing itself, not an action.
+
 Reply with JSON only:
-{{"want": "...", "outcome": "got|lost|part|no_attempt", "outcome_quote": "...", "reveal": "... or none", "reveal_quote": "..."}}
+{{"want": "...", "outcome": "got|lost|part|no_attempt", "outcome_quote": "...", "reveal": "... or none", "reveal_quote": "...", "stake": "..."}}
 
 SCENE:
 {scene}
@@ -80,6 +87,7 @@ def parse_answer(response: Optional[str]) -> Optional[Dict[str, Any]]:
         reveal = ""
     return {
         "want": str(data.get("want") or "").strip(),
+        "stake": str(data.get("stake") or "").strip(),
         "outcome": outcome,
         "outcome_quote": "" if outcome == "no_attempt" else str(data.get("outcome_quote") or "").strip(),
         "reveal": reveal,
