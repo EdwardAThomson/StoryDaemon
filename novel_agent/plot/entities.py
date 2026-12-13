@@ -49,6 +49,10 @@ class PlotBeat:
     # Postcondition evaluation record: written at beat verification (tick step
     # 11.5) when generation.use_contracts is on and the beat carries conditions.
     contract_results: Dict[str, Any] = field(default_factory=dict)
+    # Did the beat's event happen on the page? (agent/beat_event.py, gauge only,
+    # coherence.beat_event_check): {happened: yes|partly|no, quote, missing,
+    # confirmed}. Recorded beside status; read by nothing that decides.
+    event_check: Dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)

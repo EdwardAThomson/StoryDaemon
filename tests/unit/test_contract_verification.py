@@ -41,6 +41,7 @@ class _AgentShim:
     _verify_and_complete_beat = StoryAgent._verify_and_complete_beat
     _evaluate_beat_contract = StoryAgent._evaluate_beat_contract
     _record_contract_results = StoryAgent._record_contract_results
+    _check_beat_event = StoryAgent._check_beat_event
     _mark_beat_complete = StoryAgent._mark_beat_complete
     _revise_horizon = StoryAgent._revise_horizon
 
@@ -223,3 +224,26 @@ def test_metrics_record_contract_counts(project):
     record = metrics.record_tick(tick=4, scene_id="S004")
     assert record["contract_conditions_checked"] is None
     assert record["contract_conditions_failed"] is None
+
+
+# ---------------------------------------------------------------------------
+# Beat event check (agent/beat_event.py): recorded, never decides
+# ---------------------------------------------------------------------------
+
+class _NoJudge:
+    def generate(self, prompt, max_tokens=None):
+        return '{"happened": "no", "quote": "", "missing": "only planned"}'
+
+
+def test_event_check_no_is_recorded_but_does_not_change_completion(project):
+    shim = _AgentShim(project, _config(**{"generation.use_contracts": False,
+                                          "coherence.beat_event_check": True}))
+    shim.llm = _NoJudge()
+    beat = _seed_beat(shim)
+
+    _verify(shim, beat)
+
+    stored = _reload(shim)
+    assert stored.status == "completed"
+    assert stored.verification_method == "trusted_planner"
+    assert stored.event_check["happened"] == "no"

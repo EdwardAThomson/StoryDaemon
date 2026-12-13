@@ -11,6 +11,7 @@ from ..memory.entities import (
     PhysicalTraits, Personality, CurrentState
 )
 from .base import Tool
+from .place_kinds import kind_name, named_by_kind, place_label, within_of
 
 
 class MemorySearchTool(Tool):
@@ -165,6 +166,15 @@ class CharacterGenerateTool(Tool):
             if existing:
                 self.name_generator.register_used_name(existing.full_name)
     
+    def _taken_name_parts(self) -> set:
+        """Every first and family name already on a record, lowercased."""
+        taken = set()
+        for cid in self.memory_manager.list_characters():
+            c = self.memory_manager.load_character(cid)
+            if c:
+                taken.update(p.lower() for p in (c.first_name, c.family_name) if p)
+        return taken
+
     def execute(self, role: str, description: str,
                 name: Optional[str] = None,
                 gender: Optional[str] = None,
@@ -229,6 +239,22 @@ class CharacterGenerateTool(Tool):
             )
             first_name = name_result["first_name"]
             family_name = name_result["last_name"]
+            if kin is None:
+                # A stranger shares no part of anyone's name: no second
+                # Haverford beside the captain, no second Tuko (2026-12-12
+                # rehearsal: three walk-ons took the captain's, the
+                # protagonist's and a clerk's surnames, and a language bank
+                # gave "Tuko" to two people of different genders). Redraw;
+                # after 20 draws keep the last one rather than fail a tick.
+                taken = self._taken_name_parts()
+                for _ in range(20):
+                    parts = {p.lower() for p in (first_name, family_name) if p}
+                    if not parts & taken:
+                        break
+                    name_result = self.name_generator.generate_name(
+                        gender=char_gender, genre=self.genre, title=title or None, **extra)
+                    first_name = name_result["first_name"]
+                    family_name = name_result["last_name"]
             if kin is not None and kin.family_name:
                 family_name = kin.family_name
                 taken_names = {c.full_name.lower() for c in self._characters()}
@@ -446,7 +472,7 @@ class WalkOnTool(Tool):
             parameters={
                 "role": {
                     "type": "string",
-                    "description": "The walk-on's job or place in the scene, e.g. 'leadsman', 'master's mate', 'harbour clerk'",
+                    "description": "The walk-on's job in one to three words, e.g. 'leadsman', 'master's mate', 'harbour clerk'. Not a sentence about the scene.",
                 },
                 "gender": {
                     "type": "string",
@@ -472,11 +498,45 @@ class WalkOnTool(Tool):
         self.character_tool = character_tool
         self.memory_manager = character_tool.memory_manager
 
-    @staticmethod
-    def _role_key(role: str) -> str:
-        key = re.sub(r"[^a-z' ]+", " ", (role or "").lower())
+    # Where a planner's role sentence stops being the job: "passing
+    # maintenance clerk who notices the lockout", "file clerk or copy
+    # assistant needed for the brig" (2026-12-12 rehearsal: seven "passing
+    # maintenance clerks", each a new person, because every role was a
+    # different sentence).
+    _ROLE_CUT = re.compile(
+        r"\s*[,;(]|\s+(?:who|which|that|or|and|if|needed|for|to|at|in|on|with|from)(?![\w-])",
+        re.I)
+    # Words that say when or how the person shows up, not what they are.
+    _ROLE_DROP = {"passing", "brief", "briefly", "early", "morning", "late",
+                  "night", "nearby", "another", "other", "second", "new",
+                  "random", "unnamed", "minor", "background"}
+
+    @classmethod
+    def _short_role(cls, role: str) -> str:
+        """The job alone, as written: 'passing maintenance clerk who ...' ->
+        'maintenance clerk'. Falls back to the whole role if nothing is left."""
+        text = re.sub(r"^\s*(?:the|a|an)\s+", "", (role or "").strip(), flags=re.I)
+        head = cls._ROLE_CUT.split(text, maxsplit=1)[0].strip()
+        words = [w for w in head.split()
+                 if re.sub(r"[^a-z]", "", w.lower()) not in cls._ROLE_DROP
+                 and not all(re.sub(r"[^a-z]", "", p) in cls._ROLE_DROP
+                             for p in w.lower().split("-"))]
+        return " ".join(words) or (role or "").strip()
+
+    @classmethod
+    def _role_key(cls, role: str) -> str:
+        key = re.sub(r"[^a-z' ]+", " ", cls._short_role(role).lower())
         key = re.sub(r"^(?:the|a|an)\s+", "", key.strip())
         return re.sub(r"\s+", " ", key).strip()
+
+    @staticmethod
+    def _same_role(a: str, b: str) -> bool:
+        """One key ends the other on a word boundary: 'watchman' is the
+        'doorway watchman', 'clerk' is the 'file clerk'."""
+        if not a or not b:
+            return False
+        short, long_ = sorted((a, b), key=len)
+        return long_ == short or long_.endswith(" " + short)
 
     def _people_of(self, affiliation: Optional[str]) -> str:
         gen = getattr(self.character_tool, "name_generator", None)
@@ -498,7 +558,8 @@ class WalkOnTool(Tool):
         for cid in sorted(self.memory_manager.list_characters()):
             c = self.memory_manager.load_character(cid)
             c_people = ((c.metadata or {}).get("worldgen") or {}).get("people", "") if c else ""
-            if (c and (c.metadata or {}).get("walk_on") and self._role_key(c.role) == key
+            if (c and (c.metadata or {}).get("walk_on")
+                    and self._same_role(self._role_key(c.role), key)
                     and c_people == people):
                 return {"success": True, "character_id": c.id, "name": c.full_name,
                         "gender": c.gender, "age_group": c.age_group, "role": c.role,
@@ -507,14 +568,15 @@ class WalkOnTool(Tool):
         require_gender(gender, "character.walk_on")
         require_age_group(age_group, "character.walk_on")
         extra = {"affiliation": affiliation.strip()} if (affiliation or "").strip() else {}
+        short = self._short_role(role)
         out = self.character_tool.execute(
-            role=role.strip(), description=f"A walk-on: the {key}.",
+            role=short, description=f"A walk-on: the {key}.",
             gender=gender, age_group=age_group, **extra)
         c = self.memory_manager.load_character(out["character_id"])
         if c is not None and not out.get("duplicate"):
             c.metadata = dict(c.metadata or {}, walk_on=True)
             self.memory_manager.save_character(c)
-        out["role"] = role.strip()
+        out["role"] = short
         out["existing"] = False
         return out
 
@@ -531,11 +593,32 @@ class LocationGenerateTool(Tool):
     def __init__(self, memory_manager: MemoryManager, vector_store: VectorStore, name_generator=None, genre: str = "scifi"):
         super().__init__(
             name="location.generate",
-            description="Create a new location. The canonical proper name is system-generated; supply an optional 'descriptor' common noun (e.g. 'town hall', 'spaceport') plus a description.",
+            description=(
+                "Create a new location. A town, village, ship or other whole place "
+                "gets a system-generated proper name; supply an optional 'descriptor' "
+                "common noun (e.g. 'town', 'spaceport') plus a description. A room or "
+                "building inside a place gives 'within' (that place's id) and a "
+                "'descriptor', and is called by what it is ('the harbour office in "
+                "Corgate'), never given a proper name."
+            ),
             parameters={
                 "descriptor": {
                     "type": "string",
-                    "description": "Optional common-noun type for the place (e.g. 'town hall', 'tavern', 'spaceport'). The proper name is generated.",
+                    "description": (
+                        "Optional common-noun type for the place (e.g. 'town', "
+                        "'tavern', 'harbour office'). Needed with 'within'. A room "
+                        "or office is always named by this, not given a proper name."
+                    ),
+                    "optional": True
+                },
+                "within": {
+                    "type": "string",
+                    "description": (
+                        "Optional exact id (e.g. L003) of an existing location this "
+                        "one is inside: the town a building stands in, the building "
+                        "a room is in. The new location is then named by its "
+                        "descriptor."
+                    ),
                     "optional": True
                 },
                 "description": {
@@ -584,8 +667,14 @@ class LocationGenerateTool(Tool):
                 name: Optional[str] = None,
                 atmosphere: Optional[str] = None,
                 features: Optional[List[str]] = None,
-                affiliation: Optional[str] = None) -> Dict[str, Any]:
+                affiliation: Optional[str] = None,
+                within: Optional[str] = None) -> Dict[str, Any]:
         """Create a new location.
+
+        A location ``within`` another one, or whose descriptor is a part of a
+        building (an office, a room, a cellar), is named by its descriptor and
+        takes no proper name (``tools/place_kinds.py``). A ``within`` id with no
+        record is refused and nothing is saved.
 
         The canonical proper name is system-generated from an optional
         ``descriptor`` common noun. Any ``name`` passed by the LLM is ignored
@@ -599,11 +688,25 @@ class LocationGenerateTool(Tool):
         affiliation = (affiliation or "").strip()
         if affiliation:
             metadata["affiliation"] = affiliation
-        if self.name_generator:
+        within = (within or "").strip()
+        if within:
+            if not self.memory_manager.load_location(within):
+                return {"success": False,
+                        "error": f"within: no location {within!r}; give the exact id of an existing location"}
+            if not kind_name(descriptor):
+                return {"success": False,
+                        "error": "within needs a descriptor, the kind of place it is (e.g. 'harbour office')"}
+            metadata["within"] = within
+        if named_by_kind(descriptor, within):
+            loc_name = kind_name(descriptor)
+            metadata["named_by_kind"] = True
+        elif self.name_generator:
             extra = {"affiliation": affiliation} if affiliation else {}
             place = self.name_generator.generate_place_name(
                 descriptor=descriptor, genre=self.genre, **extra)
             loc_name = place["full_name"]
+            if place.get("source") == "place_list":
+                metadata["place_list"] = {"name": place["root"], "about": place.get("about", "")}
             if place.get("people"):
                 metadata["worldgen"] = {
                     "realm_id": place["people"],
@@ -613,10 +716,13 @@ class LocationGenerateTool(Tool):
         else:
             loc_name = (name or descriptor or "Unnamed Location").strip()
 
-        # Dedup against existing locations (case-insensitive)
+        # Dedup against existing locations (case-insensitive). A place named by
+        # its kind is the same place only inside the same place: every town
+        # may have its own harbour office.
         for lid in self.memory_manager.list_locations():
             existing = self.memory_manager.load_location(lid)
-            if existing and (existing.name or "").strip().lower() == loc_name.lower():
+            if (existing and (existing.name or "").strip().lower() == loc_name.lower()
+                    and (not metadata.get("named_by_kind") or within_of(existing) == (within or None))):
                 return {
                     "success": True,
                     "location_id": lid,
@@ -637,11 +743,14 @@ class LocationGenerateTool(Tool):
         self.memory_manager.save_location(location)
         self.vector_store.index_location(location)
 
-        return {
+        result = {
             "success": True,
             "location_id": location_id,
             "name": loc_name
         }
+        if metadata.get("named_by_kind"):
+            result["shown_as"] = place_label(self.memory_manager, location)
+        return result
 
 
 class RelationshipCreateTool(Tool):

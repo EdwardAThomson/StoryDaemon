@@ -16,6 +16,12 @@ from .segments import (
 logger = logging.getLogger(__name__)
 
 
+
+# Words a cut-short title must not end on.
+_HANGING = {"the", "a", "an", "and", "or", "but", "of", "to", "at", "in", "on",
+            "for", "with", "from", "by", "into", "her", "his", "their", "its",
+            "that", "which", "who", "whether", "as", "is", "was", "be"}
+
 class SceneWriter:
     """Generates scene prose using LLM."""
 
@@ -632,8 +638,12 @@ class SceneWriter:
             if len(first_line) < 60 and not first_line.endswith('.'):
                 return first_line
         
-        # Generate from scene intention
+        # Generate from scene intention. A beat tick's intention opens with
+        # the planner's own label ("Execute plot beat PB004: ..."), which
+        # became every chapter heading of a 2026-12-12 rehearsal novel.
         intention = context.get('scene_intention', '')
+        intention = re.sub(r"^\s*execute\s+plot\s+beat\s+\S+?:\s*", "", intention or "",
+                           flags=re.I)
         if intention:
             # Use full intention if it's short enough, otherwise truncate smartly
             if len(intention) <= 60:
@@ -647,6 +657,12 @@ class SceneWriter:
                         title += (' ' if title else '') + word
                     else:
                         break
+                # Never end on a word that leaves the phrase hanging ("The
+                # landing party reaches the").
+                words = title.split()
+                while len(words) > 2 and words[-1].lower().strip(",;:") in _HANGING:
+                    words.pop()
+                title = ' '.join(words).rstrip(',;:')
             
             # Capitalize first letter and ensure no trailing punctuation
             if title:

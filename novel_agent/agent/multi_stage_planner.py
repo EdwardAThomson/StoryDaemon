@@ -16,6 +16,7 @@ from ..memory.vector_store import VectorStore
 from ..tools.registry import ToolRegistry
 from .arc_pressure import (arc_phase_mandate, arc_pressure_guidance_for_planner,
                            beat_target_is_stale, compute_arc_phase, last_scene_tension)
+from .loop_aging import (loop_age, payoff_candidates, payoff_planner_section)
 from .throughline import primary_goal, throughline_guidance
 from .story_context import (cast_roster, entity_name, location_roster,
                             recent_scene_summaries, story_so_far)
@@ -29,6 +30,10 @@ _EMPTY_PLAN_RATIONALE = "Planning failed, continuing with minimal plan"
 
 class MultiStagePlanner:
     """Multi-stage planner with semantic context selection."""
+
+    # Payoff pressure (loop-aging Slice L2b): the overdue loops pushed this
+    # tick. A class default so a planner built without __init__ (tests) is safe.
+    _payoff: List[Any] = []
     
     def __init__(
         self,
@@ -70,7 +75,11 @@ class MultiStagePlanner:
             # Loop-aging gauge (Phase 3, Slice L1): the ids of the open loops
             # stage 2 put in front of the planner. Empty until stage 2 runs.
             'loop_ids_shown': [],
+            # Payoff pressure (loop-aging Slice L2b): the overdue questions this
+            # tick pushed. Empty when coherence.loop_payoff is off.
+            'loop_payoff_ids': [],
         }
+        self._payoff = []
         
         # Create prompts directory if needed
         if self.save_prompts and self.prompts_dir:
@@ -86,7 +95,13 @@ class MultiStagePlanner:
             Plan dictionary with rationale, scene_intention, actions, etc.
         """
         logger.info("Starting multi-stage planning...")
-        
+
+        # Payoff pressure (loop-aging Slice L2b): pick the overdue question(s)
+        # once, before stage 1, so all three stages and the writer push the same
+        # one. [] when coherence.loop_payoff is off.
+        self._payoff = self._payoff_loops(project_state)
+        self.stage_stats['loop_payoff_ids'] = [getattr(l, 'id', '') for l in self._payoff]
+
         # Stage 1: Strategic Planning (Small LLM call)
         logger.info("Stage 1: Strategic planning...")
         scene_intention = self._strategic_planning(project_state)
@@ -109,6 +124,16 @@ class MultiStagePlanner:
         )
         logger.info("Multi-stage planning complete")
         
+        # The writer pins these in its canon section (writer_context._canon_section)
+        # and the agent judges them after the scene (StoryAgent._judge_payoff_loops).
+        if self._payoff:
+            plan['payoff_loops'] = [getattr(l, 'id', '') for l in self._payoff]
+            try:
+                plan['payoff_phase'] = compute_arc_phase(
+                    project_state.get('current_tick', 0), self.config)
+            except Exception:
+                plan['payoff_phase'] = None
+
         # Add stage stats to plan for verbose output
         plan['_stage_stats'] = self.stage_stats
         
@@ -124,6 +149,10 @@ class MultiStagePlanner:
         ``beat_target`` field so downstream components can treat this scene
         as being for that beat.
         """
+        # Plot-first beats bypass stage 1, where the payoff push lands, and the
+        # beat already names its loops: no push on this path.
+        self._payoff = []
+        self.stage_stats['loop_payoff_ids'] = []
         logger.info("Starting multi-stage planning for beat-first scene...")
         
         # Extract beat metadata (works with PlotBeat instances or dicts)
@@ -314,6 +343,12 @@ class MultiStagePlanner:
             all_loops,
             top_k=5
         )
+        # Payoff pressure (Slice L2b): the pushed question always reaches stage
+        # 3, in front, whatever its word overlap with the intention.
+        if self._payoff:
+            pushed = {getattr(l, 'id', '') for l in self._payoff}
+            rest = [l for l in context['relevant_loops'] if getattr(l, 'id', '') not in pushed]
+            context['relevant_loops'] = (list(self._payoff) + rest)[:max(5, len(self._payoff))]
         items_count += len(context['relevant_loops'])
         # Loop-aging gauge (Phase 3, Slice L1): record WHICH loops reached the
         # planner, so the metrics record can compare the age of what was shown
@@ -518,7 +553,7 @@ Tone: {foundation.get('tone', 'Unknown')}
 Tick: {state.get('current_tick', 0)}
 Story Goal: {goal.get('description', 'Still emerging')}
 Recent Tension: {recent_tension}{arc_line}{throughline_line}
-{self._story_sections()}
+{self._story_sections()}{self._payoff_section(state)}
 ## Protagonist
 """
         
@@ -620,8 +655,14 @@ Protagonist's current location: {entity_name(self.memory, protagonist.current_st
         # Add relevant loops
         relevant_loops = context.get('relevant_loops', [])
         if relevant_loops:
+            pushed = {getattr(l, 'id', '') for l in self._payoff}
             for loop in relevant_loops[:5]:
-                prompt += f"- {loop.category}: {loop.description}\n"
+                mark = ""
+                if getattr(loop, 'id', '') in pushed:
+                    age = loop_age(loop, state.get('current_tick'))
+                    mark = (f" (OVERDUE, open {age} scenes: this scene should answer it)"
+                            if age is not None else " (OVERDUE: this scene should answer it)")
+                prompt += f"- {loop.category}: {loop.description}{mark}\n"
         else:
             prompt += "None\n"
         
@@ -731,6 +772,29 @@ Generate your plan now:"""
         # Use the existing method from ToolRegistry
         return self.tools.get_tools_description()
     
+    def _payoff_loops(self, state: dict) -> List[Any]:
+        """The overdue open question(s) to push this tick; [] when off. Never raises."""
+        try:
+            goal = primary_goal(state) or {}
+            return payoff_candidates(self._open_loops(), state.get('current_tick'),
+                                     self.config,
+                                     primary_goal_description=goal.get('description'))
+        except Exception as e:
+            logger.warning(f"Payoff selection failed; pushing nothing: {e}")
+            return []
+
+    def _payoff_section(self, state: dict) -> str:
+        """Stage 1's "Overdue Open Question" section, or ""."""
+        if not self._payoff:
+            return ""
+        try:
+            tick = state.get('current_tick', 0)
+            return payoff_planner_section(self._payoff, tick,
+                                          compute_arc_phase(tick, self.config))
+        except Exception as e:
+            logger.warning(f"Payoff section failed: {e}")
+            return ""
+
     def _open_loops(self) -> List[Any]:
         """Loops that still feed planning: status "open" only.
 

@@ -52,6 +52,16 @@ NOT_NAMES = {
     'Fourteen', 'Fifteen', 'Twenty', 'Thirty', 'Hundred', 'Thousand',
     'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Last', 'Next', 'Finally',
     'Meanwhile', 'Later', 'Earlier', 'Also', 'However', 'Overall',
+    # Question words, pronouns, helping verbs and interjections: capitalised
+    # only by where they stand (speech, a thought, a line after a dash). A
+    # 2026-12-12 rehearsal scene's "What" was held as a person and sent to
+    # repair. "Will" is left out: it is a name too.
+    'What', 'Why', 'How', 'Where', 'Which', 'Whose', 'Whenever', 'Wherever',
+    'Me', 'Him', 'Her', 'Us', 'Them', 'My', 'His', 'Its', 'Our', 'Your', 'Their',
+    'Is', 'Are', 'Was', 'Were', 'Do', 'Does', 'Did', 'Can', 'Could', 'Would',
+    'Should', 'Must', 'Shall', 'Might', 'Has', 'Have', 'Had', 'Been',
+    'Oh', 'Ah', 'Well', 'Okay', 'Please', 'Sorry', 'Thanks', 'Wait', 'Stop',
+    'Again', 'Just', 'Maybe', 'Never', 'Always', 'Every', 'All', 'Some', 'Any',
 }
 
 def _letters(test) -> str:
@@ -109,7 +119,12 @@ def ordinary_word(word: str) -> bool:
     doubtful. A missing table means False, so nothing is dropped."""
     try:
         from .word_origin import _table
-        return word.lower() in _table()
+        table = _table()
+        # A hyphenated word is ordinary when every part is: "Relationship-wise,
+        # the scene should..." opened a live plan sentence on every tick of
+        # the 2026-12-12 rehearsal and failed its finale twice.
+        parts = [p for p in word.lower().split('-') if p]
+        return bool(parts) and all(p in table for p in parts)
     except Exception:
         return False
 

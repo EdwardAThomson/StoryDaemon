@@ -1,0 +1,284 @@
+{
+ "schema": "worldgen/namelist@0.1",
+ "style": "real:arabic/turkey",
+ "culture": {
+  "id": "arabic",
+  "name": "Classical Arabic",
+  "period": "c. 600–1200"
+ },
+ "layer": null,
+ "region": "turkey",
+ "spelling": "original",
+ "order": "given-first",
+ "custom": "patronymic",
+ "given": [
+  {
+   "name": "Hatice",
+   "original": "Khadija",
+   "gender": "female",
+   "about": "Arabic kh-d-j 'to be born prematurely', \"premature child\" (Khadija bint Khuwaylid, first wife of the Prophet.)"
+  },
+  {
+   "name": "Fatma",
+   "original": "Fatima",
+   "gender": "female",
+   "about": "Arabic f-ṭ-m 'to wean', \"one who weans, abstains\" (Fatima, daughter of the Prophet.)"
+  },
+  {
+   "name": "Ayşe",
+   "original": "Aisha",
+   "gender": "female",
+   "about": "Arabic ʿ-y-sh 'to live', \"living, alive\" (Aisha bint Abi Bakr, wife of the Prophet.)"
+  },
+  {
+   "name": "Zeynep",
+   "original": "Zaynab",
+   "gender": "female",
+   "about": "Arabic of uncertain origin, \"uncertain\" (Meaning disputed; perhaps a fragrant plant, perhaps from z-y-n 'to adorn', perhaps related to Zenobia.)"
+  },
+  {
+   "name": "Meryem",
+   "original": "Maryam",
+   "gender": "female",
+   "about": "Hebrew Maryam, of uncertain origin, \"uncertain\" (Meaning disputed. The mother of Jesus, honoured in the Qur'an.)"
+  },
+  {
+   "name": "Rukiye",
+   "original": "Ruqayya",
+   "gender": "female",
+   "about": "Arabic r-q-y 'to rise, ascend', \"ascent\" (Meaning not certain; perhaps 'rise, ascent'. A daughter of the Prophet.)"
+  },
+  {
+   "name": "Esma",
+   "original": "Asma",
+   "gender": "female",
+   "about": "Arabic s-m-w 'to be high', \"lofty, eminent\" (Also read as asmāʾ 'names'. Asma bint Abi Bakr.)"
+  },
+  {
+   "name": "Hafsa",
+   "gender": "female",
+   "about": "Arabic ḥafṣ 'young lion', \"young lioness\" (Meaning not certain. Hafsa bint Umar, wife of the Prophet.)"
+  },
+  {
+   "name": "Sevde",
+   "original": "Sawda",
+   "gender": "female",
+   "about": "Arabic s-w-d 'to be black', \"black\" (Sawda bint Zamʿa, wife of the Prophet.)"
+  },
+  {
+   "name": "Safiye",
+   "original": "Safiyya",
+   "gender": "female",
+   "about": "Arabic ṣ-f-w 'to be pure, clear', \"pure; chosen friend\""
+  },
+  {
+   "name": "Emine",
+   "original": "Amina",
+   "gender": "female",
+   "about": "Arabic ʾ-m-n 'to be safe, faithful', \"trustworthy, faithful\" (Amina bint Wahb, mother of the Prophet.)"
+  },
+  {
+   "name": "Halime",
+   "original": "Halima",
+   "gender": "female",
+   "about": "Arabic ḥ-l-m 'to be patient, forbearing', \"gentle, patient\" (Halima, the Prophet's wet-nurse.)"
+  },
+  {
+   "name": "Rabia",
+   "gender": "female",
+   "about": "Arabic r-b-ʿ 'four; spring', \"fourth\" (Rabia al-Adawiyya, the Basran mystic.)"
+  },
+  {
+   "name": "Leyla",
+   "original": "Layla",
+   "gender": "female",
+   "about": "Arabic l-y-l 'night', \"night\" (The beloved in the tale of Layla and Majnun.)"
+  },
+  {
+   "name": "Meymune",
+   "original": "Maymuna",
+   "gender": "female",
+   "about": "Arabic y-m-n 'to be blessed, fortunate', \"blessed, fortunate\" (Maymuna bint al-Harith, wife of the Prophet.)"
+  },
+  {
+   "name": "Selma",
+   "original": "Salma",
+   "gender": "female",
+   "about": "Arabic s-l-m 'to be safe, sound', \"safe, peaceful\""
+  },
+  {
+   "name": "Mehmet",
+   "original": "Muhammad",
+   "gender": "male",
+   "about": "Arabic ḥ-m-d 'praise', \"praised\""
+  },
+  {
+   "name": "Ahmet",
+   "original": "Ahmad",
+   "gender": "male",
+   "about": "Arabic ḥ-m-d 'praise', \"most praiseworthy\""
+  },
+  {
+   "name": "Ali",
+   "gender": "male",
+   "about": "Arabic ʿ-l-w 'to be high', \"lofty, exalted\" (Ali ibn Abi Talib, the fourth caliph.)"
+  },
+  {
+   "name": "Ömer",
+   "original": "Umar",
+   "gender": "male",
+   "about": "Arabic ʿ-m-r 'to live long, flourish', \"long-lived, flourishing\" (Umar ibn al-Khattab, the second caliph.)"
+  },
+  {
+   "name": "Hasan",
+   "gender": "male",
+   "about": "Arabic ḥ-s-n 'to be good, beautiful', \"handsome, good\" (Hasan ibn Ali, grandson of the Prophet.)"
+  },
+  {
+   "name": "Hüseyin",
+   "original": "Husayn",
+   "gender": "male",
+   "about": "Arabic ḥ-s-n 'to be good, beautiful', in a diminutive form, \"little handsome one\" (Husayn ibn Ali, killed at Karbala 680.)"
+  },
+  {
+   "name": "Halit",
+   "original": "Khalid",
+   "gender": "male",
+   "about": "Arabic kh-l-d 'to last forever', \"eternal, everlasting\" (Khalid ibn al-Walid, the general.)"
+  },
+  {
+   "name": "Abdullah",
+   "original": "Abdallah",
+   "gender": "male",
+   "about": "Arabic ʿ-b-d 'to serve, worship' + Allah 'God', \"servant of God\""
+  },
+  {
+   "name": "Zeyd",
+   "original": "Zayd",
+   "gender": "male",
+   "about": "Arabic z-y-d 'to increase, grow', \"growth, abundance\" (Zayd ibn Haritha, the Prophet's adopted son.)"
+  },
+  {
+   "name": "Cafer",
+   "original": "Jafar",
+   "gender": "male",
+   "about": "Arabic j-ʿ-f-r 'stream', \"stream, small river\" (Jafar al-Sadiq; Jafar the Barmakid, vizier to Harun al-Rashid.)"
+  },
+  {
+   "name": "Abbas",
+   "gender": "male",
+   "about": "Arabic ʿ-b-s 'to frown', \"stern, austere\" (Also used as an epithet of the lion. Al-Abbas, the Prophet's uncle and ancestor of the Abbasids.)"
+  },
+  {
+   "name": "Tarık",
+   "original": "Tariq",
+   "gender": "male",
+   "about": "Arabic ṭ-r-q 'to knock, come by night', \"night visitor; morning star\" (Tariq ibn Ziyad, who crossed into Spain in 711.)"
+  },
+  {
+   "name": "Selim",
+   "original": "Salim",
+   "gender": "male",
+   "about": "Arabic s-l-m 'to be safe, sound', \"safe, sound\""
+  },
+  {
+   "name": "Yusuf",
+   "gender": "male",
+   "about": "Hebrew Yosef, from yasaf 'he will add', \"he will add\" (Salah al-Din's own name was Yusuf ibn Ayyub.)"
+  },
+  {
+   "name": "İbrahim",
+   "original": "Ibrahim",
+   "gender": "male",
+   "about": "Hebrew Avraham, explained in Genesis as 'father of many', \"father of many\" (The older form Avram probably meant 'the father is exalted'.)"
+  },
+  {
+   "name": "Harun",
+   "gender": "male",
+   "about": "Hebrew Aharon, of uncertain origin, \"uncertain\" (Meaning disputed, perhaps Egyptian. Harun al-Rashid, Abbasid caliph.)"
+  }
+ ],
+ "surnames": [],
+ "patronyms": [
+  {
+   "father": "Mehmet",
+   "male": "bin Mehmet",
+   "female": "binti Mehmet"
+  },
+  {
+   "father": "Ahmet",
+   "male": "bin Ahmet",
+   "female": "binti Ahmet"
+  },
+  {
+   "father": "Ali",
+   "male": "bin Ali",
+   "female": "binti Ali"
+  },
+  {
+   "father": "Ömer",
+   "male": "bin Ömer",
+   "female": "binti Ömer"
+  },
+  {
+   "father": "Hasan",
+   "male": "bin Hasan",
+   "female": "binti Hasan"
+  },
+  {
+   "father": "Hüseyin",
+   "male": "bin Hüseyin",
+   "female": "binti Hüseyin"
+  },
+  {
+   "father": "Halit",
+   "male": "bin Halit",
+   "female": "binti Halit"
+  },
+  {
+   "father": "Abdullah",
+   "male": "bin Abdullah",
+   "female": "binti Abdullah"
+  },
+  {
+   "father": "Zeyd",
+   "male": "bin Zeyd",
+   "female": "binti Zeyd"
+  },
+  {
+   "father": "Cafer",
+   "male": "bin Cafer",
+   "female": "binti Cafer"
+  },
+  {
+   "father": "Abbas",
+   "male": "bin Abbas",
+   "female": "binti Abbas"
+  },
+  {
+   "father": "Tarık",
+   "male": "bin Tarık",
+   "female": "binti Tarık"
+  },
+  {
+   "father": "Selim",
+   "male": "bin Selim",
+   "female": "binti Selim"
+  },
+  {
+   "father": "Yusuf",
+   "male": "bin Yusuf",
+   "female": "binti Yusuf"
+  },
+  {
+   "father": "İbrahim",
+   "male": "bin İbrahim",
+   "female": "binti İbrahim"
+  },
+  {
+   "father": "Harun",
+   "male": "bin Harun",
+   "female": "binti Harun"
+  }
+ ]
+}

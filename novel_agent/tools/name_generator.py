@@ -8,6 +8,8 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from .base import Tool
+from . import real_names
+from .place_list import ListedPlace, PlaceListError, read_place_list
 
 logger = logging.getLogger(__name__)
 
@@ -26,7 +28,19 @@ def bank_settings_from_config(config) -> Dict[str, Any]:
         "place_bank": config.get("names.place_bank"),
         "title_bank": config.get("names.title_bank"),
         "register": config.get("names.register"),
+        # Only read when person_bank is a real culture (real:english).
+        "real": real_names.real_settings_from_config(config),
     }
+
+def places_file_from_config(config, project_dir: Optional[Path] = None) -> Optional[Path]:
+    """The author's place list (names.places_file), resolved against the project."""
+    value = config.get("names.places_file")
+    if not value or not str(value).strip():
+        return None
+    path = Path(str(value).strip()).expanduser()
+    if not path.is_absolute() and project_dir is not None:
+        path = Path(project_dir) / path
+    return path
 
 class NameGenerator:
     """Generate unique character names from per-genre banks."""
@@ -78,15 +92,31 @@ class NameGenerator:
 
     @classmethod
     def available_banks(cls) -> List[str]:
-        """Every valid name-bank key, for config validation and the wizard."""
-        return sorted(cls.BANK_FILES)
+        """Every valid name-bank key, for config validation and the wizard.
+
+        The real cultures (``real:english`` ...) are person banks only: their
+        lists hold people's names, so a place or title slot refuses them.
+        """
+        return sorted(cls.BANK_FILES) + cls.real_banks()
+
+    @classmethod
+    def real_banks(cls) -> List[str]:
+        """The real-name cultures shipped in data/names/realnames.json."""
+        data_dir = Path(__file__).resolve().parent.parent / "data" / "names"
+        try:
+            data = real_names.load_real_names(data_dir)
+        except (OSError, ValueError):
+            return []
+        return [f"{real_names.REAL_PREFIX}{c['id']}" for c in data["cultures"]]
 
     def __init__(self, data_dir: Path, use_drawn_banks: bool = True,
                  person_bank: Optional[str] = None,
                  place_bank: Optional[str] = None,
                  title_bank: Optional[str] = None,
                  register: Optional[str] = None,
-                 languages_file: Optional[Path] = None):
+                 languages_file: Optional[Path] = None,
+                 real: Optional[Dict[str, Any]] = None,
+                 places_file: Optional[Path] = None):
         """Initialize name generator with data files.
 
         The three bank arguments are the author's settings (config, the
@@ -100,8 +130,20 @@ class NameGenerator:
         person and place names per people of the imported world. A name
         asked for with an ``affiliation`` that resolves to one of those
         peoples is drawn from its own tongue; everything else is unchanged.
+
+        ``real`` is the ``names.real`` block, read only when ``person_bank``
+        is a real culture: its layer, spelling, and which names the novel may
+        use (``select``/``select_surnames`` criteria or an explicit ``allow``
+        list). See ``tools/real_names.py``.
+
+        ``places_file`` is the author's place list (``names.places_file``,
+        written by world-building). When it is given, every place name comes
+        from it and from nowhere else; see ``generate_place_name``.
         """
         self.data_dir = Path(data_dir)
+        self.places_file: Optional[Path] = Path(places_file) if places_file else None
+        self.place_list: Optional[List[ListedPlace]] = (
+            read_place_list(self.places_file) if self.places_file else None)
         self.language_banks: Dict[str, Dict[str, Any]] = {}
         self.languages_file: Optional[Path] = None
         if languages_file:
@@ -112,6 +154,7 @@ class NameGenerator:
         self.place_data = self._load_json("place_syllables.json")
         self.place_banks = self._load_json("places_by_genre.json", required=False) or {}
 
+        self.real_settings = dict(real or {})
         self.use_drawn_banks = use_drawn_banks
         self.banks = {"scifi": self.scifi_data}
         self.coined_companions = {}
@@ -155,6 +198,14 @@ class NameGenerator:
         key = self._normalize_pin(value)
         if key is None:
             return None
+        if real_names.is_real_bank(key):
+            if slot != "person_bank":
+                raise ValueError(
+                    f"names.{slot} is {key!r}, but the real-name lists hold people's "
+                    f"names only. Use it for names.person_bank.")
+            self.banks[key] = real_names.build_real_bank(
+                key, real_names.load_real_names(self.data_dir), self.real_settings)
+            return key
         if key not in self.BANK_FILES:
             raise ValueError(
                 f"names.{slot} is {key!r}, which is not a name bank. "
@@ -464,7 +515,30 @@ class NameGenerator:
             )
         return first, self._generate_syllable_name(companion["last_name"], "neutral")
 
+    def _draw_real(self, bank: dict, gender: str):
+        """A first name and second name from a real culture, built its way.
+
+        A surname comes from the list (in a woman's or a man's form where the
+        culture has one), a patronymic from a father's name with the
+        culture's (or the region's) form, and a culture of single names gives no second name.
+        """
+        firsts = self._firsts(bank, gender)
+        if not firsts:
+            raise ValueError(f"bank {bank.get('_key')!r} has no {gender} given names")
+        unused = [n for n in firsts if n not in self.used_first_names]
+        first = random.choice(unused or firsts)
+        real = bank["real"]
+        custom = real["custom"]
+        if custom == "patronymic" and real.get("patronyms"):
+            return first, random.choice(real["patronyms"])["female" if gender == "female" else "male"]
+        if custom == "list" and real.get("surnames"):
+            s = random.choice(real["surnames"])
+            return first, s.get(gender) or s["name"]
+        return first, ""
+
     def _mint(self, bank: dict, gender: str, register: Optional[str]):
+        if bank.get("real"):
+            return self._draw_real(bank, gender)
         if bank.get("mode") == "drawn":
             return self._draw(bank, gender, register)
         if gender not in bank["first_name"]:
@@ -477,7 +551,7 @@ class NameGenerator:
 
     def _scan_for_unused(self, bank: dict, gender: str, register: Optional[str]):
         """Search the remaining combinations for an unused pair."""
-        if bank.get("mode") != "drawn":
+        if bank.get("mode") != "drawn" or bank.get("real"):
             return None
         firsts, lasts = list(self._firsts(bank, gender)), list(self._lasts(bank, register))
         if not firsts or not lasts:
@@ -623,7 +697,7 @@ class NameGenerator:
         first_name = last_name = None
         for _ in range(max_attempts):
             first_name, last_name = self._mint(bank, gender, register)
-            if f"{first_name} {last_name}" not in self.used_names:
+            if f"{first_name} {last_name}".strip() not in self.used_names:
                 break
         else:
             pair = self._scan_for_unused(bank, gender, register)
@@ -634,7 +708,8 @@ class NameGenerator:
                 )
             first_name, last_name = pair
 
-        full_name = f"{first_name} {last_name}"
+        # A culture of single names has no second name, so nothing trails.
+        full_name = f"{first_name} {last_name}".strip()
         self.used_names.add(full_name)
         self.used_first_names.add(first_name)
 
@@ -655,6 +730,13 @@ class NameGenerator:
         a person (a house, a firm, a company). Surnames carry no gender, so
         nothing about gender is asked for, chosen or recorded."""
         bank = self._bank_for_genre(genre)
+        if bank.get("real"):
+            # A real culture with no surname list (single names, patronymics)
+            # names a house after a founder, from the same allowed given names.
+            lasts = self._lasts(bank, None)
+            if lasts:
+                return random.choice(lasts)
+            return random.choice(bank["first_name"]["male"] or bank["first_name"]["female"])
         if bank.get("mode") == "drawn":
             lasts = self._lasts(bank, None)
             if lasts:
@@ -855,8 +937,14 @@ class NameGenerator:
         With an ``affiliation`` that resolves to a people with a language
         bank, the name is one of that people's own place names (with its
         meaning) while any remain; after that the genre bank coins one.
+
+        With an author's place list loaded, the name is one of its places and
+        nothing else: the affiliation, the language banks and the genre bank
+        are not used, and a used-up list raises.
         """
         descriptor = (descriptor or "").strip()
+        if self.place_list is not None:
+            return self._draw_listed_place(descriptor)
         people_id = self.resolve_people(affiliation)
         if people_id:
             drawn = self._draw_place_from_language(people_id, descriptor)
@@ -888,6 +976,30 @@ class NameGenerator:
             f"Could not generate unique place name after {max_attempts} attempts. "
             f"Used places: {len(self.used_places)}"
         )
+
+    def _place_taken(self, name: str) -> bool:
+        """True when a place, or a place inside it, already uses this name.
+
+        "Acford" is taken by "Acford" and by "Acford harbour office", so one
+        listed name is one town however many rooms in it get records.
+        """
+        key = name.lower()
+        return any(u.lower() == key or u.lower().startswith(key + " ")
+                   for u in self.used_places)
+
+    def _draw_listed_place(self, descriptor: str) -> Dict[str, str]:
+        """One unused place from the author's place list, or a clear failure."""
+        free = [p for p in self.place_list if not self._place_taken(p.name)]
+        if not free:
+            raise PlaceListError(
+                f"Every place on the place list {self.places_file} "
+                f"({len(self.place_list)} places) is in use. Add places to the "
+                f"list; no name is made up instead.")
+        place = random.choice(free)
+        full_name = f"{place.name} {descriptor}".strip() if descriptor else place.name
+        self.used_places.add(full_name)
+        return {"full_name": full_name, "root": place.name,
+                "source": "place_list", "about": place.about}
 
     @staticmethod
     def _repeats_a_word(name: str) -> bool:
@@ -932,12 +1044,14 @@ class NameGeneratorTool(Tool):
                  place_bank: Optional[str] = None,
                  title_bank: Optional[str] = None,
                  register: Optional[str] = None,
-                 languages_file: Optional[Path] = None):
+                 languages_file: Optional[Path] = None,
+                 real: Optional[Dict[str, Any]] = None,
+                 places_file: Optional[Path] = None):
         """Initialize name generator tool."""
         generator = NameGenerator(
             data_dir, use_drawn_banks=use_drawn_banks, person_bank=person_bank,
             place_bank=place_bank, title_bank=title_bank, register=register,
-            languages_file=languages_file,
+            languages_file=languages_file, real=real, places_file=places_file,
         )
         self.genre = genre or "scifi"
         bank = generator.resolve_person_bank(self.genre)
@@ -967,14 +1081,20 @@ class NameGeneratorTool(Tool):
 
     @classmethod
     def from_config(cls, data_dir: Path, config, genre: str,
-                    languages_file: Optional[Path] = None) -> "NameGeneratorTool":
+                    languages_file: Optional[Path] = None,
+                    project_dir: Optional[Path] = None) -> "NameGeneratorTool":
         """Build the tool from the names.* config block and the story's genre.
 
         ``languages_file`` is the project's ``memory/languages.json`` when an
         imported world brought its languages; a missing file is simply no
         language banks.
+
+        ``names.places_file`` is the author's place list, a path relative to
+        ``project_dir`` unless absolute. A set path that cannot be read raises
+        here, before a tick, since the author asked for it.
         """
         return cls(data_dir, genre=genre, languages_file=languages_file,
+                   places_file=places_file_from_config(config, project_dir),
                    **bank_settings_from_config(config))
 
     @staticmethod

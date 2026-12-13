@@ -521,6 +521,42 @@ def test_novel_new_with_world_non_interactive():
         assert len(memory.load_all_lore()) == 7
 
 
+def test_a_foundation_file_without_genre_or_setting_takes_the_world_s(tmp_path):
+    # 2026-12-12 rehearsal: --foundation with --world refused a file that
+    # left genre and setting out, though --world's help says they default.
+    pytest.importorskip("llm_backends")
+    pytest.importorskip("chromadb")
+    from typer.testing import CliRunner
+    from novel_agent.cli import main as cli_main
+
+    f = tmp_path / "f.yaml"
+    f.write_text("premise: A courier carries a secret.\n"
+                 "protagonist_archetype: a courier\ntone: tense\n")
+    with tempfile.TemporaryDirectory() as tmpdir:
+        result = CliRunner().invoke(cli_main.app, [
+            "new", "world-novel", "--dir", tmpdir, "--foundation", str(f),
+            "--world", str(FIXTURES / "sector-small.json"),
+            "--protagonist-gender", "female", "--protagonist-age", "adult",
+        ])
+        assert result.exit_code == 0, result.output
+        project = next(Path(tmpdir).glob("world-novel_*"))
+        foundation = json.loads((project / "state.json").read_text())["story_foundation"]
+        assert foundation["genre"] == "science fiction"
+        assert "Pefsnuv Imperium" in foundation["setting"]
+        assert foundation["premise"] == "A courier carries a secret."
+
+
+def test_a_foundation_file_s_own_genre_wins_over_the_world_s(tmp_path):
+    from novel_agent.cli.foundation import load_foundation_from_file
+    f = tmp_path / "f.yaml"
+    f.write_text("genre: grimdark\npremise: p\nprotagonist_archetype: a\ntone: t\n")
+    got = load_foundation_from_file(f, defaults={"genre": "science fiction",
+                                                 "setting": "The world."})
+    assert (got.genre, got.setting) == ("grimdark", "The world.")
+    with pytest.raises(ValueError):
+        load_foundation_from_file(f)  # no world: setting is still required
+
+
 def test_novel_new_with_user_genre_and_setting_keeps_them():
     pytest.importorskip("llm_backends")
     pytest.importorskip("chromadb")
@@ -535,6 +571,7 @@ def test_novel_new_with_user_genre_and_setting_keeps_them():
             "--genre", "grimdark fantasy", "--setting", "The border marches.",
             "--premise", "p", "--protagonist", "a", "--tone", "t",
             "--protagonist-gender", "male", "--protagonist-age", "adult",
+            "--protagonist-people", "R0",
         ])
         assert result.exit_code == 0, result.output
         project = next(Path(tmpdir).glob("world-novel_*"))
@@ -563,3 +600,26 @@ def test_novel_new_rejects_unknown_world_before_creating_anything():
             "--world", str(Path(tmpdir) / "missing.json")])
         assert result.exit_code == 1
         assert "not found" in result.output
+
+
+def test_goal_on_the_command_line_becomes_the_primary_goal():
+    # 2026-12-12 rehearsal: no goal, so the throughline check measured nothing.
+    pytest.importorskip("llm_backends")
+    pytest.importorskip("chromadb")
+    from typer.testing import CliRunner
+    from novel_agent.cli import main as cli_main
+
+    runner = CliRunner()
+    with tempfile.TemporaryDirectory() as tmpdir:
+        base = ["new", "g", "--dir", tmpdir, "--no-interactive",
+                "--protagonist-gender", "female", "--protagonist-age", "adult",
+                "--world", str(FIXTURES / "sector-small.json")]
+        result = runner.invoke(cli_main.app, base)
+        assert result.exit_code == 0 and "No story goal" in result.output
+        result = runner.invoke(cli_main.app, ["new", "g2"] + base[2:] + [
+            "--goal", "Get the secret through the chokepoint alive."])
+        assert result.exit_code == 0, result.output
+        project = next(Path(tmpdir).glob("g2_*"))
+        goals = json.loads((project / "state.json").read_text())["story_goals"]
+        assert goals["primary"]["description"] == "Get the secret through the chokepoint alive."
+        assert goals["primary"]["source"] == "user_specified"

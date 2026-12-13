@@ -111,6 +111,7 @@ class CoherenceMetrics:
         thread_result: Optional[Dict[str, Any]] = None,
         construction_result: Optional[Dict[str, Any]] = None,
         loop_ids_shown: Optional[List[str]] = None,
+        payoff_result: Optional[Dict[str, Any]] = None,
         names_gauge: Optional[Dict[str, Any]] = None,
         places_gauge: Optional[Dict[str, Any]] = None,
         style_check: Optional[Dict[str, Any]] = None,
@@ -322,12 +323,30 @@ class CoherenceMetrics:
             "loop_shown_oldest_age": aging.get("shown_oldest_age"),
             "loop_unshown_oldest_age": aging.get("unshown_oldest_age"),
             "loop_shown": aging.get("shown"),
+            # Payoff pressure (loop-aging Slice L2b): the overdue question(s)
+            # pushed this tick and which of them the scene answered (judged
+            # here, or already closed by the extractor's judged claim). All None
+            # when nothing was pushed (coherence.loop_payoff off, nothing
+            # overdue, or a plot-first beat tick).
+            "loop_payoff_pushed": (payoff_result or {}).get("pushed"),
+            "loop_payoff_answered": (
+                (payoff_result.get("closed") or []) + (payoff_result.get("already_closed") or [])
+                if payoff_result else None),
             # Scene-change check (agent/scene_change.py, gauge only): the
             # verdict and the changes behind it. All None when
             # coherence.scene_change_check is off or the check failed.
             "scene_change": (scene_change or {}).get("verdict"),
             "scene_changes_checked": (scene_change or {}).get("checked"),
             "scene_changes_claimed": (scene_change or {}).get("claimed"),
+            # Judged scene outcome (agent/scene_outcome.py): got / lost / part /
+            # no_attempt, None when coherence.scene_outcome is off.
+            "scene_outcome": (scene_change or {}).get("outcome"),
+            # Scenes in a row about the same thing (the stake the outcome
+            # judge names per scene), and whether the beat's event happened
+            # (yes / partly / no, "?" when the quote was not found); None
+            # when off.
+            "stake_run": (scene_change or {}).get("stake_run"),
+            "beat_event": (scene_change or {}).get("beat_event"),
             "recorded_at": datetime.utcnow().isoformat() + "Z",
         }
         self._append(record)

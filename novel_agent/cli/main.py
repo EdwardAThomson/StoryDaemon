@@ -238,6 +238,9 @@ plot_app = typer.Typer(name="plot", help="Plot outline (PlotBeat Phase 3) comman
 app.add_typer(plot_app, name="plot")
 
 
+PLACES_FILE_NAME = "places.txt"
+
+
 def _languages_file_for(project_dir) -> Optional[Path]:
     """The project's per-people name banks (memory/languages.json), if any."""
     path = bank_file_path(project_dir)
@@ -385,6 +388,59 @@ def _import_languages_into_project(project_dir: str, languages_path: Path,
     return created
 
 
+def _resolve_protagonist_people(language_entities: Optional[LanguageEntities],
+                                people: Optional[str]) -> Optional[str]:
+    """The people id the author chose for the protagonist, checked before
+    anything is created. Exact match only (id, people name or language name):
+    this is the author's choice, so nothing is guessed. With imported
+    languages a choice is required; without them one is refused."""
+    given = (people or "").strip()
+    if language_entities is None:
+        if given:
+            raise ValueError("--protagonist-people needs the world's languages "
+                             "(--languages, or <world>-languages.json beside it).")
+        return None
+    peoples = [n for n in language_entities.languages if n.in_world]
+    if not peoples:
+        return None
+    choices = ", ".join(f"{n.people} ({n.people_name}, {n.name})" for n in peoples)
+    if not given:
+        raise ValueError(
+            "The world's languages are imported, so the protagonist is named in "
+            "one people's tongue: pass --protagonist-people with one of "
+            f"{choices}.")
+    key = given.lower()
+    for n in peoples:
+        if key in {n.people.lower(), (n.people_name or "").lower(), (n.name or "").lower()}:
+            return n.people
+    raise ValueError(f"--protagonist-people {given!r} is none of this world's peoples: {choices}.")
+
+
+def _name_protagonist_from_people(project_dir: str, people_id: str) -> str:
+    """Redraw the protagonist's name from one people's bank, once the banks are
+    on disk (they are written after the project, and its protagonist, exist).
+    The 2026-12-12 rehearsal's protagonist was Idris Roseheart, from the
+    fantasy bank, among walk-ons all named in the river people's tongue."""
+    from ..tools.name_generator import NameGenerator
+    state = load_project_state(project_dir)
+    memory = MemoryManager(Path(project_dir))
+    hero = memory.load_character(state.get("active_character") or "")
+    if hero is None or (hero.metadata or {}).get("minted") != "generated":
+        return ""  # the author named the protagonist; their name stands
+    data_dir = Path(__file__).resolve().parent.parent / "data" / "names"
+    gen = NameGenerator(data_dir, languages_file=_languages_file_for(project_dir))
+    drawn = gen.generate_name(gender=hero.gender, affiliation=people_id)
+    if drawn.get("people") != people_id:
+        raise ValueError(f"No name could be drawn from {people_id}'s bank.")
+    hero.first_name = drawn["first_name"]
+    hero.family_name = drawn.get("last_name", "")
+    hero.metadata = dict(hero.metadata or {}, worldgen={
+        "people": people_id, "language": drawn.get("language", ""),
+        "name_meaning": drawn.get("meaning", "")})
+    memory.save_character(hero)
+    return hero.full_name
+
+
 @app.command()
 def new(
     name: str = typer.Argument(..., help="Name of the novel"),
@@ -438,6 +494,25 @@ def new(
             "it decides which personas fit and is never guessed."
         )
     ),
+    goal: Optional[str] = typer.Option(
+        None,
+        "--goal",
+        help=(
+            "The story's main goal, one sentence (the foundation's primary_goal). "
+            "The throughline check measures every scene against it; without it "
+            "that check has nothing to measure."
+        )
+    ),
+    protagonist_people: Optional[str] = typer.Option(
+        None,
+        "--protagonist-people",
+        help=(
+            "With imported languages: the people (id, name or language name) "
+            "the protagonist belongs to; the name is drawn in that people's "
+            "tongue. Required when languages are imported, so a protagonist "
+            "is never named from another culture than the world by accident."
+        )
+    ),
     book_kind: Optional[str] = typer.Option(
         None,
         "--book-kind",
@@ -483,6 +558,37 @@ def new(
             "(auto, " + ", ".join(NameGenerator.available_banks()) + "). "
             "Places and titles stay on auto, so Victorian names can sit in a "
             "science-fiction setting."
+        )
+    ),
+    names_file: Optional[Path] = typer.Option(
+        None,
+        "--names-file",
+        help=(
+            "A YAML file with a names: block (e.g. written by "
+            "scripts/real_names_list.py: a real culture, its layer, and the "
+            "exact names the novel may use), applied before the protagonist "
+            "is named."
+        )
+    ),
+    names_list: Optional[Path] = typer.Option(
+        None,
+        "--names-list",
+        help=(
+            "A ready-made name list (JSON) written by world-building's "
+            "'names --real <culture> --export-list <file>': the novel's people "
+            "are named from exactly those names, as that file spells and "
+            "builds them. Copied into the novel's config."
+        )
+    ),
+    places_file: Optional[Path] = typer.Option(
+        None,
+        "--places-file",
+        help=(
+            "The place list the novel names its places from, and from nothing "
+            "else (written by world-building: worldgen names --real <culture> "
+            "--kind place --write-list <file>, then cut down by hand). It is "
+            "copied into the novel's folder as places.txt, which you can keep "
+            "editing; when every place on it is used, the tick fails."
         )
     ),
     world: Optional[Path] = typer.Option(
@@ -555,6 +661,11 @@ def new(
             found = " (found beside the world file)" if languages_auto else ""
             typer.echo(f"🗣️  Languages: {languages_path}{found}")
             typer.echo(f"   {len(language_entities.languages)} languages: {spoken}")
+        try:
+            hero_people = _resolve_protagonist_people(language_entities, protagonist_people)
+        except ValueError as e:
+            typer.echo(f"❌ {e}", err=True)
+            raise typer.Exit(1)
 
         # If the user has provided an explicit non-interactive source
         # (foundation file or CLI foundation fields), disable the
@@ -578,6 +689,47 @@ def new(
                 raise typer.Exit(1)
             name_banks = {"person_bank": name_bank.strip().lower()}
 
+        if names_file:
+            import yaml
+            try:
+                loaded = yaml.safe_load(Path(names_file).read_text(encoding="utf-8")) or {}
+            except (OSError, yaml.YAMLError) as e:
+                typer.echo(f"❌ Cannot read {names_file}: {e}", err=True)
+                raise typer.Exit(1)
+            block = loaded.get("names") if isinstance(loaded, dict) else None
+            if not isinstance(block, dict):
+                typer.echo(f"❌ {names_file} has no names: block.", err=True)
+                raise typer.Exit(1)
+            if name_banks and block.get("person_bank") and block["person_bank"] != name_banks.get("person_bank"):
+                typer.echo("❌ --name-bank and --names-file name different banks.", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), **block}
+
+        if names_list:
+            from ..tools import real_names
+            if names_file:
+                typer.echo("❌ Give --names-list or --names-file, not both.", err=True)
+                raise typer.Exit(1)
+            try:
+                listed = real_names.read_name_list(Path(names_list))
+            except ValueError as e:
+                typer.echo(f"❌ {e}", err=True)
+                raise typer.Exit(1)
+            bank = f"{real_names.REAL_PREFIX}{listed['culture']['id']}"
+            if name_banks and name_banks.get("person_bank") not in (None, bank):
+                typer.echo(f"❌ --name-bank is {name_banks['person_bank']}, but {names_list} holds {bank} names.", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), "person_bank": bank, "real": {"list": listed}}
+
+        if places_file:
+            from ..tools.place_list import PlaceListError, read_place_list
+            try:
+                listed = read_place_list(places_file)
+            except PlaceListError as e:
+                typer.echo(f"❌ {e}", err=True)
+                raise typer.Exit(1)
+            name_banks = {**(name_banks or {}), "places_file": PLACES_FILE_NAME}
+
         if interactive_effective:
             # Interactive prompting (recommended default)
             foundation, plot_config = prompt_for_foundation()
@@ -588,7 +740,16 @@ def new(
             llm_backend_override, llm_model_override = _prompt_for_llm_selection()
         elif foundation_file:
             # Load from file
-            foundation = load_foundation_from_file(foundation_file)
+            # With --world the file may leave genre and setting out; the
+            # world's fill them, as the --world help says (a 2026-12-12
+            # rehearsal had to add them by hand).
+            world_defaults = None
+            if world_entities is not None:
+                world_defaults = {"genre": world_entities.genre,
+                                  "setting": _foundation_from_world(
+                                      world_entities,
+                                      language_entities=language_entities).setting}
+            foundation = load_foundation_from_file(foundation_file, defaults=world_defaults)
             typer.echo(f"✅ Loaded foundation from: {foundation_file}")
         elif world_entities is not None:
             # The world supplies genre and setting wherever the user did not;
@@ -620,6 +781,20 @@ def new(
             from .foundation import apply_book_fields
             apply_book_fields(foundation, book_kind, reader_age, cruel_world)
 
+        # The story's goal, when given on the command line (a different one in
+        # the foundation file is refused, like the book fields).
+        if (goal or "").strip():
+            if foundation is None:
+                typer.echo("❌ --goal belongs to a story foundation; give one "
+                           "(--foundation, the wizard, or the foundation options).", err=True)
+                raise typer.Exit(1)
+            stated = (foundation.primary_goal or "").strip()
+            if stated and stated != goal.strip():
+                typer.echo(f"❌ The goal is given twice and disagrees: {goal.strip()!r} on "
+                           f"the command line, {stated!r} in the foundation.", err=True)
+                raise typer.Exit(1)
+            foundation.primary_goal = goal.strip()
+
         # Create project with optional foundation, LLM overrides, and plot config
         project_dir = create_novel_project(
             name,
@@ -633,6 +808,16 @@ def new(
             protagonist_age=protagonist_age,
         )
         typer.echo(f"✅ Created novel project: {project_dir}")
+
+        if places_file:
+            import shutil
+            shutil.copyfile(places_file, Path(project_dir) / PLACES_FILE_NAME)
+            typer.echo(
+                f"🏘️  Place names come only from {PLACES_FILE_NAME} "
+                f"({len(listed)} places, copied from {places_file})")
+            from .. import history as novel_history
+            if novel_history.has_repo(project_dir):
+                novel_history.commit(project_dir, f"place list from {Path(places_file).name}")
 
         if world_entities is not None:
             created = _import_world_into_project(project_dir, world, world_entities)
@@ -648,6 +833,10 @@ def new(
                     f"{counts['words']} words, {counts['phrases']} phrases, "
                     f"{counts['names']} names in "
                     f"{Path(lang_created['bank_file']).relative_to(project_dir)}")
+                if hero_people:
+                    renamed = _name_protagonist_from_people(project_dir, hero_people)
+                    if renamed:
+                        typer.echo(f"   Protagonist named in {hero_people}'s tongue: {renamed}")
 
         from .. import history as novel_history
         if novel_history.has_repo(project_dir):
@@ -664,6 +853,14 @@ def new(
             typer.echo(f"\n📚 Story foundation set:")
             typer.echo(f"   Genre: {foundation.genre}")
             typer.echo(f"   Setting: {foundation.setting}")
+            if (foundation.primary_goal or "").strip():
+                typer.echo(f"   Goal: {foundation.primary_goal}")
+            else:
+                # 2026-12-12 rehearsal: no goal was set, the automatic one
+                # never came, and the throughline check measured nothing for
+                # the whole novel.
+                typer.echo("   ⚠️  No story goal: the throughline check will measure "
+                           "nothing. Set primary_goal in the foundation or pass --goal.")
         
         if plot_config and plot_config.get("use_plot_first"):
             typer.echo(f"\n📋 Plot-first mode enabled:")
@@ -786,7 +983,8 @@ def tick(
         # routing. Settled here, once, so no tool asks the model for it. An
         # imported world's languages add per-people banks from memory/.
         name_gen_tool = NameGeneratorTool.from_config(
-            data_dir, config, genre, languages_file=_languages_file_for(project_dir))
+            data_dir, config, genre, languages_file=_languages_file_for(project_dir),
+            project_dir=project_dir)
         
         # Get beat_mode for strict name generation enforcement
         beat_mode = config.get('plot.beat_mode', 'soft_hint')
@@ -1001,7 +1199,8 @@ def run(
                     # Same resolution as tick(): config first, genre routing
                     # second, the model nowhere.
                     name_gen_tool = NameGeneratorTool.from_config(
-                        data_dir, config, genre, languages_file=_languages_file_for(project_dir))
+                        data_dir, config, genre, languages_file=_languages_file_for(project_dir),
+                        project_dir=project_dir)
 
                     # Get beat_mode for strict name generation enforcement
                     beat_mode = config.get('plot.beat_mode', 'soft_hint')

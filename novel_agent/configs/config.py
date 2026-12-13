@@ -237,6 +237,41 @@ DEFAULT_CONFIG = {
         'title_bank': 'auto',      # the rank/honorific roster offered for selection
         'register': 'auto',        # default surname register where a bank splits them
                                    # (victorian: gentry|common)
+        'places_file': None,       # the author's place list (world-building --kind place
+                                   # --write-list); when set, every place name comes from
+                                   # it and nothing else, and a used-up list fails the tick.
+                                   # Relative to the novel's folder.
+        # Read only when person_bank is a real culture (real:english, real:norse, ...;
+        # lists from the world-building repo, data/names/realnames.json). Keys:
+        #   layer: old | middle ...      one period of the culture's names
+        #   spelling: original | plain   plain writes Aethelflaed for Æthelflæd
+        #   region: turkey | ukraine ... how one place writes the names today
+        #                                (arabic, hebrew, slavic; same people, other letters)
+        #   select: "origin=germanic;source=saint"      pick given names in
+        #   select_surnames: "kind=occupational"        pick surnames in
+        #   query: "origin = slavic AND NOT source IN (bible, saint)"
+        #                                like an SQL WHERE clause: name, gender, origin, via,
+        #                                root, meaning, source, layer, certainty (settled,
+        #                                uncertain, unknown), parts (pieces it is built from),
+        #                                shared (yes/no: another culture has the same name),
+        #                                same (that name's id), starts, ends, length, and
+        #                                five hand labels: theme (war, rule, faith, nature,
+        #                                animal, kin, virtue, love, wealth, fame, craft, place,
+        #                                body, birth), rank (ruler, noble, common), century
+        #                                (-4 is the 4th century BC), common (common,
+        #                                occasional, rare), today (yes, changed, no);
+        #                                AND OR NOT ( ) = != IN, and < <= > >= on parts,
+        #                                length, century
+        #   query_surnames: "kind = occupational OR name IN (Hill, Atwood)"
+        #   allow: {given: [...], surnames: [...]}      the exact names; delete one to drop it
+        #   min_pool: 6                  fewer names of a gender than this is refused
+        #   list: {...}                  a ready-made list from world-building's
+        #                                `names --real <culture> --export-list <file>`, put here
+        #                                by `novel new --names-list <file>`. The names are used
+        #                                exactly as that file chooses, spells and builds them, so
+        #                                no other key but min_pool goes with it.
+        # scripts/real_names_list.py writes an allow block to cut down by hand.
+        'real': {},
     },
     'lore': {
         'contradiction_threshold': 0.5,  # Similarity threshold for the candidate pre-filter (0.0-2.0)
@@ -393,6 +428,23 @@ DEFAULT_CONFIG = {
         # status or question), "still" (nothing but mood or description).
         # Recorded per tick in metrics; nothing reads it. False drops the fields.
         'scene_change_check': True,
+        # Judged scene outcome (agent/scene_outcome.py, gauge only, 2026-12-11):
+        # one judge call per scene records what the main character wanted and
+        # whether they got it, lost it, got part of it or made no attempt, plus
+        # any reveal, each with a quote Python checks against the scene. A
+        # confirmed win, loss, part or reveal counts as a checked change in the
+        # scene-change check. Off by default because it costs a call a scene.
+        'scene_outcome': False,
+        # Answer-sized budget; llm.reasoning_headroom is added for thinking.
+        'scene_outcome_max_tokens': 300,
+        # Did the planned event happen? (agent/beat_event.py, gauge only,
+        # 2026-12-12): in plot-first mode, after the beat check, one judge call
+        # asks whether the beat's event happens in the scene (yes / partly /
+        # no, with a quote Python finds on the page) and stores the answer on
+        # the beat as event_check. A beat still completes exactly as before.
+        # Off by default: one call per beat scene.
+        'beat_event_check': False,
+        'beat_event_max_tokens': 300,
         # Age at which an ARC loop is overdue, as a fraction of
         # coherence.target_story_length rather than an absolute tick count: 8 ticks
         # is half a 16-tick book and a fifth of a 40-tick one. 0.3 sits between what
@@ -405,6 +457,16 @@ DEFAULT_CONFIG = {
         # Absolute floor for that threshold, so a short run does not flag every loop
         # at tick 2.
         'loop_stale_floor_ticks': 3,
+        # Payoff pressure (loop-aging Slice L2b, default off until measured): the
+        # oldest overdue ARC question is pushed into the planner (stage 1 asks for
+        # a scene that answers it, stage 3 always sees it) and the writer is told
+        # the scene takes it up. After the scene the same one-question judge as
+        # beat claims decides whether it was answered. Before the arc's peak the
+        # ask also accepts a real part of the answer; from the peak on it asks for
+        # the answer. Default-mode planning only: plot-first beats bypass stage 1.
+        'loop_payoff': False,
+        # How many overdue questions to push per scene.
+        'loop_payoff_max': 1,
         # Thread registry (Phase 3, interleaving Slice T1): ratio at or above which
         # a beat's plot_threads label maps to an existing thread instead of minting
         # a new one (difflib SequenceMatcher on normalized labels, deterministic,

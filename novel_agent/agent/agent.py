@@ -562,6 +562,9 @@ class StoryAgent:
                 print("   11. Syncing vector database...")
                 self._reindex_updated_entities(facts)
 
+            # Step 10.6: who won or lost (gauge only, coherence.scene_outcome).
+            self._judge_scene_outcome(scene_id, scene_data["text"])
+
             # Step 11.2: running story synopsis; closes an arc every
             # generation.synopsis_arc_size scenes. After step 10.5 so a death
             # or destruction in the arc's last scene is already confirmed:
@@ -595,6 +598,12 @@ class StoryAgent:
                 loop_closure_result = self._close_claimed_loops(
                     current_beat, scene_id, scene_data["text"]
                 )
+
+            # Step 11.65: Payoff pressure (loop-aging Slice L2b): the overdue
+            # question(s) the planner pushed this tick go to the same one-question
+            # judge, so an answer on the page closes the loop even when the
+            # extractor never claimed it. Off unless coherence.loop_payoff.
+            payoff_result = self._judge_payoff_loops(plan, scene_id, scene_data["text"])
 
             # Step 11.7: Finale loop expiry (Phase 3, Slice 0 follow-ups): on the
             # finale tick, AFTER the scene's own judged closures (steps 9.6 and
@@ -635,6 +644,7 @@ class StoryAgent:
             coherence_record = self._record_coherence_metrics(
                 tick, scene_id, scene_data, tension_result, contract_result, finale_info,
                 loop_closure_result=loop_closure_result,
+                payoff_result=payoff_result,
                 loops_deduped=self._loops_deduped_metric(facts, update_stats),
                 loops_capped=self._loops_capped_metric(facts, update_stats),
                 loops_dropped_scene=self._loops_dropped_scene_metric(facts, update_stats),
@@ -853,6 +863,8 @@ class StoryAgent:
             if facts:
                 update_stats = self.entity_updater.apply_updates(facts, tick, scene_id, writer_context)
                 self._apply_status_changes(facts, tick, scene_id, scene_data["text"])
+            # Step 10.6: who won or lost (gauge only, coherence.scene_outcome).
+            self._judge_scene_outcome(scene_id, scene_data["text"])
             self._update_story_synopsis()
             
             # Step 14: Extract lore (Phase 7A.4)
@@ -1133,6 +1145,27 @@ class StoryAgent:
             except Exception:
                 return
     
+    def _judge_scene_outcome(self, scene_id, scene_text):
+        """Record what the main character wanted and whether they got it
+        (agent/scene_outcome.py). Gauge only, off by default
+        (coherence.scene_outcome); never breaks the tick."""
+        try:
+            from .scene_outcome import enabled, judge_scene_outcome, record_on_scene
+            if not enabled(self.config):
+                return None
+            scene = self.memory.load_scene(scene_id)
+            pov = self.memory.load_character(scene.pov_character_id) if scene and scene.pov_character_id else None
+            pov_name = pov.full_name if pov else ""
+            result = judge_scene_outcome(self.llm, scene_text, pov_name, self.config)
+            if result:
+                record_on_scene(self.memory, scene_id, result)
+                mark = "" if result["outcome_confirmed"] or result["outcome"] == "no_attempt" else " (quote not found)"
+                print(f"   🎯 Scene outcome: {result['outcome']}{mark}")
+            return result
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Scene outcome skipped: {e}")
+            return None
+
     def _apply_status_changes(self, facts, tick, scene_id, scene_text):
         """Judge and apply the extractor's status-change claims (deaths,
         destruction). Gated by coherence.entity_status; never breaks the tick."""
@@ -1651,6 +1684,56 @@ class StoryAgent:
             )
             return None
 
+    def _judge_payoff_loops(self, plan, scene_id, scene_text):
+        """Loop-aging Slice L2b (step 11.65): judge the questions this tick pushed.
+
+        The planner put ``plan["payoff_loops"]`` in front of every stage and the
+        writer; each one still open after the extractor's own judged claims goes
+        to the same one-question, one-scene judge (loop_closure), and a "yes"
+        closes it with an auditable summary. Returns ``{"pushed", "judged",
+        "closed", "refused"}`` for the metrics record, or None when nothing was
+        pushed (gate off, nothing overdue, plot-first beat). Never raises.
+        """
+        try:
+            ids = list((plan or {}).get("payoff_loops") or [])
+            if not ids or not self.config.get('coherence.loop_payoff', False):
+                return None
+            from .loop_closure import judge_loop_resolution
+            result = {"pushed": ids, "judged": 0, "closed": [], "already_closed": [],
+                      "refused": []}
+            by_id = {l.id: l for l in self.memory.load_open_loops()}
+            for loop_id in ids:
+                loop = by_id.get(loop_id)
+                if loop is None:
+                    continue
+                if getattr(loop, "status", "open") != "open":
+                    # Closed this tick by the extractor's judged claim (step 9.6).
+                    if getattr(loop, "resolved_in_scene", None) == scene_id:
+                        result["already_closed"].append(loop_id)
+                    continue
+                verdict = judge_loop_resolution(self.llm, loop.description, scene_text,
+                                                self.config)
+                result["judged"] += 1
+                if not (verdict and verdict.get("resolved")):
+                    result["refused"].append({
+                        "loop": loop_id,
+                        "reason": (verdict or {}).get("reason") or "judge unavailable"})
+                    continue
+                summary = f"closed via overdue push; judge: {verdict.get('reason', '')}"
+                self.memory.resolve_open_loop(loop_id=loop_id, scene_id=scene_id,
+                                              summary=summary)
+                result["closed"].append(loop_id)
+            answered = result["closed"] + result["already_closed"]
+            if answered:
+                print(f"        ✓ Overdue question answered: {', '.join(answered)}")
+            elif result["judged"]:
+                print(f"        Overdue question not answered this scene "
+                      f"({', '.join(ids)})")
+            return result
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Payoff judging failed: {e}")
+            return None
+
     def _beat_completed_in_scene(self, beat, scene_id) -> bool:
         """True when the beat completed verification against this scene.
 
@@ -1856,7 +1939,8 @@ class StoryAgent:
 
     def _record_coherence_metrics(self, tick, scene_id, scene_data, tension_result,
                                   contract_result=None, finale_result=None,
-                                  loop_closure_result=None, loops_deduped=None,
+                                  loop_closure_result=None, payoff_result=None,
+                                  loops_deduped=None,
                                   loops_capped=None, loops_dropped_scene=None,
                                   expiry_result=None,
                                   thread_result=None, construction_result=None):
@@ -1910,6 +1994,7 @@ class StoryAgent:
                 thread_result=thread_result,
                 construction_result=construction_result,
                 loop_ids_shown=loop_ids_shown,
+                payoff_result=payoff_result,
                 names_gauge=scene_data.get("names_gauge"),
                 places_gauge=scene_data.get("places_gauge"),
                 style_check=scene_data.get("style_check"),
@@ -2588,6 +2673,11 @@ Answer:"""
             self._record_contract_results(current_beat.id, contract_result)
         contract_failed = contract_result is not None and not contract_result["is_valid"]
 
+        # Did the beat's event happen on the page? Gauge only
+        # (coherence.beat_event_check): recorded on the beat, read by nothing
+        # below, so completion is decided exactly as before.
+        self._check_beat_event(current_beat, scene_text)
+
         score_threshold = self.config.get('generation.beat_verification_threshold', 0.5)
         verified = False
         method = ""
@@ -2678,6 +2768,30 @@ Answer:"""
         payload["failed"] = len(result.failures)
         payload["checked_at_tick"] = self.state.get("current_tick")
         return payload
+
+    def _check_beat_event(self, beat, scene_text: str):
+        """Ask whether the beat's event happens in the scene and store the
+        answer on the beat (agent/beat_event.py). Gauge only, off by default;
+        never breaks the tick."""
+        try:
+            from .beat_event import enabled, judge_beat_event
+            if not enabled(self.config):
+                return None
+            result = judge_beat_event(self.llm, scene_text, beat.description, self.config)
+            if result is None:
+                return None
+            outline = self.plot_manager.load_outline()
+            for stored in outline.beats:
+                if stored.id == beat.id:
+                    stored.event_check = dict(result)
+                    break
+            self.plot_manager.save_outline(outline)
+            mark = "" if result["confirmed"] else " (quote not found)"
+            print(f"        🔎 Beat event on the page: {result['happened']}{mark}")
+            return result
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Beat event check skipped: {e}")
+            return None
 
     def _record_contract_results(self, beat_id: str, contract_result: dict) -> None:
         """Persist a contract evaluation onto its beat in the outline. Never raises."""
