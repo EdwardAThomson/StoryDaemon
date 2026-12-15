@@ -149,6 +149,34 @@ So the DSL is doing its job and the writer model is the lever. The gap the struc
 
 Names. The PR #32 hygiene held on Opus (zero foundation-name mentions in six scenes; the quartermaster's record was authored as "the intention refers to him as Yusuf" and the cleaner flagged it). Luna leaked once anyway: scene 2 used "Yusuf" 19 times for a quartermaster the planner named in its intention but never created, so no record existed for the cleaner to clean. The gauge caught it, which is what it is for; it does not yet run on tick 0, and the leak path it exposes is the planner writing a premise name into the intention without a `character.generate` call. Both runs also wrote a male-named protagonist as "she", because the archetype still reads "her missing brother": the test foundations should describe people by role.
 
+## 5d. Two newer OpenAI writers on the same setup (2026-12-15)
+
+The 5c test repeated on two OpenAI models released since, to see where they sit beside Luna and Opus 5.5. To keep it like for like, the runs used the code of 5c itself (commit `2eade2e`, checked out in a worktree), not the current code: the same `run_cell.py` command with only `--model` changed, Alcyone, six ticks, skeleton on, house scene targets, the model doing every job (planner, writer, extractors) at its default reasoning setting. Cells `m2-astra63-alcyone-on` (`openrouter:openai/gpt-6.3-astra`, released 2026-12-11) and `m2-sol62-alcyone-on` (`openrouter:openai/gpt-6.2-sol`; there was no 6.3 Sol). No call on either model was cut off. Same judge v2. The four masters chapters were re-scored in the same run and came out within 0.25 of their 5c scores on every mark, so the judge has not drifted.
+
+| | Luna control (6) | Opus 5.5 (6) | **GPT-6.3 Astra (6)** | **GPT-6.2 Sol (6)** | masters (4) |
+|---|---|---|---|---|---|
+| Register fit | 3.17 | 3.83 | **4.00** | **4.00** | 4.25 |
+| Movement | 3.67 | 4.17 | **4.00** | **3.67** | 4.25 |
+| Voices | 2.33 | 3.50 | **3.50** | **2.50** | 4.50 |
+| Subtext | 2.83 | 4.83 | **3.67** | **3.17** | 3.75 |
+| Economy | 2.33 | 3.00 | **3.00** | **3.00** | 3.00 |
+| Grounding | 3.50 | 4.83 | **4.83** | **4.67** | 3.75 |
+| Worst lapses | packed 4 | exposition 3, fragmented 2, packed 1 | exposition 3, fragmented 2, packed 1 | fragmented 4, exposition 2 | packed 2, fragmented 1 |
+| One speaker per DIALOGUE item | 0.69 | 0.92 | **1.00** | **0.93** | |
+| Mode match / words in range | 0.84 / 0.84 | 0.75 / 0.80 | **0.95 / 0.89** | **0.95 / 0.89** | |
+| Median paragraph, words | 42 | 44 | **51** | **41** | 29 |
+| Paragraphs under 15 words | 29% | 22% | **17%** | **18%** | 25% |
+| Words per scene | 1,459 | 1,579 | **~1,450** | **~1,420** | |
+| Cost per scene (whole tick) | 1.2¢ | 36¢ | **37¢** | **8¢** | |
+
+Per-scene series: Astra subtext [4,3,4,2,5,4], voices [4,4,3,3,3,4]; Sol subtext [4,2,2,4,4,3], voices [3,2,2,3,3,2]. With six scenes, differences under about half a point are within scene-to-scene spread.
+
+Reading. Astra lands level with Opus 5.5 on register, voices, economy and grounding at the same price per scene, and below it on subtext (3.67 against 4.83). Read by hand, it has the most distinct period voice of the four writers, playful and full of comic physical detail, and it follows the paragraph plan most closely (every dialogue paragraph one speaker, 95% of paragraphs the planned kind). Its story wandered: by scene 2 it had gone ashore to borrow a preserved skate from a limekiln weigher, and the brother's trail survived only as a question about an old cart-road survey. Sol sits between Luna and the two expensive models: register as good as Astra's, grounding nearly as good, but flat voices and thin subtext, close and procedural prose about soundings and landmarks. At 8¢ a scene it is the cheapest writer tested here that reaches register 4. Neither model reached the premise's lost expedition in six scenes.
+
+Names. On this older code Sol's prose used the premise's "Elena" and "Yusuf" in five of six scenes with no record behind them (up to 26 mentions a scene), the same leak as Luna in 5c; Astra used none of the premise's names. Both models' scenes also carried one to four other unminted names a scene by the names gauge (Astra's fisherman named a bay "the Milk Pans"; this code version only counts them). Both wrote the male-named protagonist as "she", from the archetype's "her missing brother", as in 5c. On the current code the prose name hold (step 7.7) would repair or refuse the first, and the second is a fault of this test foundation, which still names people.
+
+Spend: $2.72 for the twelve ticks, $0.30 for judging.
+
 ## 6. Two bugs fixed on the way
 
 Both in `writer.py:_write_in_sections`, both found by the fallback printing to the console as designed:
