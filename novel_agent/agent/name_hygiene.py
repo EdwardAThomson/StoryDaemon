@@ -82,7 +82,13 @@ WORD = (r"[" + UPPER + r"][" + LOWER + r"]++(?:-[" + UPPER + r"]?[" + LOWER + r"
         r"|'(?!s\b)[" + UPPER + r"]?[" + LOWER + r"]++)?+")
 _WORD = WORD
 LOWER_WORD_RE = re.compile(r"\b[" + LOWER + r"]+\b")
-_TITLE_RE = re.compile(r"\b(" + "|".join(sorted(TITLES)) + r")\.?\s+(" + _WORD + r"(?:\s+" + _WORD + r")?)")
+# Only a short form takes a full stop ("Mr. Harker", "Dr. Vane"). A whole word
+# followed by one ends a sentence: '"..., Captain. Oysters keep their pearls."'
+# read "Oysters" as a titled person (story-program thread, 2026-12-17).
+TITLE_ABBREVIATIONS = {'Mr', 'Mrs', 'Ms', 'Dr', 'Prof'}
+TITLE_PREFIX = (r"(?:(?:" + "|".join(sorted(TITLE_ABBREVIATIONS)) + r")\.?|"
+                r"(?:" + "|".join(sorted(TITLES - TITLE_ABBREVIATIONS)) + r"))\s+")
+_TITLE_RE = re.compile(r"\b(" + TITLE_PREFIX + r")(" + _WORD + r"(?:\s+" + _WORD + r")?)")
 _APPOSITIVE_RE = re.compile(r"\b(" + _WORD + r"(?:\s+" + _WORD + r")?),\s+(?:a|an|the|his|her|their|its|our|my)\s+[a-z]")
 _RELATIVE_RE = re.compile(r"\b(" + _WORD + r"(?:\s+" + _WORD + r")?),?\s+(?:who|whom|whose)\b")
 _SUBJECT_RE = re.compile(r"(?:^|[.;:!?]\s+|\n\s*)(" + _WORD + r"(?:\s+" + _WORD + r")?)\s+(?:is|was|has|had|who|whose)\b")

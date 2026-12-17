@@ -286,3 +286,14 @@ def test_hyphenated_ordinary_word_opening_a_sentence_is_not_a_name():
     text = "Relationship-wise, the scene should deepen the guarded cooperation."
     assert candidate_names(text) == []
     assert candidate_names("Anne-Marie, the cook, waited by the door.") == ["Anne-Marie"]
+
+
+def test_title_ending_a_sentence_does_not_name_the_next_word():
+    # A whole-word title followed by a full stop ends the sentence; only the
+    # short forms (Mr., Dr.) take a stop before the name.
+    from novel_agent.agent.name_hygiene import foreign_names
+    text = ('"That was all I got out of him, Captain. Oysters keep their pearls." '
+            '"Aye, Captain. Sailors keep their secrets."')
+    assert foreign_names(text, []) == []
+    assert foreign_names('Captain Vane nodded at Mr. Harker and Dr Moss.', []) == [
+        'Harker', 'Moss', 'Vane']
