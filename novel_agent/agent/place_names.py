@@ -15,7 +15,7 @@ failure never costs a scene. Nothing reads its result.
 import re
 from typing import Iterable, List, Set
 
-from .name_hygiene import (LOWER_WORD_RE, NOT_NAMES, PLACE_WORDS, TITLES, WORD,
+from .name_hygiene import (LOWER_WORD_RE, NOT_NAMES, PLACE_WORDS, TITLE_PREFIX, TITLES, WORD,
                            known_name_parts)
 
 _WORD = WORD
@@ -62,7 +62,7 @@ _VERBS = (r"(?:said|asked|replied|answered|shouted|whispered|muttered|called|"
 _PERSON_RES = (
     re.compile(r"\b(" + _WORD + r")\s+" + _VERBS + r"\b"),            # Eustace said
     re.compile(r"\b" + _VERBS + r"\s+(" + _WORD + r")\b"),            # said Eustace
-    re.compile(r"\b(?:" + "|".join(sorted(TITLES)) + r")\.?\s+(" + _WORD + r")\b"),
+    re.compile(r"\b" + TITLE_PREFIX + r"(" + _WORD + r")\b"),
     re.compile(r"\b(" + _WORD + r")'s\b"),                             # Berkeley's survey
 )
 
