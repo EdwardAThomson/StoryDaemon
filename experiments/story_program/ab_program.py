@@ -47,8 +47,11 @@ import run_cell  # noqa: E402
 AUTHOR_MAX_TOKENS = 6000
 
 
-def program_arm(writer, writer_context, project):
-    """Arm B for one scene. Returns (text, record); text is "" on failure."""
+def program_arm(writer, writer_context, project, source=None):
+    """Arm B for one scene. Returns (text, record); text is "" on failure.
+
+    ``source`` is a program already written (a replay): it is checked exactly
+    as the agent's reply would be, and no authoring call is made."""
     from novel_agent.agent.paragraph_checks import make_check, stray_finder
     from novel_agent.agent.prompts import story_context_section
     from novel_agent.memory.manager import MemoryManager
@@ -73,6 +76,8 @@ def program_arm(writer, writer_context, project):
         return "", record
 
     def generate(prompt):
+        if source is not None:
+            return f"```python\n{source}\n```"
         return writer._generate_segment(prompt, AUTHOR_MAX_TOKENS)[0] or ""
 
     roster = roster_from_memory(memory)
@@ -136,6 +141,47 @@ def install_ab(project):
     SceneWriter.write_scene = ab_write
 
 
+def replay_program(project, n, max_usd, records=None, fake=False):
+    """Write scene ``n`` from the program saved for it, with no planning, no
+    authoring call and no tick: for a scene whose program was refused by a
+    checker fault since fixed (2026-12-13, scene 1 of sp4b). The saved program
+    goes through today's checker, then the same runner, checks and caching.
+
+    ``records`` is a folder holding the novel's records as they stood when the
+    scene was first written (the plan's tools run, the scene not yet saved).
+    The novel itself has moved on, and writing from its present records would
+    show the writer what later scenes established. Nothing in the novel or in
+    ``records`` is changed; the scene is saved beside the others as
+    ``ab/scene_NNN_program_replay.md``."""
+    from novel_agent.agent.writer import SceneWriter
+    from novel_agent.cli.project import get_project_config
+    from novel_agent.tools.llm_setup import initialize_llm_with_persona
+    out = project / "ab"
+    ctx = json.loads((out / f"scene_{n:03d}_context.json").read_text())
+    saved = json.loads((out / f"scene_{n:03d}_program.json").read_text())
+    source = saved["authoring"]["sources"][-1]
+    config = get_project_config(project)
+    if fake:
+        install_fake()
+    else:
+        ab.install_requests(project / "usage.jsonl", max_usd)
+    llm = initialize_llm_with_persona(backend=config.get("llm.backend"),
+                                      model=config.get("llm.model"),
+                                      timeout=config.get("llm.timeout", 300))
+    ab.ARM["name"] = "program"
+    text, record = program_arm(SceneWriter(llm, config), ctx,
+                               Path(records) if records else project, source=source)
+    record["replay"] = {"of": f"scene_{n:03d}_program.json, last program",
+                        "records": str(records or project), "fake": bool(fake)}
+    tag = "replay_fake" if fake else "replay"
+    (out / f"scene_{n:03d}_program_{tag}.md").write_text(text)
+    (out / f"scene_{n:03d}_program_{tag}.json").write_text(
+        json.dumps(record, indent=2, default=str))
+    print(f"[sp4] replayed scene {n}: program {len(text.split())} words"
+          + (f" (FAILED: {record.get('error')})" if record.get("error") else "")
+          + f", spent ${ab.SPENT['usd']:.3f}")
+
+
 def install_fake():
     """A canned model for a free plumbing check: plans, programs, paragraphs."""
     from llm_backends import multi_provider_llm as mp
@@ -177,7 +223,23 @@ def main():
     ap.add_argument("--retries", type=int, default=1,
                     help="times a failed tick is tried again (the first run had 0, "
                          "and one held name ended it)")
+    ap.add_argument("--replay-program", type=int, default=None, metavar="N",
+                    help="write scene N from its saved program; no planning, "
+                         "no authoring call, no tick")
+    ap.add_argument("--records", default=None,
+                    help="with --replay-program: a folder with the novel's "
+                         "records as they stood before scene N was saved")
     args = ap.parse_args()
+
+    if args.replay_program is not None:
+        project = run_cell.find_project(args.name)
+        try:
+            replay_program(project, args.replay_program, args.max_usd,
+                           args.records, args.fake)
+        except ab.StopRun as e:
+            print(f"[sp4] STOPPED: {e}. Spent ${ab.SPENT['usd']:.3f}.")
+            sys.exit(3)
+        return
 
     sets = ["generation.enable_scene_skeleton=true",
             "generation.character_personas=true",
