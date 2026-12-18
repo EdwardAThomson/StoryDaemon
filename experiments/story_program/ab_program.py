@@ -47,11 +47,14 @@ import run_cell  # noqa: E402
 AUTHOR_MAX_TOKENS = 6000
 
 
-def program_arm(writer, writer_context, project, source=None):
+def program_arm(writer, writer_context, project, source=None, story_memory=False):
     """Arm B for one scene. Returns (text, record); text is "" on failure.
 
     ``source`` is a program already written (a replay): it is checked exactly
-    as the agent's reply would be, and no authoring call is made."""
+    as the agent's reply would be, and no authoring call is made. With
+    ``story_memory`` every step is also shown what today's writer is given
+    for the scene (step 5: the program's own context against that plus the
+    shared story memory)."""
     from novel_agent.agent.paragraph_checks import make_check, stray_finder
     from novel_agent.agent.prompts import story_context_section
     from novel_agent.memory.manager import MemoryManager
@@ -92,6 +95,10 @@ def program_arm(writer, writer_context, project, source=None):
     plan = program.scenes[0]
     brief = brief_for_scene(memory, writer.config, state, plan.steps[0].who,
                             plan.planned_words(), intention, key_change)
+    if story_memory:
+        from novel_agent.story_program.records import story_memory_from_writer_context
+        brief.memory = story_memory_from_writer_context(writer_context)
+        record["story_memory_chars"] = len(brief.memory)
     finishes = []
 
     def write(prompt, max_tokens):
@@ -141,7 +148,7 @@ def install_ab(project):
     SceneWriter.write_scene = ab_write
 
 
-def replay_program(project, n, max_usd, records=None, fake=False):
+def replay_program(project, n, max_usd, records=None, fake=False, story_memory=False):
     """Write scene ``n`` from the program saved for it, with no planning, no
     authoring call and no tick: for a scene whose program was refused by a
     checker fault since fixed (2026-12-13, scene 1 of sp4b). The saved program
@@ -170,10 +177,14 @@ def replay_program(project, n, max_usd, records=None, fake=False):
                                       timeout=config.get("llm.timeout", 300))
     ab.ARM["name"] = "program"
     text, record = program_arm(SceneWriter(llm, config), ctx,
-                               Path(records) if records else project, source=source)
+                               Path(records) if records else project, source=source,
+                               story_memory=story_memory)
     record["replay"] = {"of": f"scene_{n:03d}_program.json, last program",
-                        "records": str(records or project), "fake": bool(fake)}
-    tag = "replay_fake" if fake else "replay"
+                        "records": str(records or project), "fake": bool(fake),
+                        "story_memory": bool(story_memory)}
+    tag = "memory" if story_memory else "replay"
+    if fake:
+        tag += "_fake"
     (out / f"scene_{n:03d}_program_{tag}.md").write_text(text)
     (out / f"scene_{n:03d}_program_{tag}.json").write_text(
         json.dumps(record, indent=2, default=str))
@@ -229,13 +240,17 @@ def main():
     ap.add_argument("--records", default=None,
                     help="with --replay-program: a folder with the novel's "
                          "records as they stood before scene N was saved")
+    ap.add_argument("--story-memory", action="store_true",
+                    help="with --replay-program: also show every step the story "
+                         "memory today's writer is given (saved as "
+                         "scene_NNN_program_memory.md)")
     args = ap.parse_args()
 
     if args.replay_program is not None:
         project = run_cell.find_project(args.name)
         try:
             replay_program(project, args.replay_program, args.max_usd,
-                           args.records, args.fake)
+                           args.records, args.fake, args.story_memory)
         except ab.StopRun as e:
             print(f"[sp4] STOPPED: {e}. Spent ${ab.SPENT['usd']:.3f}.")
             sys.exit(3)

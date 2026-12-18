@@ -71,6 +71,11 @@ class SceneBrief:
     rules: str = ""      # the minimum: writing rules for every call
     loops: str = ""      # the minimum: the open loops the beat names
     ending: str = ""     # only for steps marked ENDING: the beat and key change
+    # Off by default (step 5 of the plan, 2026-12-18): the story memory
+    # today's writer is given for any scene (settled canon, open threads, the
+    # full text of the most recent scenes), shown to every step on top of
+    # what the program passes. Empty leaves every request exactly as it was.
+    memory: str = ""
 
 
 class StoryProgramRunError(RuntimeError):
@@ -149,6 +154,11 @@ def step_prompt(plan: ScenePlan, index: int, records: StoryRecords,
         parts.append(f"## What This Scene Knows\n\n{scene_context.strip()}")
     if brief.loops.strip():
         parts.append(f"## Open Questions This Scene Touches\n\n{brief.loops.strip()}")
+    if brief.memory.strip():
+        parts.append("## Story Memory\n\nWhat the novel already holds, for "
+                     "continuity and voice. It is background, not a list of "
+                     "things for this paragraph to do.\n\n"
+                     + brief.memory.strip())
     so_far = [p for p in scene_so_far.split("\n\n") if p.strip()]
     if brk:
         # The heading never changes, and each paragraph ends at a mark, so a

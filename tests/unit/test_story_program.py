@@ -842,3 +842,44 @@ def test_the_agent_is_told_what_each_kind_counts_as():
     prompt = author.build_prompt(**{k: v for k, v in author_args().items()})
     avg = round(expected_words("DIALOGUE"))
     assert f"counted as {avg}" in prompt
+
+
+# ---------------------------------------------------------------- story memory (step 5, off by default)
+
+from novel_agent.story_program.records import story_memory_from_writer_context  # noqa: E402
+
+
+def test_story_memory_is_off_by_default_and_changes_nothing():
+    plan = compile_good().scenes[0]
+    plain = step_prompt(plan, 2, FakeRecords(), BRIEF, "CTX", "First paragraph.")
+    assert "## Story Memory" not in plain
+    same = SceneBrief(rules=BRIEF.rules, loops=BRIEF.loops, ending=BRIEF.ending, memory="  ")
+    assert step_prompt(plan, 2, FakeRecords(), same, "CTX", "First paragraph.") == plain
+
+
+def test_story_memory_reaches_every_step_in_the_shared_part():
+    plan = compile_good().scenes[0]
+    brief = SceneBrief(rules=BRIEF.rules, loops=BRIEF.loops, ending=BRIEF.ending,
+                       memory="CANON: the ledger has a page torn out.")
+    for i in range(len(plan.steps)):
+        p = step_prompt(plan, i, FakeRecords(), brief, "CTX", "First paragraph.")
+        assert "CANON: the ledger has a page torn out." in p
+        # before the scene so far, so it is part of what every step's request
+        # shares and can be cached
+        assert p.index("## Story Memory") < p.index("## The Scene So Far")
+        # the turn still goes only to the ENDING step
+        assert ("TURN: he is protecting his sister." in p) == plan.steps[i].ending
+
+
+def test_story_memory_from_a_writer_context_leaves_the_ending_out():
+    ctx = {"recent_context": "## The Novel\n\n**Genre:** x\n\n## Established Canon\n\n- a fact\n\n"
+                             "## Recent Scenes (Full Text)\n\nThe last scene.",
+           "pov_character_details": "**Name:** Petronilla",
+           "scene_intention": "she confronts the clerk",
+           "key_change": "he is protecting someone"}
+    text = story_memory_from_writer_context(ctx)
+    assert "## Established Canon" in text and "The last scene." in text
+    assert "**Name:** Petronilla" in text
+    assert "## The Novel" not in text
+    assert "confronts the clerk" not in text and "protecting someone" not in text
+    assert story_memory_from_writer_context({}) == ""

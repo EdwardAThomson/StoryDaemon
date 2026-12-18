@@ -235,6 +235,29 @@ def brief_for_scene(memory, config, state: dict, pov_id: str, planned_words: int
                       loops=loops, ending="\n".join(ending))
 
 
+def story_memory_from_writer_context(writer_context: dict) -> str:
+    """The story memory today's writer is given for a scene, as one text for
+    ``SceneBrief.memory``: its ``recent_context`` (the running synopsis, the
+    established canon with the open threads, and the full text of the most
+    recent scenes) and the point-of-view character's details.
+
+    The scene's intention, key change and beat are left out on purpose: they
+    go only to the step marked ENDING. So is the ``## The Novel`` section,
+    which the writing rules already carry."""
+    ctx = writer_context or {}
+    recent = str(ctx.get("recent_context") or "").strip()
+    if recent.startswith("## The Novel"):
+        nxt = recent.find("\n## ", 1)
+        recent = recent[nxt:].strip() if nxt != -1 else ""
+    pov = str(ctx.get("pov_character_details") or "").strip()
+    parts = []
+    if pov:
+        parts.append("### The Point-of-View Character\n\n" + pov)
+    if recent:
+        parts.append(recent)
+    return "\n\n".join(parts)
+
+
 def name_check_for(memory, state: dict):
     """The paragraph plan's unrecorded-name check over this novel's records:
     a function returning the person names a text uses that no record answers
